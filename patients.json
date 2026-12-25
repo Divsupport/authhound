@@ -1,0 +1,4682 @@
+[
+ {
+  "id": "P001",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-09-27",
+    "text": "Low back pain since 2026-09-22, going down the left leg.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-10-07",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-08",
+    "text": "Prefers appointments in the morning.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Blood pressure 124/78.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-09-22, going down the left leg.",
+    "first_date": "2026-09-22",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "first_date": "2026-10-17",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P002",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-04",
+    "text": "Flu vaccine given.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-21",
+    "text": "Blood pressure 124/78.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-07",
+    "text": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-18",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Referred to physiotherapy. Patient has not started yet.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P003",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-09",
+    "text": "Blood pressure 124/78.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-10-15",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-04",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "Low back pain since 2026-11-01, going down the left leg.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Low back pain since 2026-11-01, going down the left leg.",
+    "first_date": "2026-11-01",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "first_date": "2026-10-10",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P004",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-04",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-03",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-06",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-08-08",
+    "text": "Low back pain since 2026-08-03, going down the left leg.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-08-03, going down the left leg.",
+    "first_date": "2026-08-03",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P005",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-28",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-27",
+    "text": "Prefers appointments in the morning.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-04",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-09-27",
+    "text": "Reports lumbar pain. It began on 2026-09-22 after lifting a box.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-22 after lifting a box.",
+    "first_date": "2026-09-22",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "first_date": "2026-11-14",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P006",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-12",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-15",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-07",
+    "text": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-20",
+    "text": "Flu vaccine given.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "first_date": "2026-10-10",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P007",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-05",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-01",
+    "text": "Blood pressure 124/78.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-22",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P008",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-12",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-09",
+    "text": "Low back pain since 2026-07-04, going down the left leg.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-24",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-09-03",
+    "text": "Prefers appointments in the morning.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Referred to physiotherapy. Patient has not started yet.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-07-04, going down the left leg.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P009",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-08-21",
+    "text": "Flu vaccine given.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-22",
+    "text": "Prefers appointments in the morning.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-28",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P010",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-09",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-16",
+    "text": "Prefers appointments in the morning.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-31",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-09-07",
+    "text": "Low back pain since 2026-09-02, going down the left leg.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-09-02, going down the left leg.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "first_date": "2026-11-14",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P011",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-09-07",
+    "text": "Low back pain since 2026-09-02, going down the left leg.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-19",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-10-24",
+    "text": "Prefers appointments in the morning.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Flu vaccine given.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-09-02, going down the left leg.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "first_date": "2026-11-14",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P012",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-15",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-06-09",
+    "text": "Blood pressure 124/78.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-07-10",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-09-07",
+    "text": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "first_date": "2026-10-10",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P013",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-09-04",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-07",
+    "text": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-10-20",
+    "text": "Blood pressure 124/78.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-02",
+    "text": "Flu vaccine given.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "first_date": "2026-10-17",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P014",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-26",
+    "text": "Blood pressure 124/78.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-08",
+    "text": "Low back pain since 2026-08-03, going down the left leg.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-26",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-10-08",
+    "text": "Prefers appointments in the morning.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Referred to physiotherapy. Patient has not started yet.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-08-03, going down the left leg.",
+    "first_date": "2026-08-03",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P015",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-30",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-12",
+    "text": "Prefers appointments in the morning.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-09",
+    "text": "Flu vaccine given.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "first_date": "2026-11-01",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P016",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-18",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-30",
+    "text": "Blood pressure 124/78.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-10-24",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "Low back pain since 2026-11-01, going down the left leg.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Low back pain since 2026-11-01, going down the left leg.",
+    "first_date": "2026-11-01",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "first_date": "2026-10-03",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P017",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-17",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-09",
+    "text": "Low back pain since 2026-07-04, going down the left leg.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-07-17",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-10-04",
+    "text": "Flu vaccine given.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-07-04, going down the left leg.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "first_date": "2026-10-10",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P018",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-27",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-27",
+    "text": "Flu vaccine given.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-08",
+    "text": "Reports lumbar pain. It began on 2026-08-03 after lifting a box.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-08-31",
+    "text": "Prefers appointments in the morning.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-08-03 after lifting a box.",
+    "first_date": "2026-08-03",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "first_date": "2026-10-03",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P019",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-10-05",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-11-04",
+    "text": "Flu vaccine given.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-10",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Low back pain since 2026-11-11, going down the left leg.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Low back pain since 2026-11-11, going down the left leg.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P020",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-19",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-03",
+    "text": "Blood pressure 124/78.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-09",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "first_date": "2026-11-01",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "first_date": "2026-11-14",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P021",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-30",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-09",
+    "text": "Low back pain since 2026-07-04, going down the left leg.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-06",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-08",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-07-04, going down the left leg.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "first_date": "2026-10-17",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P022",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-16",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-02",
+    "text": "Flu vaccine given.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-03",
+    "text": "Blood pressure 124/78.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-09-07",
+    "text": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "first_date": "2026-10-17",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P023",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-17",
+    "text": "Blood pressure 124/78.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-19",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-04",
+    "text": "Prefers appointments in the morning.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "first_date": "2026-11-01",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "first_date": "2026-10-03",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P024",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-09",
+    "text": "Low back pain since 2026-07-04, going down the left leg.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-25",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-17",
+    "text": "Blood pressure 124/78.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-09-30",
+    "text": "Prefers appointments in the morning.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-07-04, going down the left leg.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "first_date": "2026-10-17",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P025",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-17",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-08",
+    "text": "Reports lumbar pain. It began on 2026-08-03 after lifting a box.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-10-23",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-10-28",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-08-03 after lifting a box.",
+    "first_date": "2026-08-03",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P026",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-29",
+    "text": "Blood pressure 124/78.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-06-25",
+    "text": "Prefers appointments in the morning.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-01",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-08-08",
+    "text": "Low back pain since 2026-08-03, going down the left leg.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-08-03, going down the left leg.",
+    "first_date": "2026-08-03",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "first_date": "2026-10-17",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P027",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-09-21",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-10-13",
+    "text": "Blood pressure 124/78.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Low back pain since 2026-11-11, going down the left leg.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-20",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Low back pain since 2026-11-11, going down the left leg.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P028",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-23",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-07",
+    "text": "Flu vaccine given.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-21",
+    "text": "Prefers appointments in the morning.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "first_date": "2026-10-10",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P029",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-08-08",
+    "text": "Reports lumbar pain. It began on 2026-08-03 after lifting a box.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-16",
+    "text": "Flu vaccine given.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-10-26",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-10-30",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-08-03 after lifting a box.",
+    "first_date": "2026-08-03",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "first_date": "2026-10-10",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P030",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-31",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-06-14",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-06-19",
+    "text": "Blood pressure 124/78.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-09-07",
+    "text": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P031",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-13",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-27",
+    "text": "Low back pain since 2026-09-22, going down the left leg.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-10-04",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-10-20",
+    "text": "Blood pressure 124/78.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-09-22, going down the left leg.",
+    "first_date": "2026-09-22",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P032",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-12",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-05",
+    "text": "Blood pressure 124/78.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-10",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "first_date": "2026-11-01",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "first_date": "2026-10-10",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P033",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-09",
+    "text": "Low back pain since 2026-07-04, going down the left leg.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-22",
+    "text": "Blood pressure 124/78.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-24",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-20",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-07-04, going down the left leg.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "first_date": "2026-10-17",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P034",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-07",
+    "text": "Blood pressure 124/78.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-16",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-07-22",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "first_date": "2026-11-01",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "first_date": "2026-11-14",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P035",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-28",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-07",
+    "text": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-10-05",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-09",
+    "text": "Blood pressure 124/78.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Referred to physiotherapy. Patient has not started yet.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P036",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-02",
+    "text": "Flu vaccine given.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-19",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-30",
+    "text": "Blood pressure 124/78.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Referred to physiotherapy. Patient has not started yet.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P037",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-11",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-25",
+    "text": "Flu vaccine given.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-08",
+    "text": "Prefers appointments in the morning.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Low back pain since 2026-11-11, going down the left leg.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Low back pain since 2026-11-11, going down the left leg.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P038",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-08-01",
+    "text": "Blood pressure 124/78.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-08",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-29",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-01 after lifting a box.",
+    "first_date": "2026-11-01",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P039",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-28",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-06-03",
+    "text": "Prefers appointments in the morning.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-10-11",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "first_date": "2026-10-03",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P040",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-25",
+    "text": "Blood pressure 124/78.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-09",
+    "text": "Low back pain since 2026-07-04, going down the left leg.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-12",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-09-26",
+    "text": "Prefers appointments in the morning.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-07-04, going down the left leg.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "first_date": "2026-10-17",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P041",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-08-05",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-16",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "Low back pain since 2026-11-01, going down the left leg.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-19",
+    "text": "Flu vaccine given.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Referred to physiotherapy. Patient has not started yet.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Low back pain since 2026-11-01, going down the left leg.",
+    "first_date": "2026-11-01",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P042",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-09-12",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-10-06",
+    "text": "Blood pressure 124/78.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "Low back pain since 2026-11-01, going down the left leg.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-22",
+    "text": "Prefers appointments in the morning.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Low back pain since 2026-11-01, going down the left leg.",
+    "first_date": "2026-11-01",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P043",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-16",
+    "text": "Flu vaccine given.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-27",
+    "text": "Low back pain since 2026-09-22, going down the left leg.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-07",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Referred to physiotherapy. Patient has not started yet.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Prefers appointments in the morning.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-09-22, going down the left leg.",
+    "first_date": "2026-09-22",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P044",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-22",
+    "text": "Blood pressure 124/78.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-07-18",
+    "text": "Flu vaccine given.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-27",
+    "text": "Low back pain since 2026-09-22, going down the left leg.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-10-22",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-09-22, going down the left leg.",
+    "first_date": "2026-09-22",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "first_date": "2026-11-14",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P045",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-31",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-06-23",
+    "text": "Blood pressure 124/78.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-07-09",
+    "text": "Reports lumbar pain. It began on 2026-07-04 after lifting a box.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-07-22",
+    "text": "Flu vaccine given.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-07-04 after lifting a box.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P046",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-09-07",
+    "text": "Low back pain since 2026-09-02, going down the left leg.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-10-27",
+    "text": "Prefers appointments in the morning.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-20",
+    "text": "Flu vaccine given.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-23",
+    "text": "Blood pressure 124/78.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-09-02, going down the left leg.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "first_date": "2026-10-10",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P047",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-09",
+    "text": "Reports lumbar pain. It began on 2026-07-04 after lifting a box.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-06",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-24",
+    "text": "Prefers appointments in the morning.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Referred to physiotherapy. Patient has not started yet.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-30",
+    "text": "Flu vaccine given.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-07-04 after lifting a box.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P048",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-21",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-10-02",
+    "text": "Prefers appointments in the morning.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-10-09",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Low back pain since 2026-11-11, going down the left leg.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Low back pain since 2026-11-11, going down the left leg.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "first_date": "2026-10-03",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P049",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-19",
+    "text": "Blood pressure 124/78.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-06-22",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-07-09",
+    "text": "Reports lumbar pain. It began on 2026-07-04 after lifting a box.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-10-11",
+    "text": "Prefers appointments in the morning.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-07-04 after lifting a box.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "first_date": "2026-10-17",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P050",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-11",
+    "text": "Blood pressure 124/78.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-23",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-05",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Low back pain since 2026-11-11, going down the left leg.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Low back pain since 2026-11-11, going down the left leg.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P051",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-09",
+    "text": "Low back pain since 2026-07-04, going down the left leg.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-01",
+    "text": "Flu vaccine given.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-09",
+    "text": "Blood pressure 124/78.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-26",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-07-04, going down the left leg.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "first_date": "2026-10-03",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P052",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-05",
+    "text": "Blood pressure 124/78.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-27",
+    "text": "Reports lumbar pain. It began on 2026-09-22 after lifting a box.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-10-08",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-11",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Referred to physiotherapy. Patient has not started yet.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-22 after lifting a box.",
+    "first_date": "2026-09-22",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P053",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-06-03",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-29",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-10-02",
+    "text": "Blood pressure 124/78.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Low back pain since 2026-11-11, going down the left leg.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Low back pain since 2026-11-11, going down the left leg.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "first_date": "2026-10-03",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P054",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-08-16",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-03",
+    "text": "Prefers appointments in the morning.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-07",
+    "text": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-10-25",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "first_date": "2026-10-17",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P055",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-25",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-06-01",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-07",
+    "text": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Referred to physiotherapy. Patient has not started yet.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "Blood pressure 124/78.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-02 after lifting a box.",
+    "first_date": "2026-09-02",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P056",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-09-20",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-27",
+    "text": "Reports lumbar pain. It began on 2026-09-22 after lifting a box.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-04",
+    "text": "Flu vaccine given.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine ordered. Appointment not booked.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-18",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-09-22 after lifting a box.",
+    "first_date": "2026-09-22",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P057",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-17",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-13",
+    "text": "Blood pressure 124/78.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-27",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: strength and reflexes normal in both legs.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "first_date": "2026-10-03",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P058",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-29",
+    "text": "Flu vaccine given.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-09-18",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-18",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to patient to take home.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "missing",
+    "quote": "Reports lumbar pain. It began on 2026-11-11 after lifting a box.",
+    "first_date": "2026-11-11",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "met",
+    "quote": "Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.",
+    "first_date": "2026-10-10",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P059",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-07-30",
+    "text": "Prefers appointments in the morning.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-08",
+    "text": "Low back pain since 2026-08-03, going down the left leg.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-09-14",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-09-30",
+    "text": "Asked about sleep. Sleeps 6 hours.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Low back pain since 2026-08-03, going down the left leg.",
+    "first_date": "2026-08-03",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "Physiotherapy report: sessions from 2026-11-14 to 2026-11-28.",
+    "first_date": "2026-11-14",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "id": "P060",
+  "request_date": "2026-12-01",
+  "record": [
+   {
+    "date": "2026-05-20",
+    "text": "Flu vaccine given.",
+    "id": "L01"
+   },
+   {
+    "date": "2026-08-07",
+    "text": "Prefers appointments in the morning.",
+    "id": "L02"
+   },
+   {
+    "date": "2026-08-08",
+    "text": "Reports lumbar pain. It began on 2026-08-03 after lifting a box.",
+    "id": "L03"
+   },
+   {
+    "date": "2026-09-06",
+    "text": "X-ray of left wrist in childhood, healed.",
+    "id": "L04"
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen.",
+    "id": "L05"
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex.",
+    "id": "L06"
+   },
+   {
+    "date": "2026-11-21",
+    "text": "Referred to physiotherapy. Patient has not started yet.",
+    "id": "L07"
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed.",
+    "id": "L08"
+   }
+  ],
+  "truth": {
+   "R1": {
+    "status": "met",
+    "quote": "Reports lumbar pain. It began on 2026-08-03 after lifting a box.",
+    "first_date": "2026-08-03",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "status": "missing",
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R3": {
+    "status": "met",
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "status": "met",
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "status": "met",
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ }
+]

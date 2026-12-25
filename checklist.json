@@ -1,0 +1,10 @@
+[
+  {"id": "R1", "rule": "Low back pain for at least 6 weeks", "min_days": 42,
+   "dates": "first_date = the day the pain started. last_date = the request date."},
+  {"id": "R2", "rule": "At least 6 weeks of physiotherapy completed", "min_days": 42,
+   "dates": "first_date = first physiotherapy session. last_date = last session."},
+  {"id": "R3", "rule": "Exam shows a nerve sign (leg weakness or reduced reflex)",
+   "min_days": 0, "dates": ""},
+  {"id": "R4", "rule": "X-ray of the lower back already done", "min_days": 0, "dates": ""},
+  {"id": "R5", "rule": "MRI safety questionnaire completed", "min_days": 0, "dates": ""}
+]
