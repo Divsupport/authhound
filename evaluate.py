@@ -20,6 +20,8 @@ for patient in json.load(open("patients.json"))[start:end]:
     for rule_id, truth in patient["truth"].items():
         said = answers[rule_id]["status"]
         total += 1
+        if said != truth["status"]:
+            print("WRONG", patient["id"], rule_id, "| said:", said, "| truth:", truth["status"])
         right += said == truth["status"]
         unclear += said == "unclear"
         # the worst mistake: we say "met" but the proof is not there
