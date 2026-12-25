@@ -1,0 +1,30 @@
+# AuthHound 🐕
+Checks insurance rules against a pretend patient record and shows the proof.
+
+Live: https://authhound.YOUR-DOMAIN.com
+
+![demo](docs/demo.gif)
+
+> Demo with pretend patients only. Not for medical use.
+
+## Results
+| Version | Score | Seconds per answer |
+|---|---|---|
+| Simple robot, no AI | ___ | ___ |
+| AI, first try | ___ | ___ |
+| AI, after my changes | ___ | ___ |
+
+## How it is built
+Web page -> front desk (Starlette) -> database (PostgreSQL) <- workers -> AI.
+Slow work waits in a line in the database, so many people can use the app together.
+More people? Start more workers. Payments use Stripe.
+
+Crowd test: ___ people pressed the button together, ___ errors.
+
+## Run it
+1. Install Docker Desktop and Ollama. Run `ollama pull gemma4:12b`
+2. `cp .env.example .env`
+3. `docker compose up --build` and open http://localhost:8002
+
+## What does not work yet
+## Data and licences
