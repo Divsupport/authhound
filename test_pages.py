@@ -46,12 +46,30 @@ def test_every_link_goes_somewhere(page, code):
     known = {pages.address(p, c) for p in pages.PAGES for c in pages.LANGUAGES} | {"/app", ""}
     for link in re.findall(r'<a [^>]*href="([^"]*)"', pages.build(page, code)):
         path, _, place = link.partition("#")
-        if path.startswith("https://"):
+        if path.startswith(("https://", "mailto:")):
             continue
         assert path in known, link
-        target = pages.build(page, code) if path in ("", "/app") else pages.build(
-            "legal" if path.endswith("/legal") else "home", path.split("/")[1])
+        _, language, name = (path + "//").split("/")[:3]
+        target = pages.build(page, code) if path in ("", "/app") else pages.build(name or "home", language)
         assert not place or f'id="{place}"' in target, link
+
+
+@pytest.mark.parametrize("code", pages.LANGUAGES)
+def test_contact_page_appears_with_an_email(code, monkeypatch):
+    without = [name for name in pages.PAGES if name != "contact"]
+    try:
+        for email, names in ((None, without), ("hello@example.com", without + ["contact"])):
+            monkeypatch.setattr(pages, "EMAIL", email)
+            monkeypatch.setattr(pages, "PAGES", names)
+            pages.build.cache_clear()
+            assert (f'href="/{code}/contact"' in pages.build("home", code)) == bool(email)
+        assert pages.build("contact", code).count('href="mailto:hello@example.com?subject=AuthHound') == 3
+    finally:
+        pages.build.cache_clear()
+
+
+def test_contact_email_is_empty_or_real():
+    assert pages.EMAIL is None or re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", pages.EMAIL)
 
 
 def test_sample_cases_say_what_their_names_promise():

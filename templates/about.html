@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wrap paper">
+<h1>{{ t("about.title") }}</h1>
+<p class="lead">{{ t("about.mission") }}</p>
+{% for part in ("problem", "human", "standards") %}
+<section>
+<h2>{{ t("about." ~ part ~ ".title") }}</h2>
+<p>{{ t("about." ~ part ~ ".body") }}</p>
+</section>
+{% endfor %}
+<section>
+<h2>{{ t("footer.company") }}</h2>
+<p>{{ t("legal.notice.body") }}</p>
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wrap paper">
+<h1>{{ t("contact.title") }}</h1>
+<p class="lead">{{ t("contact.intro") }}</p>
+{% for part in ("support", "security", "privacy") %}
+<section>
+<h2>{{ t("contact." ~ part) }}</h2>
+{% if part == "privacy" %}
+<p>{{ t("contact.privacy_response", days=product.support.privacy_reply_days) }}</p>
+{% endif %}
+<p><a href="mailto:{{ email }}?subject={{ ("AuthHound: " ~ t("contact." ~ part)) | urlencode }}" dir="ltr">{{ email }}</a></p>
+</section>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wrap paper">
+<h1>{{ t("security.title") }}</h1>
+<p class="lead">{{ t("security.intro") }}</p>
+{% for part in ("passwords", "sessions", "isolation", "ai", "limits") %}
+<section>
+<h2>{{ t("security." ~ part ~ ".title") }}</h2>
+<p>{{ t("security." ~ part ~ ".body", days=keep.session_days) }}</p>
+</section>
+{% endfor %}
+{% if "contact" in pages %}
+<p class="actions"><a class="button" href="{{ url("contact") }}">{{ t("contact.security") }}</a></p>
+{% endif %}
+</div>
+{% endblock %}

@@ -27,7 +27,9 @@ NAMES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch",
 TAGS = {"pt": "pt-BR", "zh": "zh-Hans"}              # the exact names that browsers use
 WORDS = {code: json.loads((HERE / "locales" / f"{code}.json").read_text(encoding="utf-8"))
          for code in LANGUAGES}
-PAGES = ["home", "legal"]                                   # every page here exists in every language
+# the Contact page appears when config/product.json has an email address
+EMAIL = settings.PRODUCT["support"]["contact_email"]
+PAGES = ["home", "security", "about", "legal"] + (["contact"] if EMAIL else [])
 
 # autoescape: text can never turn into code. StrictUndefined: a missing word is an error, not a gap.
 shapes = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=True,
@@ -64,7 +66,7 @@ def build(page, language):
         url=lambda name, code=language: address(name, code), pages=PAGES,
         day=day, number=number, money=money, plans=settings.PLANS, evidence=settings.PRODUCT["evidence"],
         samples=samples.prepare(t, day) if page == "home" else [],
-        product=settings.PRODUCT, keep=settings.KEEP)
+        product=settings.PRODUCT, keep=settings.KEEP, email=EMAIL)
 
 
 def best_language(wanted):

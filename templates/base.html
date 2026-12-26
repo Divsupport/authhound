@@ -38,7 +38,7 @@
 <footer class="foot"><div class="wrap"><div class="cols">
 <div><h2>{{ t("footer.product") }}</h2><a href="{{ url("home") }}#samples">{{ t("nav.product") }}</a><a href="{{ url("home") }}#how">{{ t("nav.how") }}</a><a href="{{ url("home") }}#pricing">{{ t("nav.pricing") }}</a></div>
 <div><h2>{{ t("footer.legal") }}</h2><a href="{{ url("legal") }}">{{ t("legal.notice.title") }}</a><a href="{{ url("legal") }}#privacy">{{ t("legal.privacy.title") }}</a><a href="{{ url("legal") }}#terms">{{ t("legal.terms.title") }}</a>{% if "security" in pages %}<a href="{{ url("security") }}">{{ t("nav.security") }}</a>{% endif %}</div>
-{% if "about" in pages %}<div><h2>{{ t("footer.company") }}</h2><a href="{{ url("about") }}">{{ t("nav.about") }}</a><a href="{{ url("contact") }}">{{ t("nav.contact") }}</a></div>{% endif %}
+{% if "about" in pages %}<div><h2>{{ t("footer.company") }}</h2><a href="{{ url("about") }}">{{ t("nav.about") }}</a>{% if "contact" in pages %}<a href="{{ url("contact") }}">{{ t("nav.contact") }}</a>{% endif %}</div>{% endif %}
 <div><h2>{{ t("footer.support") }}</h2><a href="/app">{{ t("nav.cta") }}</a>{% if "contact" in pages %}<a href="{{ url("contact") }}">{{ t("contact.support") }}</a>{% endif %}</div></div>
 <div class="end"><span class="brand" dir="ltr">{{ emblem() }}AuthHound</span><p>{{ t("footer.notice") }}</p></div></div></footer>
 <script>

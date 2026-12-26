@@ -64,7 +64,7 @@
   "support": {
     "reply_business_days": 2,
     "privacy_reply_days": 30,
-    "contact_email": null
+    "contact_email": "you@example.com"
   },
   "hosting": {
     "name": null,
