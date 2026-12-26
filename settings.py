@@ -19,14 +19,3 @@ def extra_checks():
     """More checks while you build. This works only on your own computer."""
     at_home = (os.getenv("SITE_URL") or "http://localhost").startswith("http://localhost")
     return int(os.getenv("EXTRA_CHECKS") or 0) if at_home else 0
-
-
-def days(number):
-    return f"{number} day" if number == 1 else f"{number} days"
-
-
-def fill(text):
-    """Put the real numbers into a page. {{case_days}} becomes: 30 days"""
-    for name, number in KEEP.items():
-        text = text.replace("{{" + name + "}}", days(number))
-    return text

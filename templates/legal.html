@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ t("legal.title") }}</h1>
+<p class="quiet">{{ t("legal.version", version=product.legal_documents.version) }}</p>
+
+<section>
+<h2>{{ t("legal.notice.title") }}</h2>
+<p>{{ t("legal.notice.body") }}</p>
+{% if product.hosting.name %}
+<p>{{ t("legal.notice.host", host=product.hosting.name) }}</p>
+{% else %}
+<p>{{ t("legal.notice.local") }}</p>
+{% endif %}
+</section>
+
+<section>
+<h2>{{ t("legal.privacy.title") }}</h2>
+<p>{{ t("legal.privacy.data") }} {{ t("legal.privacy.basis") }}</p>
+<p>{{ t("legal.privacy.retention", case_days=keep.case_days, backup_days=keep.backup_days, session_days=keep.session_days, rate_days=keep.rate_limit_log_days) }}</p>
+<p>{{ t("legal.privacy.cookies") }}</p>
+<p>{{ t("legal.privacy.rights") }}</p>
+{% set cnil %}<a href="https://www.cnil.fr" dir="ltr">cnil.fr</a>{% endset %}
+<p>{{ t("legal.privacy.authority") | e | replace("cnil.fr", cnil) }}</p>
+</section>
+
+<section>
+<h2>{{ t("legal.ai.title") }}</h2>
+{% if product.ai_provider.mode == "local" %}
+<p>{{ t("legal.ai.local") }}</p>
+{% else %}
+<p>{{ t("legal.ai.external", provider=product.ai_provider.name, location=product.ai_provider.location) }}</p>
+{% endif %}
+</section>
+
+<section>
+<h2>{{ t("legal.terms.title") }}</h2>
+<p>{{ t("legal.terms.service") }}</p>
+<p>{{ t("legal.terms.use") }}</p>
+<p>{{ t("legal.terms.sale") }}</p>
+</section>
+
+<section>
+<h2>{{ t("legal.dpa.title") }}</h2>
+<p>{{ t("legal.dpa.body") }}</p>
+</section>
+{% endblock %}

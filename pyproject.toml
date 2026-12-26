@@ -8,6 +8,7 @@ dependencies = [
     "python-dotenv",
     "numpy",
     "starlette",
+    "jinja2",
     "uvicorn[standard]",
     "python-multipart",
     "psycopg[binary]",

@@ -9,11 +9,12 @@ from urllib.parse import quote
 from psycopg.types.json import Jsonb
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Route
 
 import db
 import job
+import pages
 import pay
 import settings
 
@@ -269,10 +270,6 @@ def home(request):
     return FileResponse(HERE / "page.html")
 
 
-def legal(request):
-    return HTMLResponse(settings.fill((HERE / "legal.html").read_text()))
-
-
 def health(request):
     db.one("SELECT 1 AS ok")
     return answer({"ok": True})
@@ -284,7 +281,7 @@ async def crashed(request, error):
 
 
 routes = [
-    Route("/", home), Route("/legal", legal), Route("/health", health),
+    Route("/", home), Route("/health", health), *pages.routes,
     Route("/api/me", me), Route("/api/jobs", my_jobs),
     Route("/api/signup", takes_json(signup), methods=["POST"]),
     Route("/api/login", takes_json(login), methods=["POST"]),

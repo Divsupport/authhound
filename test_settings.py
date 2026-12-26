@@ -12,12 +12,6 @@ def test_price_comes_from_the_shared_file():
     assert round(shown * 100) == settings.PLANS["professional"]["price_cents"]
 
 
-def test_legal_page_has_no_empty_places():
-    page = settings.fill((HERE / "legal.html").read_text())
-    assert "{{" not in page and "<mark" not in page
-    assert settings.days(settings.KEEP["case_days"]) in page
-
-
 def test_backups_are_kept_as_long_as_we_say():
     assert f'-mtime +{settings.KEEP["backup_days"]} ' in (HERE / "backup.sh").read_text()
 

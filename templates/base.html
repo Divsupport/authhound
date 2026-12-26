@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{ tag(language) }}" dir="{{ direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t("meta." ~ page ~ ".title") }}</title>
+<meta name="description" content="{{ t("meta." ~ page ~ ".description") }}">
+<link rel="canonical" href="{{ site }}/{{ language }}/{{ page }}">
+{% for code in languages %}
+<link rel="alternate" hreflang="{{ tag(code) }}" href="{{ site }}/{{ code }}/{{ page }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ site }}/{{ page }}">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: #f2f8fb; background: linear-gradient(160deg, #061426, #0a2540 60%, #07303a);
+         font: 17px/1.65 Inter, "IBM Plex Sans", system-ui, sans-serif; }
+  a { color: #8fe6df; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #ffc65c; outline-offset: 3px; }
+  .skip { position: absolute; inset-inline-start: 20px; top: -60px; background: #061426; padding: 8px 14px; z-index: 3; }
+  .skip:focus { top: 12px; }
+  header, main, footer { max-width: 760px; margin: 0 auto; padding-inline: 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; }
+  .brand { color: #f2f8fb; font-size: 20px; font-weight: 700; text-decoration: none; padding: 8px 0; }
+  .languages { position: relative; }
+  .languages summary { cursor: pointer; padding: 8px 14px; border: 1px solid rgba(255,255,255,.3); border-radius: 8px; }
+  .languages ul { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 2; margin: 0; padding: 6px;
+                  list-style: none; min-width: 180px; background: #0a2540; border: 1px solid rgba(255,255,255,.3); border-radius: 8px; }
+  .languages a { display: block; padding: 8px 12px; border-radius: 5px; color: #f2f8fb; text-decoration: none; }
+  .languages a:hover { background: rgba(255,255,255,.1); }
+  .languages a[aria-current] { color: #4be3a4; font-weight: 700; }
+  main { padding-block: 12px 40px; }
+  h1 { font-size: 36px; line-height: 1.2; margin: 20px 0 8px; }
+  h2 { font-size: 22px; line-height: 1.35; margin: 0 0 8px; }
+  section { border-top: 1px solid rgba(255,255,255,.2); padding: 26px 0 10px; }
+  h1, h2, p { overflow-wrap: break-word; hyphens: auto; }
+  p { margin: 0 0 14px; max-width: 68ch; hyphens: manual; }
+  .quiet, footer { color: #b4cad6; font-size: 15px; }
+  footer { border-top: 1px solid rgba(255,255,255,.2); padding-block: 22px 48px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">{{ t("nav.skip") }}</a>
+<header>
+  <a class="brand" href="/" dir="ltr">AuthHound</a>
+  <details class="languages">
+    <summary aria-label="{{ t("nav.language") }}: {{ names[language] }}">{{ names[language] }}</summary>
+    <ul>
+{% for code in languages %}
+      <li><a href="/{{ code }}/{{ page }}" lang="{{ tag(code) }}" hreflang="{{ tag(code) }}"{% if code == language %} aria-current="page"{% endif %}><bdi>{{ names[code] }}</bdi></a></li>
+{% endfor %}
+    </ul>
+  </details>
+</header>
+<main id="content">
+{% block content %}{% endblock %}
+</main>
+<footer><p>{{ t("footer.notice") }}</p></footer>
+</body>
+</html>
