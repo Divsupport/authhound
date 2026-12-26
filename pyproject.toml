@@ -21,4 +21,4 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-python_files = ["test_checks.py"]
+python_files = ["test_*.py"]

@@ -9,15 +9,19 @@ from urllib.parse import quote
 from psycopg.types.json import Jsonb
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import FileResponse, JSONResponse, Response
+from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from starlette.routing import Route
 
 import db
 import job
 import pay
+import settings
 
-FREE = int(os.getenv("FREE_PER_DAY") or 3)            # jobs a day for free members
-PRO = int(os.getenv("PRO_PER_DAY") or 50)             # jobs a day for paying members
+# prices and limits come from config/product.json
+FREE = settings.PLANS["sandbox"]["checks_per_day"]
+PRO = settings.PLANS["professional"]["checks_per_day"]
+EXTRA = settings.extra_checks()                       # only on your own computer
+SESSION_DAYS = settings.KEEP["session_days"]
 EVERYBODY = int(os.getenv("ALL_PER_DAY") or 500)      # all members together: guards your bill
 MAX_MB = int(os.getenv("MAX_MB") or 20)
 SAFE_COOKIE = pay.SITE.startswith("https")
@@ -54,10 +58,10 @@ def who(request):
 
 def let_in(user_id):
     token = secrets.token_urlsafe(32)
-    db.do("INSERT INTO sessions VALUES (%s, %s, now() + interval '30 days')",
-          short(token), user_id)
+    db.do("INSERT INTO sessions VALUES (%s, %s, now() + make_interval(days => %s))",
+          short(token), user_id, SESSION_DAYS)
     reply = answer({"ok": True})
-    reply.set_cookie("session", token, max_age=30 * 86400, httponly=True,
+    reply.set_cookie("session", token, max_age=SESSION_DAYS * 86400, httponly=True,
                      secure=SAFE_COOKIE, samesite="lax")
     return reply
 
@@ -139,7 +143,7 @@ def me(request):
         return answer({"app": about, "user": None})
     with db.pool.connection() as line:
         used = used_today(line, user["id"])
-    limit = PRO if user["plan"] == "pro" else FREE
+    limit = (PRO if user["plan"] == "pro" else FREE) + EXTRA
     return answer({"app": about, "user": {"email": user["email"], "plan": user["plan"],
                                           "left": max(0, limit - used)}})
 
@@ -175,7 +179,7 @@ async def new_job(request):
 
 def save_job(user, action, inputs, files):
     pro = user["plan"] == "pro"
-    limit = PRO if pro else FREE
+    limit = (PRO if pro else FREE) + EXTRA
     with db.pool.connection() as line:
         # lock this member's row: two clicks at the same time cannot cheat the limit
         line.execute("SELECT 1 FROM users WHERE id = %s FOR UPDATE", (user["id"],))
@@ -266,7 +270,7 @@ def home(request):
 
 
 def legal(request):
-    return FileResponse(HERE / "legal.html")
+    return HTMLResponse(settings.fill((HERE / "legal.html").read_text()))
 
 
 def health(request):

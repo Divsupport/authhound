@@ -9,6 +9,7 @@ from psycopg.types.json import Jsonb
 
 import db
 import job
+import settings
 
 AT_ONCE = int(os.getenv("JOBS_AT_ONCE") or 4)     # how many jobs one worker does together
 PRETEND = float(os.getenv("PRETEND_SECONDS") or 0)  # for the crowd test: no real AI
@@ -87,9 +88,12 @@ def clean():
                 END, error = 'Sorry, this did not work.'
                 WHERE status = 'working' AND beat < now() - interval '90 seconds'""")
             db.do("DELETE FROM files f USING jobs j WHERE f.job_id = j.id "
-                  "AND j.finished < now() - interval '1 day'")
-            db.do("DELETE FROM jobs WHERE created < now() - interval '30 days'")
-            db.do("DELETE FROM hits WHERE at < now() - interval '1 day'")
+                  "AND j.finished < now() - make_interval(days => %s)",
+                  settings.KEEP["generated_file_days"])
+            db.do("DELETE FROM jobs WHERE created < now() - make_interval(days => %s)",
+                  settings.KEEP["case_days"])
+            db.do("DELETE FROM hits WHERE at < now() - make_interval(days => %s)",
+                  settings.KEEP["rate_limit_log_days"])
             db.do("DELETE FROM sessions WHERE ends < now()")
         except Exception as error:
             print("CLEANING LATER", repr(error), flush=True)

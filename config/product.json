@@ -1,0 +1,82 @@
+{
+  "_note": "Single source of truth. Pages, the app, the API and the legal page all read this file.",
+  "product": {
+    "name": "AuthHound",
+    "environment": "portfolio",
+    "data_policy": "synthetic_only",
+    "locales": [
+      "en",
+      "fr",
+      "es",
+      "de",
+      "pt",
+      "it",
+      "zh",
+      "ar"
+    ],
+    "default_locale": "en",
+    "rtl_locales": [
+      "ar"
+    ]
+  },
+  "plans": {
+    "sandbox": {
+      "checks_per_day": 3,
+      "checks_per_month": 30,
+      "price_cents": 0
+    },
+    "professional": {
+      "checks_per_day": 50,
+      "checks_per_month": 1000,
+      "price_cents": 4900
+    }
+  },
+  "billing": {
+    "currency": "EUR",
+    "interval": "month",
+    "tax_display": "exclusive",
+    "quota_reset_timezone": "UTC",
+    "mode": "test"
+  },
+  "limits": {
+    "notes_per_case": 100,
+    "characters_per_case": 20000,
+    "password_min_length": 12
+  },
+  "retention": {
+    "case_days": 30,
+    "generated_file_days": 1,
+    "backup_days": 7,
+    "session_days": 30,
+    "rate_limit_log_days": 1,
+    "audit_event_days": 365
+  },
+  "evidence": {
+    "questions": 300,
+    "cases": 60,
+    "correct_percent": 99.7,
+    "unsupported_met_percent": 0.3,
+    "keyword_baseline_percent": 60.7,
+    "average_seconds_per_criterion": 1.7,
+    "model": "gemma4:12b",
+    "data": "synthetic"
+  },
+  "support": {
+    "reply_business_days": 2,
+    "privacy_reply_days": 30,
+    "contact_email": null
+  },
+  "hosting": {
+    "name": null,
+    "location": null,
+    "hds_certified": false
+  },
+  "legal_documents": {
+    "version": "1.0"
+  },
+  "ai_provider": {
+    "mode": "local",
+    "name": null,
+    "location": null
+  }
+}

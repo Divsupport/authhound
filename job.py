@@ -2,10 +2,12 @@
 import json
 import re
 
+import settings
+
 NAME, EMOJI, COLOR = "AuthHound", "🐕", "#14507a"
 TAGLINE = "Finds the proof an insurer asks for, and shows what is missing."
 WARNING = "DEMO. Pretend patients only. Never write about a real person."
-PRICE = "49 € per month"
+PRICE = settings.price_text("professional")
 
 with open("checklist.json") as file:
     RULES = json.load(file)
