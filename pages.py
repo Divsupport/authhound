@@ -7,6 +7,7 @@ import os
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlencode
 
 from babel.dates import format_date
 from babel.numbers import format_currency, format_decimal
@@ -14,8 +15,10 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from starlette.responses import HTMLResponse, RedirectResponse
 from starlette.routing import Route
 
+import accounts
 import samples
 import settings
+from safety import page_rules
 
 HERE = Path(__file__).parent
 SITE = (os.getenv("SITE_URL") or "http://localhost:8000").rstrip("/")
@@ -71,7 +74,13 @@ def draw(page, language, place=None, user=None, **more):
         direction="rtl" if language in RIGHT_TO_LEFT else "ltr",
         url=lambda name, code=language: address(name, code), pages=PAGES,
         plans=settings.PLANS, evidence=settings.PRODUCT["evidence"],
-        product=settings.PRODUCT, keep=settings.KEEP, email=EMAIL)
+        product=settings.PRODUCT, keep=settings.KEEP, email=EMAIL,
+        idle_hours=accounts.IDLE_HOURS, demo_hours=accounts.DEMO_HOURS)
+
+
+def reply(html, status=200, headers=None):
+    """Send a page together with its safety rules."""
+    return HTMLResponse(html, status, headers={**(headers or {}), "Content-Security-Policy": page_rules(html)})
 
 
 @lru_cache(maxsize=None)                               # make each public page once, then remember it
@@ -80,6 +89,15 @@ def build(page, language):
         words = tools(language)
         return draw(page, language, samples=samples.prepare(words["t"], words["day"]))
     return draw(page, language)
+
+
+def sign_in(language, tab="sign-in", wanted="/app"):
+    """The page with two tabs: sign in and create account."""
+    words = WORDS[language]
+    errors = {code: words["auth.error." + code] for code in
+              ("credentials", "email", "password", "common", "terms", "rate", "exists", "broken")}
+    return draw("auth", language, tab=tab, next=wanted, errors={**errors, "offline": words["common.offline"]},
+                place=lambda code: f"/{code}/auth?" + urlencode({"tab": tab, "next": wanted}))
 
 
 def best_language(wanted):
@@ -99,7 +117,7 @@ def best_language(wanted):
 
 def show(page, language):
     def view(request):
-        return HTMLResponse(build(page, language), headers={"Content-Language": TAGS.get(language, language)})
+        return reply(build(page, language), headers={"Content-Language": TAGS.get(language, language)})
     return view
 
 

@@ -180,38 +180,14 @@ let app, user;
 // ---------- start ----------
 async function start() {
   ({ app, user } = await call("/api/me"));
+  if (!user) return location.replace("/app");       // the front desk sends strangers to the sign-in page
   document.title = app.name;
   document.documentElement.style.setProperty("--c", app.color);
   document.getElementById("title").replaceChildren(make("a", app.name, { href: "/",
     style: "color:inherit;text-decoration:none" }));
-  document.getElementById("person").textContent = user ? user.email : "";
+  document.getElementById("person").textContent = user.demo ? "Demo workspace" : user.email;
   main.replaceChildren();
-  if (user) showApp(); else showDoor();
-}
-
-// ---------- the door: make an account or log in ----------
-function showDoor() {
-  const c = card("Make an account or log in"); c.id = "door";
-  c.append(make("p", app.warning, { className: "warn" }));
-  const email = make("input", null, { type: "email", autocomplete: "email", id: "email" });
-  const password = make("input", null, { type: "password", id: "password",
-    autocomplete: "current-password" });
-  const agree = make("input", null, { type: "checkbox", id: "agree" });
-  const agreeLabel = make("label"); agreeLabel.append(agree, "New here? I accept the terms.");
-  const errors = make("div");
-  const join = make("button", "Make an account");
-  const enter = make("button", "Log in", { className: "light" });
-  c.append(make("label", "Email", { htmlFor: "email" }), email,
-           make("label", "Password (8 letters or more)", { htmlFor: "password" }), password,
-           agreeLabel, join, enter, errors);
-  const both = () => ({ email: email.value, password: password.value });
-  join.onclick = () => attempt(join, errors, async () => {
-    if (!agree.checked) throw new Error("Please accept the terms first.");
-    await send("/api/signup", both()); await start();
-  });
-  enter.onclick = () => attempt(enter, errors, async () => {
-    await send("/api/login", both()); await start();
-  });
+  showApp();
 }
 
 // ---------- the app ----------
@@ -229,6 +205,7 @@ function showApp() {
 
 function showForm(action, info) {
   const c = card(info.title), form = make("form"), errors = make("div");
+  c.append(make("p", app.warning, { className: "warn" }));
   for (const f of info.fields) {
     const id = action + "-" + f.name;
     let box;
@@ -280,7 +257,7 @@ function showAccount() {
   const c = card("Your account"), errors = make("div");
   const p = make("p", `Plan: ${user.plan === "pro" ? "Pro" : "Free"}. Jobs left today: `);
   p.append(make("span", String(user.left), { id: "left" }), "."); c.append(p);
-  if (app.can_pay) {
+  if (app.can_pay && !user.demo) {
     const b = make("button", user.plan === "pro" ? "Card, invoices or cancel"
       : `Go Pro: ${app.price}, order with payment`);
     b.onclick = () => attempt(b, errors, async () => {
@@ -289,19 +266,32 @@ function showAccount() {
     c.append(b);
   }
   const out = make("button", "Log out", { className: "light" });
-  out.onclick = () => attempt(out, errors, async () => { await send("/api/logout"); await start(); });
-  const bye = make("button", "Delete my account", { className: "light" });
-  bye.onclick = () => {
-    errors.replaceChildren(); bye.disabled = true;
-    const box = make("input", null, { type: "password", id: "bye" });
-    const sure = make("button", "Yes, delete everything"), more = make("div");
-    errors.append(make("label", "This stops your plan and deletes all your data. "
-      + "Write your password:", { htmlFor: "bye" }), box, sure, more);
-    sure.onclick = () => attempt(sure, more, async () => {
-      await send("/api/delete-me", { password: box.value }); await start();
+  out.onclick = () => attempt(out, errors, async () => { await send("/api/logout"); location.href = "/"; });
+  const change = make("button", "Change password", { className: "light", hidden: user.demo });
+  change.onclick = () => {
+    const now = make("input", null, { type: "password", id: "now", autocomplete: "current-password" });
+    const fresh = make("input", null, { type: "password", id: "fresh", autocomplete: "new-password" });
+    const save = make("button", "Save new password"), more = make("div");
+    errors.replaceChildren(make("label", "Current password", { htmlFor: "now" }), now,
+      make("label", "New password (12 characters or more)", { htmlFor: "fresh" }), fresh, save, more);
+    save.onclick = () => attempt(save, more, async () => {
+      await send("/api/password", { password: now.value, new: fresh.value });
+      errors.replaceChildren(make("p", "Password changed. Your other devices are signed out.", { className: "good" }));
     });
   };
-  c.append(out, bye, errors);
+  const bye = make("button", user.demo ? "Delete this demo" : "Delete my account", { className: "light" });
+  bye.onclick = () => {
+    errors.replaceChildren();
+    const box = make("input", null, { type: "password", id: "bye" });
+    const sure = make("button", "Yes, delete everything"), more = make("div");
+    if (user.demo) errors.append(make("p", "This deletes the demo and all its cases."), sure, more);
+    else errors.append(make("label", "This stops your plan and deletes all your data. "
+      + "Write your password:", { htmlFor: "bye" }), box, sure, more);
+    sure.onclick = () => attempt(sure, more, async () => {
+      await send("/api/delete-me", { password: box.value }); location.href = "/";
+    });
+  };
+  c.append(out, change, bye, errors);
 }
 
 start().catch(e => main.append(make("p", e.message, { className: "bad" })));

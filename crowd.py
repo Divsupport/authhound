@@ -13,14 +13,14 @@ import job
 PEOPLE = int(sys.argv[1]) if len(sys.argv) > 1 else 100
 SITE = sys.argv[2] if len(sys.argv) > 2 else "http://localhost:8000"
 SAMPLE = {"file": None, "checkbox": "yes", "number": "3"}
-page_times, job_times, errors = [], [], []
+page_times, signup_times, job_times, errors = [], [], [], []
 gate = threading.Barrier(PEOPLE)
 
 
-def call(person, method, path, **more):
+def call(person, method, path, times=None, **more):
     start = time.time()
     reply = person.request(method, SITE + path, timeout=60, **more)
-    page_times.append(time.time() - start)
+    (page_times if times is None else times).append(time.time() - start)
     if not reply.ok:
         raise RuntimeError(f"{path}: {reply.status_code} {reply.text[:100]}")
     return reply.json()
@@ -30,7 +30,7 @@ def one_person():
     person = requests.Session()
     try:
         call(person, "POST", "/api/signup", json={
-            "email": f"{uuid.uuid4().hex}@example.com", "password": "crowd-test-1"})
+            "email": f"{uuid.uuid4().hex}@example.com", "password": "crowd-test-1", "terms": True}, times=signup_times)
         action, info = next(iter(job.ACTIONS.items()))
         data, files = {"action": action}, {}
         for f in info["fields"]:
@@ -67,6 +67,7 @@ print(f"People:                 {PEOPLE}")
 print(f"Finished jobs:          {len(job_times)}")
 print(f"Errors:                 {len(errors)}", *sorted(set(errors))[:3])
 print(f"Page speed, most (95%): {page_times[int(len(page_times) * .95)]:.2f} s or faster")
+print(f"New account, slowest:   {max(signup_times, default=0):.2f} s  (strong passwords take time on purpose)")
 if job_times:
     print(f"First job ready after:  {job_times[0]:.1f} s")
     print(f"Last job ready after:   {job_times[-1]:.1f} s")

@@ -1,24 +1,27 @@
 """web.py - the front desk. It greets people and writes down jobs. It never does slow work."""
 import hashlib
+import hmac
 import os
-import re
 import secrets
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
+from anyio import CapacityLimiter, to_thread
 from psycopg.types.json import Jsonb
 from starlette.applications import Starlette
+from starlette.middleware import Middleware
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import (FileResponse, HTMLResponse, JSONResponse, PlainTextResponse,
-                                 RedirectResponse, Response)
+from starlette.responses import JSONResponse, PlainTextResponse, RedirectResponse, Response
 from starlette.routing import Route
 
+import accounts
 import db
 import job
 import pages
 import pay
 import report
 import settings
+from safety import Guard
 
 # prices and limits come from config/product.json
 FREE = settings.PLANS["sandbox"]["checks_per_day"]
@@ -29,6 +32,8 @@ EVERYBODY = int(os.getenv("ALL_PER_DAY") or 500)      # all members together: gu
 MAX_MB = int(os.getenv("MAX_MB") or 20)
 SAFE_COOKIE = pay.SITE.startswith("https")
 HERE = Path(__file__).parent
+WORKSPACE = (HERE / "page.html").read_text(encoding="utf-8")
+SCRAMBLERS = CapacityLimiter(2)                       # each one needs 128 MB: two at a time
 PRIVATE = {"Cache-Control": "no-store", "X-Robots-Tag": "noindex"}   # pages about one member
 
 
@@ -40,14 +45,7 @@ def problem(text, status=400):
     return JSONResponse({"error": text}, status)
 
 
-# ---------- passwords and the "who are you" cookie ----------
-
-def scramble(password, salt=None):
-    """Never keep a real password. Keep a scrambled one that cannot be unscrambled."""
-    salt = salt or secrets.token_hex(16)
-    mess = hashlib.scrypt(password.encode(), salt=bytes.fromhex(salt), n=2**14, r=8, p=1)
-    return f"{salt}:{mess.hex()}"
-
+# ---------- the "who are you" cookie ----------
 
 def short(token):
     return hashlib.sha256(token.encode()).hexdigest()
@@ -56,29 +54,42 @@ def short(token):
 def who(request):
     """Look at the cookie and find the member. None = a stranger."""
     token = request.cookies.get("session", "")
-    return db.one("""SELECT u.* FROM users u JOIN sessions s ON s.user_id = u.id
-                     WHERE s.token = %s AND s.ends > now()""", short(token)) if token else None
+    user = db.one("""SELECT u.*, s.seen < now() - interval '5 minutes' AS quiet
+                     FROM users u JOIN sessions s ON s.user_id = u.id
+                     WHERE s.token = %s AND s.ends > now() AND s.seen > now() - make_interval(hours => %s)
+                     AND (u.expires_at IS NULL OR u.expires_at > now())""",
+                  short(token), accounts.IDLE_HOURS) if token else None
+    if user and user["quiet"]:                        # remember: still here
+        db.do("UPDATE sessions SET seen = now() WHERE token = %s", short(token))
+    return user
 
 
-def let_in(user_id):
+def let_in(user_id, hours=SESSION_DAYS * 24):
     token = secrets.token_urlsafe(32)
-    db.do("INSERT INTO sessions VALUES (%s, %s, now() + make_interval(days => %s))",
-          short(token), user_id, SESSION_DAYS)
+    db.do("INSERT INTO sessions (token, user_id, ends) VALUES (%s, %s, now() + make_interval(hours => %s))",
+          short(token), user_id, hours)
     reply = answer({"ok": True})
-    reply.set_cookie("session", token, max_age=SESSION_DAYS * 86400, httponly=True,
+    reply.set_cookie("session", token, max_age=hours * 3600, httponly=True,
                      secure=SAFE_COOKIE, samesite="lax")
     return reply
 
 
 def too_often(key, limit, minutes):
-    """Stops robots that try again and again."""
+    """Stops robots that try again and again. Emails and addresses are stored scrambled."""
+    key = hmac.new(os.environ["DATABASE_URL"].encode(), key.encode(), "sha256").hexdigest()
     db.do("INSERT INTO hits (who) VALUES (%s)", key)
     row = db.one("SELECT count(*) AS n FROM hits WHERE who = %s "
                  "AND at > now() - make_interval(mins => %s)", key, minutes)
     return row["n"] > limit
 
 
-def takes_json(work):
+def refuse(code, status=400, **numbers):
+    """A problem with a code. The page shows it in the reader's language."""
+    text = pages.WORDS["en"]["auth.error." + code].format(**numbers)
+    return JSONResponse({"error": text, "code": code, "numbers": numbers}, status)
+
+
+def takes_json(work, lanes=None):
     """Read the message first, then do the work in a side thread so nobody waits."""
     async def handler(request):
         try:
@@ -86,37 +97,67 @@ def takes_json(work):
             assert isinstance(data, dict)
         except (ValueError, AssertionError):
             return problem("I could not read that message.")
-        return await run_in_threadpool(work, request, data)
+        return await to_thread.run_sync(work, request, data, limiter=lanes)
     return handler
 
 
 def signup(request, data):
-    email = str(data.get("email", "")).strip().lower()
-    password = str(data.get("password", ""))
-    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email) or len(email) > 200:
-        return problem("Please write a real email address.")
-    if not 8 <= len(password) <= 200:
-        return problem("The password needs at least 8 letters.")
+    email = str(data.get("email") or "").strip().lower()
+    password = str(data.get("password") or "")
+    if not accounts.real_email(email):
+        return refuse("email")
+    wrong = accounts.password_problem(password, email)
+    if wrong:
+        return refuse(wrong, min=accounts.SHORTEST)
+    if data.get("terms") is not True:
+        return refuse("terms")
     if too_often("signup " + request.client.host, int(os.getenv("SIGNUPS_PER_HOUR") or 10), 60):
-        return problem("Too many new accounts from your place. Try again later.", 429)
-    row = db.one("INSERT INTO users (email, password) VALUES (%s, %s) "
-                 "ON CONFLICT DO NOTHING RETURNING id", email, scramble(password))
-    if not row:
-        return problem("This email already has an account. Please log in.")
-    return let_in(row["id"])
+        return refuse("rate", 429, minutes=60)
+    row = db.one("INSERT INTO users (email, password, terms_version, terms_accepted_at) "
+                 "VALUES (%s, %s, %s, now()) ON CONFLICT DO NOTHING RETURNING id",
+                 email, accounts.scramble(password), accounts.TERMS)
+    return let_in(row["id"]) if row else refuse("exists", 409)
 
 
 def login(request, data):
-    email = str(data.get("email", "")).strip().lower()[:200]
-    password = str(data.get("password", ""))[:200]
+    email = str(data.get("email") or "").strip().lower()[:200]
+    password = str(data.get("password") or "")[:accounts.LONGEST]
     if too_often("login " + email, 10, 15) or too_often("login " + request.client.host, 50, 15):
-        return problem("Too many tries. Wait 15 minutes.", 429)
+        return refuse("rate", 429, minutes=15)
     user = db.one("SELECT * FROM users WHERE email = %s", email)
-    kept = user["password"] if user else scramble("nobody")   # same speed for strangers
-    same = secrets.compare_digest(scramble(password, kept.split(":")[0]), kept)
-    if not user or not same:
-        return problem("Wrong email or password.", 401)
+    if not accounts.fits(password, user["password"] if user else accounts.NOBODY):
+        return refuse("credentials", 401)
+    if accounts.is_old(user["password"]):             # an older account: scramble it the stronger way
+        db.do("UPDATE users SET password = %s WHERE id = %s AND password = %s",
+              accounts.scramble(password), user["id"], user["password"])
     return let_in(user["id"])
+
+
+def demo(request, data):
+    """A workspace without an account. The worker deletes it after one day."""
+    if too_often("demo " + request.client.host, int(os.getenv("DEMOS_PER_HOUR") or 10), 60):
+        return refuse("rate", 429, minutes=60)
+    row = db.one("INSERT INTO users (email, password, is_demo, expires_at) "
+                 "VALUES (%s, 'none', true, now() + make_interval(hours => %s)) RETURNING id",
+                 f"demo-{secrets.token_hex(8)}@demo.invalid", accounts.DEMO_HOURS)
+    return let_in(row["id"], accounts.DEMO_HOURS)
+
+
+def new_password(request, data):
+    user = who(request)
+    if not user or user["is_demo"]:
+        return problem("Please log in first.", 401)
+    if too_often(f'password {user["id"]}', 10, 15):
+        return refuse("rate", 429, minutes=15)
+    if not accounts.fits(str(data.get("password") or "")[:accounts.LONGEST], user["password"]):
+        return problem("Your current password is wrong.", 401)
+    fresh = str(data.get("new") or "")
+    wrong = accounts.password_problem(fresh, user["email"])
+    if wrong:
+        return refuse(wrong, min=accounts.SHORTEST)
+    db.do("UPDATE users SET password = %s WHERE id = %s", accounts.scramble(fresh), user["id"])
+    db.do("DELETE FROM sessions WHERE user_id = %s", user["id"])       # sign out every device
+    return let_in(user["id"])                                          # and sign this one in again
 
 
 def logout(request):
@@ -148,7 +189,7 @@ def me(request):
     with db.pool.connection() as line:
         used = used_today(line, user["id"])
     limit = (PRO if user["plan"] == "pro" else FREE) + EXTRA
-    return answer({"app": about, "user": {"email": user["email"], "plan": user["plan"],
+    return answer({"app": about, "user": {"email": user["email"], "plan": user["plan"], "demo": user["is_demo"],
                                           "left": max(0, limit - used)}})
 
 
@@ -239,7 +280,7 @@ def go_pay(request):
     user = who(request)
     if not user:
         return problem("Please log in first.", 401)
-    if not pay.READY:
+    if not pay.READY or user["is_demo"]:
         return problem("Payments are not switched on yet.")
     return answer({"url": pay.manage_page(user) if user["plan"] == "pro" else pay.pay_page(user)})
 
@@ -259,9 +300,11 @@ def delete_me(request, data):
     user = who(request)
     if not user:
         return problem("Please log in first.", 401)
-    kept = user["password"]
-    if scramble(str(data.get("password", ""))[:200], kept.split(":")[0]) != kept:
-        return problem("Wrong password.", 401)
+    if not user["is_demo"]:
+        if too_often(f'password {user["id"]}', 10, 15):
+            return refuse("rate", 429, minutes=15)
+        if not accounts.fits(str(data.get("password") or "")[:accounts.LONGEST], user["password"]):
+            return problem("Wrong password.", 401)
     pay.stop_paying(user)                                  # first stop the payments
     db.do("DELETE FROM users WHERE id = %s", user["id"])   # jobs and files go too
     return answer({"ok": True})
@@ -270,7 +313,24 @@ def delete_me(request, data):
 # ---------- pages ----------
 
 def workspace(request):
-    return FileResponse(HERE / "page.html", headers={"X-Robots-Tag": "noindex"})
+    if not who(request):
+        return to_the_door(request, tab="register" if "new" in request.query_params else "sign-in")
+    return pages.reply(WORKSPACE, headers=PRIVATE)
+
+
+def to_the_door(request, language=None, **more):
+    language = language or pages.best_language(request.headers.get("accept-language"))
+    return RedirectResponse(f"/{language}/auth?" + urlencode(more), 302, headers=PRIVATE)
+
+
+def sign_in_page(language):
+    def view(request):
+        wanted = accounts.next_page(request.query_params.get("next"))
+        if who(request):
+            return RedirectResponse(wanted, 302, headers=PRIVATE)
+        tab = "register" if request.query_params.get("tab") == "register" else "sign-in"
+        return pages.reply(pages.sign_in(language, tab, wanted), headers=PRIVATE)
+    return view
 
 
 def find_report(request, language):
@@ -287,11 +347,11 @@ def report_page(language):
     def view(request):
         user, found = find_report(request, language)
         if not user:
-            return RedirectResponse("/app", 302, headers=PRIVATE)
+            return to_the_door(request, language, next=request.url.path)
         number = request.path_params["id"]
         html = pages.draw("report" if found else "not_found", language, user=user, report=found,
                           place=lambda code: f"/{code}/app/runs/{number}")
-        return HTMLResponse(html, 200 if found else 404, headers=PRIVATE)
+        return pages.reply(html, 200 if found else 404, headers=PRIVATE)
     return view
 
 
@@ -322,18 +382,21 @@ async def crashed(request, error):
 
 routes = [
     Route("/app", workspace), Route("/health", health), *pages.routes,
+    Route("/auth", to_the_door), *[Route(f"/{code}/auth", sign_in_page(code)) for code in pages.LANGUAGES],
     Route("/app/runs/{id:int}", report_language),
     *[Route(f"/{code}/app/runs/{{id:int}}", report_page(code)) for code in pages.LANGUAGES],
     *[Route(f"/{code}/app/runs/{{id:int}}/letter", report_letter(code)) for code in pages.LANGUAGES],
     Route("/api/me", me), Route("/api/jobs", my_jobs),
-    Route("/api/signup", takes_json(signup), methods=["POST"]),
-    Route("/api/login", takes_json(login), methods=["POST"]),
+    Route("/api/signup", takes_json(signup, SCRAMBLERS), methods=["POST"]),
+    Route("/api/login", takes_json(login, SCRAMBLERS), methods=["POST"]),
+    Route("/api/demo", takes_json(demo), methods=["POST"]),
+    Route("/api/password", takes_json(new_password, SCRAMBLERS), methods=["POST"]),
     Route("/api/logout", logout, methods=["POST"]),
     Route("/api/jobs", new_job, methods=["POST"]),
     Route("/api/jobs/{id:int}", see_job), Route("/api/files/{id:int}", download),
     Route("/api/pay", go_pay, methods=["POST"]),
     Route("/api/stripe", stripe_says, methods=["POST"]),
-    Route("/api/delete-me", takes_json(delete_me), methods=["POST"]),
+    Route("/api/delete-me", takes_json(delete_me, SCRAMBLERS), methods=["POST"]),
 ]
 try:
     from extra import make_routes                          # some projects add more pages
@@ -342,4 +405,5 @@ except ImportError:
     pass
 
 db.setup()
-app = Starlette(routes=routes, exception_handlers={Exception: crashed})
+app = Starlette(routes=routes, exception_handlers={Exception: crashed},
+                middleware=[Middleware(Guard, https=SAFE_COOKIE)])

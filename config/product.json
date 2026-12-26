@@ -54,9 +54,9 @@
   "evidence": {
     "questions": 300,
     "cases": 60,
-    "correct_percent": 99.7,
-    "unsupported_met_percent": 0.3,
-    "keyword_baseline_percent": 60.7,
+    "correct_percent": 98.7,
+    "unsupported_met_percent": 0.0,
+    "keyword_baseline_percent": 62.3,
     "average_seconds_per_criterion": 1.7,
     "model": "gemma4:12b",
     "data": "synthetic"

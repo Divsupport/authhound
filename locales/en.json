@@ -76,7 +76,7 @@
   "pricing.unavailable": "Example pricing. Payments run in test mode and no money is taken.",
   "auth.tab.sign_in": "Sign in",
   "auth.tab.register": "Create account",
-  "auth.email": "Work email",
+  "auth.email": "Email",
   "auth.password": "Password",
   "auth.password.rule": "Use at least {min} characters. A long phrase works well.",
   "auth.password.show": "Show password",
@@ -220,7 +220,7 @@
   "security.passwords.title": "Password storage",
   "security.passwords.body": "We store a salted one-way hash. We cannot read your password.",
   "security.sessions.title": "Sessions",
-  "security.sessions.body": "Session tokens are hashed in our database and expire after {days} days.",
+  "security.sessions.body": "Session tokens are hashed in our database. A session ends after {idle} hours without activity, and after {days} days at most.",
   "security.isolation.title": "Account separation",
   "security.isolation.body": "The server checks account ownership each time a case, report or file is requested.",
   "security.ai.title": "AI processing",
@@ -271,5 +271,10 @@
   "policy.r4": "Lower back X-ray completed",
   "policy.r5": "MRI safety questionnaire completed",
   "home.samples.notes": "Case notes",
-  "home.evidence.keyword": "Keyword search"
+  "home.evidence.keyword": "Keyword search",
+  "auth.error.common": "This password is too easy to guess. Choose a longer phrase.",
+  "auth.error.exists": "This email already has an account. Sign in instead.",
+  "auth.error.broken": "Something went wrong. Try again.",
+  "auth.demo.label": "Demo workspace",
+  "legal.privacy.accounts": "When you create an account, we record the date and the version of the terms you accepted. A demo workspace is deleted after {hours} hours."
 }

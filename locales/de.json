@@ -76,7 +76,7 @@
   "pricing.unavailable": "Beispielpreise. Zahlungen laufen im Testmodus, es wird kein Geld abgebucht.",
   "auth.tab.sign_in": "Anmelden",
   "auth.tab.register": "Konto erstellen",
-  "auth.email": "Geschäftliche E-Mail-Adresse",
+  "auth.email": "E-Mail-Adresse",
   "auth.password": "Passwort",
   "auth.password.rule": "Verwenden Sie mindestens {min} Zeichen. Ein langer Satz eignet sich gut.",
   "auth.password.show": "Passwort anzeigen",
@@ -220,7 +220,7 @@
   "security.passwords.title": "Passwörter",
   "security.passwords.body": "Wir speichern einen gesalzenen Einweg-Hash. Wir können Ihr Passwort nicht lesen.",
   "security.sessions.title": "Sitzungen",
-  "security.sessions.body": "Sitzungstoken werden gehasht gespeichert und laufen nach {days} Tagen ab.",
+  "security.sessions.body": "Sitzungstoken werden gehasht gespeichert. Eine Sitzung endet nach {idle} Stunden ohne Aktivität, spätestens nach {days} Tagen.",
   "security.isolation.title": "Trennung der Konten",
   "security.isolation.body": "Der Server prüft bei jedem Abruf eines Falls, Berichts oder einer Datei das zugehörige Konto.",
   "security.ai.title": "KI-Verarbeitung",
@@ -271,5 +271,10 @@
   "policy.r4": "Röntgen der Lendenwirbelsäule durchgeführt",
   "policy.r5": "MRT-Sicherheitsfragebogen ausgefüllt",
   "home.samples.notes": "Fallnotizen",
-  "home.evidence.keyword": "Stichwortsuche"
+  "home.evidence.keyword": "Stichwortsuche",
+  "auth.error.common": "Dieses Passwort ist zu leicht zu erraten. Wählen Sie einen längeren Satz.",
+  "auth.error.exists": "Für diese E-Mail-Adresse gibt es bereits ein Konto. Melden Sie sich an.",
+  "auth.error.broken": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+  "auth.demo.label": "Demo-Arbeitsbereich",
+  "legal.privacy.accounts": "Wenn Sie ein Konto erstellen, speichern wir das Datum und die Version der akzeptierten Bedingungen. Ein Demo-Arbeitsbereich wird nach {hours} Stunden gelöscht."
 }

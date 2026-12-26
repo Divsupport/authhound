@@ -56,6 +56,12 @@ CREATE INDEX IF NOT EXISTS files_job ON files (job_id);
 
 CREATE TABLE IF NOT EXISTS hits (who text NOT NULL, at timestamptz NOT NULL DEFAULT now());
 CREATE INDEX IF NOT EXISTS hits_who ON hits (who, at);
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS terms_version text;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS terms_accepted_at timestamptz;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS is_demo boolean NOT NULL DEFAULT false;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS expires_at timestamptz;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS seen timestamptz NOT NULL DEFAULT now();
 """
 
 

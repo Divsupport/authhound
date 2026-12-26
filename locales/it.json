@@ -76,7 +76,7 @@
   "pricing.unavailable": "Prezzi di esempio. I pagamenti sono in modalità di prova e non viene addebitato nulla.",
   "auth.tab.sign_in": "Accedi",
   "auth.tab.register": "Crea un account",
-  "auth.email": "Email di lavoro",
+  "auth.email": "Email",
   "auth.password": "Password",
   "auth.password.rule": "Usa almeno {min} caratteri. Una frase lunga va bene.",
   "auth.password.show": "Mostra password",
@@ -220,7 +220,7 @@
   "security.passwords.title": "Password",
   "security.passwords.body": "Conserviamo un hash unidirezionale con salt. Non possiamo leggere la password.",
   "security.sessions.title": "Sessioni",
-  "security.sessions.body": "I token di sessione sono salvati come hash e scadono dopo {days} giorni.",
+  "security.sessions.body": "I token di sessione sono salvati come hash. Una sessione termina dopo {idle} ore di inattività e al massimo dopo {days} giorni.",
   "security.isolation.title": "Separazione degli account",
   "security.isolation.body": "Il server controlla il proprietario a ogni richiesta di un caso, rapporto o file.",
   "security.ai.title": "Elaborazione IA",
@@ -271,5 +271,10 @@
   "policy.r4": "Radiografia lombare eseguita",
   "policy.r5": "Questionario di sicurezza RM compilato",
   "home.samples.notes": "Note del caso",
-  "home.evidence.keyword": "Ricerca per parole chiave"
+  "home.evidence.keyword": "Ricerca per parole chiave",
+  "auth.error.common": "Questa password è troppo facile da indovinare. Scegli una frase più lunga.",
+  "auth.error.exists": "Questa email ha già un account. Accedi.",
+  "auth.error.broken": "Qualcosa è andato storto. Riprova.",
+  "auth.demo.label": "Area dimostrativa",
+  "legal.privacy.accounts": "Quando crei un account, registriamo la data e la versione delle condizioni accettate. Un'area dimostrativa viene eliminata dopo {hours} ore."
 }

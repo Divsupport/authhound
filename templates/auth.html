@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% set heading = t("meta.auth.title").split(" | ")[0] %}
+{% block about %}
+<title>{{ t("meta.auth.title") }}</title>
+<meta name="robots" content="noindex">
+{% endblock %}
+{% macro password(id, kind) %}
+<label for="{{ id }}">{{ t("auth.password") }}</label>
+<div class="secret"><input id="{{ id }}" name="password" type="password" autocomplete="{{ kind }}" maxlength="200" required{% if kind == "new-password" %} aria-describedby="rule"{% endif %} dir="ltr"><button type="button" class="peek" aria-controls="{{ id }}" data-show="{{ t("auth.password.show") }}" data-hide="{{ t("auth.password.hide") }}">{{ t("auth.password.show") }}</button></div>
+{% endmacro %}
+{% block content %}
+<div class="wrap auth" id="auth" data-next="{{ next }}" data-errors="{{ errors | tojson | forceescape }}">
+<div class="door">
+<h1>{{ heading }}</h1>
+<div class="tabs" role="tablist" aria-label="{{ heading }}">
+{% for id, key in (("sign-in", "auth.tab.sign_in"), ("register", "auth.tab.register")) %}
+<button type="button" role="tab" id="tab-{{ id }}" aria-controls="{{ id }}" aria-selected="{{ "true" if tab == id else "false" }}" tabindex="{{ 0 if tab == id else -1 }}">{{ t(key) }}</button>
+{% endfor %}
+</div>
+<form id="sign-in" method="post" action="/api/login" role="tabpanel" aria-labelledby="tab-sign-in" novalidate{% if tab != "sign-in" %} hidden{% endif %}>
+<label for="in-email">{{ t("auth.email") }}</label>
+<input id="in-email" name="email" type="email" autocomplete="username" maxlength="200" required dir="ltr">
+{{ password("in-password", "current-password") }}
+<p class="wrong" role="alert"></p>
+<button class="button main">{{ t("auth.sign_in") }}</button>
+</form>
+<form id="register" method="post" action="/api/signup" role="tabpanel" aria-labelledby="tab-register" novalidate{% if tab != "register" %} hidden{% endif %}>
+<label for="new-email">{{ t("auth.email") }}</label>
+<input id="new-email" name="email" type="email" autocomplete="username" maxlength="200" required dir="ltr">
+{{ password("new-password", "new-password") }}
+<p class="soft small" id="rule">{{ t("auth.password.rule", min=product.limits.password_min_length) }}</p>
+{% set terms %}<a href="{{ url("legal") }}#terms" target="_blank">{{ t("legal.terms.title") }}</a>{% endset %}
+{% set privacy %}<a href="{{ url("legal") }}#privacy" target="_blank">{{ t("legal.privacy.title") }}</a>{% endset %}
+<label class="agree"><input type="checkbox" name="terms" required><span>{{ t("auth.accept", terms="[1]", privacy="[2]") | e | replace("[1]", terms) | replace("[2]", privacy) }}</span></label>
+<p class="wrong" role="alert"></p>
+<button class="button main">{{ t("auth.register") }}</button>
+</form>
+</div>
+<aside class="demo">
+<h2>{{ t("auth.demo") }}</h2>
+<p>{{ t("auth.demo.help") }}</p>
+<p>{{ t("notice.global") }}</p>
+<form id="demo" method="post" action="/api/demo"><p class="wrong" role="alert"></p><button class="button">{{ t("auth.demo") }}</button></form>
+</aside>
+</div>
+{% endblock %}
+{% block script %}
+{% include "auth.js" %}
+{% endblock %}

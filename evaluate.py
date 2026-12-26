@@ -1,7 +1,10 @@
 """The exam. Compare the answers with the right answers.
 Run:  uv run evaluate.py baseline      or      uv run evaluate.py ai 0 20
-The two numbers mean: from patient 0 up to patient 20."""
+The two numbers mean: from patient 0 up to patient 20.
+The home page shows the score on patients the app had never seen:
+      PATIENTS=patients_new.json uv run evaluate.py ai"""
 import json
+import os
 import sys
 
 import baseline
@@ -15,7 +18,7 @@ else:
     check_patient = baseline.check_patient
 
 right = dangerous = unclear = total = 0
-for patient in json.load(open("patients.json"))[start:end]:
+for patient in json.load(open(os.getenv("PATIENTS") or "patients.json"))[start:end]:
     answers = check_patient(patient)
     for rule_id, truth in patient["truth"].items():
         said = answers[rule_id]["status"]

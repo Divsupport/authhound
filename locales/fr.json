@@ -76,7 +76,7 @@
   "pricing.unavailable": "Tarifs donnés à titre d'exemple. Les paiements sont en mode test et aucun montant n'est débité.",
   "auth.tab.sign_in": "Connexion",
   "auth.tab.register": "Créer un compte",
-  "auth.email": "Adresse e-mail professionnelle",
+  "auth.email": "Adresse e-mail",
   "auth.password": "Mot de passe",
   "auth.password.rule": "Utilisez au moins {min} caractères. Une longue phrase convient bien.",
   "auth.password.show": "Afficher le mot de passe",
@@ -220,7 +220,7 @@
   "security.passwords.title": "Stockage des mots de passe",
   "security.passwords.body": "Nous conservons une empreinte à sens unique avec sel. Nous ne pouvons pas lire votre mot de passe.",
   "security.sessions.title": "Sessions",
-  "security.sessions.body": "Les jetons de session sont hachés dans notre base de données et expirent après {days} jours.",
+  "security.sessions.body": "Les jetons de session sont hachés dans notre base de données. Une session se termine après {idle} heures d'inactivité, et au plus tard après {days} jours.",
   "security.isolation.title": "Séparation des comptes",
   "security.isolation.body": "Le serveur vérifie le compte propriétaire à chaque demande de dossier, de rapport ou de fichier.",
   "security.ai.title": "Traitement par IA",
@@ -271,5 +271,10 @@
   "policy.r4": "Radiographie lombaire réalisée",
   "policy.r5": "Questionnaire de sécurité IRM rempli",
   "home.samples.notes": "Notes du dossier",
-  "home.evidence.keyword": "Recherche par mots-clés"
+  "home.evidence.keyword": "Recherche par mots-clés",
+  "auth.error.common": "Ce mot de passe est trop facile à deviner. Choisissez une phrase plus longue.",
+  "auth.error.exists": "Un compte existe déjà avec cette adresse e-mail. Connectez-vous.",
+  "auth.error.broken": "Une erreur est survenue. Réessayez.",
+  "auth.demo.label": "Espace de démonstration",
+  "legal.privacy.accounts": "Lorsque vous créez un compte, nous enregistrons la date et la version des conditions acceptées. Un espace de démonstration est supprimé après {hours} heures."
 }

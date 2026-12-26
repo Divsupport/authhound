@@ -6,7 +6,7 @@
 {% for part in ("passwords", "sessions", "isolation", "ai", "limits") %}
 <section>
 <h2>{{ t("security." ~ part ~ ".title") }}</h2>
-<p>{{ t("security." ~ part ~ ".body", days=keep.session_days) }}</p>
+<p>{{ t("security." ~ part ~ ".body", days=keep.session_days, idle=idle_hours) }}</p>
 </section>
 {% endfor %}
 {% if "contact" in pages %}

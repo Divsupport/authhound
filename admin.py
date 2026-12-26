@@ -7,7 +7,8 @@ import db
 
 what = sys.argv[1] if len(sys.argv) > 1 else "stats"
 if what == "stats":
-    row = db.one("""SELECT (SELECT count(*) FROM users) AS members,
+    row = db.one("""SELECT (SELECT count(*) FROM users WHERE NOT is_demo) AS members,
+        (SELECT count(*) FROM users WHERE is_demo) AS demos,
         (SELECT count(*) FROM users WHERE plan = 'pro') AS paying,
         (SELECT count(*) FROM jobs WHERE created > now() - interval '1 day') AS jobs_today,
         (SELECT count(*) FROM jobs WHERE status = 'waiting') AS waiting,
@@ -16,7 +17,7 @@ if what == "stats":
     for name, number in row.items():
         print(f"{name:14} {number}")
 elif what == "password" and len(sys.argv) > 2:       # somebody forgot the password
-    from web import scramble
+    from accounts import scramble
     new = secrets.token_urlsafe(9)
     changed = db.do("UPDATE users SET password = %s WHERE email = %s",
                     scramble(new), sys.argv[2].lower())

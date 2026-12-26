@@ -8,6 +8,7 @@ import traceback
 
 from psycopg.types.json import Jsonb
 
+import accounts
 import db
 import job
 import settings
@@ -95,7 +96,9 @@ def clean():
                   settings.KEEP["case_days"])
             db.do("DELETE FROM hits WHERE at < now() - make_interval(days => %s)",
                   settings.KEEP["rate_limit_log_days"])
-            db.do("DELETE FROM sessions WHERE ends < now()")
+            db.do("DELETE FROM sessions WHERE ends < now() "
+                  "OR seen < now() - make_interval(hours => %s)", accounts.IDLE_HOURS)
+            db.do("DELETE FROM users WHERE is_demo AND expires_at < now()")    # their cases go too
         except Exception as error:
             print("CLEANING LATER", repr(error), flush=True)
         stop.wait(60)

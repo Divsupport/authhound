@@ -76,7 +76,7 @@
   "pricing.unavailable": "Precios de ejemplo. Los pagos están en modo de prueba y no se cobra nada.",
   "auth.tab.sign_in": "Iniciar sesión",
   "auth.tab.register": "Crear cuenta",
-  "auth.email": "Correo profesional",
+  "auth.email": "Correo electrónico",
   "auth.password": "Contraseña",
   "auth.password.rule": "Use al menos {min} caracteres. Una frase larga funciona bien.",
   "auth.password.show": "Mostrar contraseña",
@@ -220,7 +220,7 @@
   "security.passwords.title": "Contraseñas",
   "security.passwords.body": "Guardamos un hash irreversible con sal. No podemos leer su contraseña.",
   "security.sessions.title": "Sesiones",
-  "security.sessions.body": "Los identificadores de sesión se guardan como hash y caducan a los {days} días.",
+  "security.sessions.body": "Los identificadores de sesión se guardan como hash. Una sesión termina tras {idle} horas sin actividad y, como máximo, a los {days} días.",
   "security.isolation.title": "Separación de cuentas",
   "security.isolation.body": "El servidor comprueba el propietario cada vez que se solicita un caso, informe o archivo.",
   "security.ai.title": "Uso de IA",
@@ -271,5 +271,10 @@
   "policy.r4": "Radiografía lumbar realizada",
   "policy.r5": "Cuestionario de seguridad de RM completado",
   "home.samples.notes": "Notas del caso",
-  "home.evidence.keyword": "Búsqueda por palabras clave"
+  "home.evidence.keyword": "Búsqueda por palabras clave",
+  "auth.error.common": "Esta contraseña es demasiado fácil de adivinar. Elija una frase más larga.",
+  "auth.error.exists": "Este correo ya tiene una cuenta. Inicie sesión.",
+  "auth.error.broken": "Algo ha fallado. Vuelva a intentarlo.",
+  "auth.demo.label": "Espacio de demostración",
+  "legal.privacy.accounts": "Al crear una cuenta, registramos la fecha y la versión de los términos aceptados. Un espacio de demostración se elimina a las {hours} horas."
 }

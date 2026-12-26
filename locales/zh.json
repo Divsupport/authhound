@@ -76,7 +76,7 @@
   "pricing.unavailable": "示例价格。付款处于测试模式，不会实际扣款。",
   "auth.tab.sign_in": "登录",
   "auth.tab.register": "创建账户",
-  "auth.email": "工作邮箱",
+  "auth.email": "邮箱",
   "auth.password": "密码",
   "auth.password.rule": "至少使用 {min} 个字符。较长的短语是不错的选择。",
   "auth.password.show": "显示密码",
@@ -220,7 +220,7 @@
   "security.passwords.title": "密码存储",
   "security.passwords.body": "我们仅存储加盐的单向哈希值，无法读取您的密码。",
   "security.sessions.title": "会话",
-  "security.sessions.body": "会话令牌以哈希形式存储，并在 {days} 天后过期。",
+  "security.sessions.body": "会话令牌以哈希形式存储。会话在 {idle} 小时无活动后结束，最长不超过 {days} 天。",
   "security.isolation.title": "账户隔离",
   "security.isolation.body": "每次请求病例、报告或文件时，服务器都会核实账户归属。",
   "security.ai.title": "AI 处理",
@@ -271,5 +271,10 @@
   "policy.r4": "已完成腰椎 X 光检查",
   "policy.r5": "已完成 MRI 安全问卷",
   "home.samples.notes": "病例记录",
-  "home.evidence.keyword": "关键词搜索"
+  "home.evidence.keyword": "关键词搜索",
+  "auth.error.common": "此密码太容易被猜到。请选择更长的短语。",
+  "auth.error.exists": "该邮箱已有账户。请直接登录。",
+  "auth.error.broken": "出现问题。请重试。",
+  "auth.demo.label": "演示工作区",
+  "legal.privacy.accounts": "创建账户时，我们会记录日期以及您接受的条款版本。演示工作区将在 {hours} 小时后删除。"
 }

@@ -26,7 +26,7 @@ def row(findings=None, **more):
 def show(code, saved):
     words = pages.tools(code)
     ready = report.prepare(saved, words["t"], words["day"])
-    return ready, pages.draw("report", code, user={"email": "a@example.com"}, report=ready,
+    return ready, pages.draw("report", code, user={"email": "a@example.com", "is_demo": False}, report=ready,
                              place=lambda c: f"/{c}/app/runs/7")
 
 
