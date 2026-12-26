@@ -106,13 +106,24 @@ def sign_in(language, tab="sign-in", wanted="/app"):
 PROBLEMS = {**{code: "intake.error." + code for code in (
     "reference", "date", "note", "future", "identifier", "limit", "length", "synthetic", "line")},
     "empty": "intake.empty", "quota": "app.quota.reached.body", "capacity": "common.capacity",
-    "session": "common.session_expired", "offline": "common.offline", "broken": "auth.error.broken"}
+    "session": "common.session_expired", "offline": "common.offline", "broken": "auth.error.broken",
+    "month": "app.quota.month_reached.body"}
+ACCOUNT_PROBLEMS = {"password": "auth.error.password", "common": "auth.error.common", "rate": "auth.error.rate",
+                    "wrong": "account.password.wrong", "billing": "account.billing.error",
+                    "session": "common.session_expired", "offline": "common.offline", "broken": "auth.error.broken"}
 
 
-def new_case(language, user, left, limit):
+def account(language, user, quota, events, can_pay, paid):
+    """Plan, password, activity, export and deletion."""
+    return draw("account", language, user=user, quota=quota, events=events, can_pay=can_pay, paid=paid,
+                errors={code: WORDS[language][key] for code, key in ACCOUNT_PROBLEMS.items()},
+                place=lambda code: f"/{code}/app/account")
+
+
+def new_case(language, user, quota):
     """The page where a member writes a new case."""
     cases = [{"key": case["key"], "notes": case["notes"]} for case in samples.CASES]
-    return draw("workspace", language, user=user, left=left, limit=limit, samples=cases, today=samples.ASKED,
+    return draw("workspace", language, user=user, quota=quota, samples=cases, today=samples.ASKED,
                 errors={code: WORDS[language][key] for code, key in PROBLEMS.items()},
                 place=lambda code: f"/{code}/app")
 

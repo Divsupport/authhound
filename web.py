@@ -4,7 +4,7 @@ import hmac
 import json
 import os
 import secrets
-from pathlib import Path
+from datetime import datetime, timezone
 from urllib.parse import quote, urlencode
 
 from anyio import CapacityLimiter, to_thread
@@ -16,10 +16,12 @@ from starlette.responses import JSONResponse, PlainTextResponse, RedirectRespons
 from starlette.routing import Route
 
 import accounts
+import activity
 import db
 import history
 import intake
 import job
+import limits
 import pages
 import pay
 import report
@@ -27,15 +29,10 @@ import settings
 from safety import Guard
 
 # prices and limits come from config/product.json
-FREE = settings.PLANS["sandbox"]["checks_per_day"]
-PRO = settings.PLANS["professional"]["checks_per_day"]
-EXTRA = settings.extra_checks()                       # only on your own computer
 SESSION_DAYS = settings.KEEP["session_days"]
 EVERYBODY = int(os.getenv("ALL_PER_DAY") or 500)      # all members together: guards your bill
 MAX_LETTERS = 400_000                                 # the longest message we read
 SAFE_COOKIE = pay.SITE.startswith("https")
-HERE = Path(__file__).parent
-ACCOUNT = (HERE / "page.html").read_text(encoding="utf-8")
 SCRAMBLERS = CapacityLimiter(2)                       # each one needs 128 MB: two at a time
 PRIVATE = {"Cache-Control": "no-store", "X-Robots-Tag": "noindex"}   # pages about one member
 
@@ -88,8 +85,13 @@ def too_often(key, limit, minutes):
 
 def refuse(code, status=400, **numbers):
     """A problem with a code. The page shows it in the reader's language."""
-    text = pages.WORDS["en"]["auth.error." + code].format(**numbers)
+    text = pages.WORDS["en"][pages.ACCOUNT_PROBLEMS.get(code, "auth.error." + code)].format(**numbers)
     return JSONResponse({"error": text, "code": code, "numbers": numbers}, status)
+
+
+def remember(request, user_id, action, target=""):
+    """Write one line in the activity log."""
+    db.do(activity.ADD, *activity.entry(request, user_id, action, target))
 
 
 def takes_json(work, lanes=None):
@@ -125,7 +127,10 @@ def signup(request, data):
     row = db.one("INSERT INTO users (email, password, terms_version, terms_accepted_at) "
                  "VALUES (%s, %s, %s, now()) ON CONFLICT DO NOTHING RETURNING id",
                  email, accounts.scramble(password), accounts.TERMS)
-    return let_in(row["id"]) if row else refuse("exists", 409)
+    if not row:
+        return refuse("exists", 409)
+    remember(request, row["id"], "sign_up")
+    return let_in(row["id"])
 
 
 def login(request, data):
@@ -135,10 +140,13 @@ def login(request, data):
         return refuse("rate", 429, minutes=15)
     user = db.one("SELECT * FROM users WHERE email = %s", email)
     if not accounts.fits(password, user["password"] if user else accounts.NOBODY):
+        if user:                                      # an unknown email is not written down
+            remember(request, user["id"], "sign_in_failed")
         return refuse("credentials", 401)
     if accounts.is_old(user["password"]):             # an older account: scramble it the stronger way
         db.do("UPDATE users SET password = %s WHERE id = %s AND password = %s",
               accounts.scramble(password), user["id"], user["password"])
+    remember(request, user["id"], "sign_in")
     return let_in(user["id"])
 
 
@@ -149,27 +157,32 @@ def demo(request, data):
     row = db.one("INSERT INTO users (email, password, is_demo, expires_at) "
                  "VALUES (%s, 'none', true, now() + make_interval(hours => %s)) RETURNING id",
                  f"demo-{secrets.token_hex(8)}@demo.invalid", accounts.DEMO_HOURS)
+    remember(request, row["id"], "demo_open")
     return let_in(row["id"], accounts.DEMO_HOURS)
 
 
 def new_password(request, data):
     user = who(request)
     if not user or user["is_demo"]:
-        return problem("Please log in first.", 401)
+        return refuse("session", 401)
     if too_often(f'password {user["id"]}', 10, 15):
         return refuse("rate", 429, minutes=15)
     if not accounts.fits(str(data.get("password") or "")[:accounts.LONGEST], user["password"]):
-        return problem("Your current password is wrong.", 401)
+        return refuse("wrong", 401)
     fresh = str(data.get("new") or "")
     wrong = accounts.password_problem(fresh, user["email"])
     if wrong:
         return refuse(wrong, min=accounts.SHORTEST)
     db.do("UPDATE users SET password = %s WHERE id = %s", accounts.scramble(fresh), user["id"])
     db.do("DELETE FROM sessions WHERE user_id = %s", user["id"])       # sign out every device
+    remember(request, user["id"], "password_change")
     return let_in(user["id"])                                          # and sign this one in again
 
 
 def logout(request):
+    user = who(request)
+    if user:
+        remember(request, user["id"], "sign_out")
     db.do("DELETE FROM sessions WHERE token = %s", short(request.cookies.get("session", "")))
     reply = answer({"ok": True})
     reply.delete_cookie("session")
@@ -178,30 +191,12 @@ def logout(request):
 
 # ---------- jobs ----------
 
-def used_today(line, user_id=None):
-    """Broken jobs do not count."""
-    sql = "SELECT count(*) AS n FROM jobs WHERE created >= date_trunc('day', now()) "
-    if user_id:
-        return line.execute(sql + "AND status <> 'failed' AND user_id = %s",
-                            (user_id,)).fetchone()["n"]
-    return line.execute(sql).fetchone()["n"]
+def quota_of(line, user):
+    return limits.quota(user["plan"], line.execute(limits.USED, (user["id"],)).fetchone())
 
 
-def me(request):
-    user = who(request)
-    about = {"name": job.NAME, "color": job.COLOR, "price": job.PRICE,
-             "free": FREE, "pro": PRO, "can_pay": pay.READY}
-    if not user:
-        return answer({"app": about, "user": None})
-    with db.pool.connection() as line:
-        used = used_today(line, user["id"])
-    limit = limit_of(user)
-    return answer({"app": about, "user": {"email": user["email"], "plan": user["plan"], "demo": user["is_demo"],
-                                          "left": max(0, limit - used)}})
-
-
-def limit_of(user):
-    return (PRO if user["plan"] == "pro" else FREE) + EXTRA
+def checks_by_everybody(line):
+    return line.execute("SELECT count(*) AS n FROM jobs WHERE created >= date_trunc('day', now())").fetchone()["n"]
 
 
 def new_case(request, data):
@@ -219,13 +214,18 @@ def new_case(request, data):
         same = line.execute("SELECT id FROM jobs WHERE user_id = %s AND key = %s", (user["id"], key)).fetchone()
         if same:                                      # the same click arrived twice: one case, one check
             return answer({"id": same["id"]})
-        if used_today(line, user["id"]) >= limit_of(user):
-            return refuse_case("quota", 429, limit=limit_of(user), time="00:00 UTC")
-        if used_today(line) >= EVERYBODY:
+        quota = quota_of(line, user)
+        if not quota["month_left"]:
+            again = limits.next_month(datetime.now(timezone.utc).date())
+            return refuse_case("month", 429, limit=quota["month"], date=again.isoformat())
+        if not quota["day_left"]:
+            return refuse_case("quota", 429, limit=quota["day"], time="00:00 UTC")
+        if checks_by_everybody(line) >= EVERYBODY:
             return refuse_case("capacity", 503)
         new = line.execute("INSERT INTO jobs (user_id, action, inputs, urgent, key) "
                            "VALUES (%s, 'check', %s, %s, %s) RETURNING id",
                            (user["id"], Jsonb(inputs), user["plan"] == "pro", key)).fetchone()["id"]
+        line.execute(activity.ADD, activity.entry(request, user["id"], "case_submit", new))
     return answer({"id": new})
 
 
@@ -264,7 +264,7 @@ def go_pay(request):
     if not user:
         return problem("Please log in first.", 401)
     if not pay.READY or user["is_demo"]:
-        return problem("Payments are not switched on yet.")
+        return refuse("billing")
     return answer({"url": pay.manage_page(user) if user["plan"] == "pro" else pay.pay_page(user)})
 
 
@@ -275,21 +275,53 @@ async def stripe_says(request):
         return problem("Not from Stripe.")
     thing = (await request.json())["data"]["object"]
     if thing.get("customer"):
-        await run_in_threadpool(pay.refresh_plan, thing["customer"])
+        await run_in_threadpool(new_plan, request, thing["customer"])
     return answer({"ok": True})
+
+
+def new_plan(request, customer):
+    find = "SELECT id, plan FROM users WHERE stripe_customer = %s"
+    before = db.one(find, customer)
+    pay.refresh_plan(customer)
+    after = db.one(find, customer)
+    if before and after and before["plan"] != after["plan"]:
+        remember(request, after["id"], "plan_change", after["plan"])
+
+
+def export(request):
+    """Everything we keep about this member, in one file. No password and no cookies."""
+    user = who(request)
+    if not user:
+        return refuse("session", 401)
+    if too_often(f'export {user["id"]}', 10, 60):
+        return refuse("rate", 429, minutes=60)
+    remember(request, user["id"], "data_export")
+    cases = db.many("SELECT id, status, inputs, result, error, created, finished FROM jobs WHERE user_id = %s "
+                    "ORDER BY id", user["id"])
+    events = db.many("SELECT at, action, target FROM events WHERE actor = %s ORDER BY id", str(user["id"]))
+    data = {"exported": datetime.now(timezone.utc),
+            "account": {name: user[name] for name in ("email", "plan", "created", "terms_version",
+                                                      "terms_accepted_at", "is_demo", "expires_at")},
+            "cases": cases, "activity": events}
+    text = json.dumps(data, ensure_ascii=False, indent=2, default=lambda moment: moment.isoformat())
+    return Response(text, media_type="application/json", headers={
+        **PRIVATE, "Content-Disposition": 'attachment; filename="authhound-export.json"'})
 
 
 def delete_me(request, data):
     user = who(request)
     if not user:
-        return problem("Please log in first.", 401)
+        return refuse("session", 401)
     if not user["is_demo"]:
         if too_often(f'password {user["id"]}', 10, 15):
             return refuse("rate", 429, minutes=15)
         if not accounts.fits(str(data.get("password") or "")[:accounts.LONGEST], user["password"]):
-            return problem("Wrong password.", 401)
+            return refuse("wrong", 401)
     pay.stop_paying(user)                                  # first stop the payments
-    db.do("DELETE FROM users WHERE id = %s", user["id"])   # jobs and files go too
+    remember(request, user["id"], "account_delete")
+    with db.pool.connection() as line:                     # both, or nothing
+        line.execute(activity.FORGET, (activity.nobody(), str(user["id"])))
+        line.execute("DELETE FROM users WHERE id = %s", (user["id"],))      # cases, files and sessions go too
     return answer({"ok": True})
 
 
@@ -309,14 +341,31 @@ def case_page(language):
             new = "new" in request.query_params
             return to_the_door(request, language, tab="register" if new else "sign-in", next=f"/{language}/app")
         with db.pool.connection() as line:
-            used = used_today(line, user["id"])
-        limit = limit_of(user)
-        return pages.reply(pages.new_case(language, user, max(0, limit - used), limit), headers=PRIVATE)
+            quota = quota_of(line, user)
+        return pages.reply(pages.new_case(language, user, quota), headers=PRIVATE)
     return view
 
 
-def account_page(request):
-    return pages.reply(ACCOUNT, headers=PRIVATE) if who(request) else to_the_door(request)
+def account_page(language):
+    def view(request):
+        user = who(request)
+        if not user:
+            return to_the_door(request, language, next=request.url.path)
+        with db.pool.connection() as line:
+            quota = quota_of(line, user)
+        day = pages.tools(language)["day"]
+        events = [{**e, "iso": e["at"].isoformat(), "day": day(e["at"].date().isoformat())}
+                  for e in db.many(activity.LATEST, str(user["id"]), 8)]
+        html = pages.account(language, user, quota, events, pay.READY and not user["is_demo"],
+                             "paid" in request.query_params)
+        return pages.reply(html, headers=PRIVATE)
+    return view
+
+
+def account_language(request):
+    language = pages.best_language(request.headers.get("accept-language"))
+    more = "?paid=yes" if "paid" in request.query_params else ""
+    return RedirectResponse(f"/{language}/app/account{more}", 302, headers=PRIVATE)
 
 
 def to_the_door(request, language=None, **more):
@@ -380,6 +429,8 @@ def report_page(language):
         if not user:
             return to_the_door(request, language, next=request.url.path)
         number = request.path_params["id"]
+        if found and found["state"] not in ("queued", "running"):
+            remember(request, user["id"], "report_open", number)
         html = pages.draw("report" if found else "not_found", language, user=user, report=found,
                           place=lambda code: f"/{code}/app/runs/{number}")
         return pages.reply(html, 200 if found else 404, headers=PRIVATE)
@@ -391,6 +442,7 @@ def report_letter(language):
         user, found = find_report(request, language)
         if not found or not found["letter"]:
             return problem("Not found.", 404)
+        remember(request, user["id"], "letter_export", found["id"])
         return PlainTextResponse(found["letter"], headers={**PRIVATE,
             "Content-Disposition": f'attachment; filename="authhound-{found["id"]}.txt"'})
     return view
@@ -407,19 +459,20 @@ def health(request):
 
 
 async def crashed(request, error):
-    print("CRASH", request.url.path, repr(error), flush=True)
+    print("CRASH", getattr(request.state, "request_id", ""), request.url.path, repr(error), flush=True)
     return problem("Something broke on our side. Please try again.", 500)
 
 
 routes = [
-    Route("/app", workspace), Route("/app/account", account_page), Route("/health", health), *pages.routes,
+    Route("/app", workspace), Route("/app/account", account_language), Route("/health", health), *pages.routes,
     *[Route(f"/{code}/app", case_page(code)) for code in pages.LANGUAGES],
+    *[Route(f"/{code}/app/account", account_page(code)) for code in pages.LANGUAGES],
     Route("/auth", to_the_door), *[Route(f"/{code}/auth", sign_in_page(code)) for code in pages.LANGUAGES],
     Route("/app/runs", history_language), Route("/app/runs/{id:int}", report_language),
     *[Route(f"/{code}/app/runs", history_page(code)) for code in pages.LANGUAGES],
     *[Route(f"/{code}/app/runs/{{id:int}}", report_page(code)) for code in pages.LANGUAGES],
     *[Route(f"/{code}/app/runs/{{id:int}}/letter", report_letter(code)) for code in pages.LANGUAGES],
-    Route("/api/me", me),
+    Route("/api/export", export),
     Route("/api/signup", takes_json(signup, SCRAMBLERS), methods=["POST"]),
     Route("/api/login", takes_json(login, SCRAMBLERS), methods=["POST"]),
     Route("/api/demo", takes_json(demo), methods=["POST"]),

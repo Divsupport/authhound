@@ -66,9 +66,9 @@ def test_every_sample_is_a_good_case():
 
 @pytest.mark.parametrize("code", pages.LANGUAGES)
 def test_new_case_page_in_every_language(code):
-    html = pages.new_case(code, USER, 2, 3)
+    html = pages.new_case(code, USER, {"day": 3, "day_left": 2, "month": 30, "month_left": 11})
     errors = json.loads(unescape(re.search('data-errors="([^"]*)"', html)[1]))
     assert set(errors) == set(pages.PROBLEMS) and "{number}" in errors["note"]
     assert len(json.loads(unescape(re.search('data-samples="([^"]*)"', html)[1]))) == 3
-    assert f'href="/{code}/app"' in html and "/app/account" in html and 'href="/app"' not in html
+    assert f'href="/{code}/app"' in html and f"/{code}/app/account" in html and 'href="/app"' not in html
     assert not re.search("[\U0001F000-\U0001FAFF\u2600-\u27BF]", html)

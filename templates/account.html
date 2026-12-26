@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block about %}
+<title>{{ t("account.title") }} | AuthHound</title>
+<meta name="robots" content="noindex">
+{% endblock %}
+{% block content %}
+<div class="wrap paper account" id="account" data-home="{{ url("home") }}" data-errors="{{ errors | tojson | forceescape }}">
+<h1>{{ t("account.title") }}</h1>
+<p class="who"><bdi>{{ t("auth.demo.label") if user.is_demo else user.email }}</bdi><button type="button" class="button" id="out">{{ t("app.sign_out") }}</button></p>
+{% if user.is_demo %}
+<p class="soft">{{ t("auth.demo.help") }}</p>
+{% endif %}
+{% if paid %}
+<p class="good" role="status">{{ t("account.billing.pending") }}</p>
+{% endif %}
+<section>
+<h2>{{ t("account.plan") }}</h2>
+<p><strong>{{ t("pricing.professional" if user.plan == "pro" else "pricing.sandbox") }}</strong></p>
+{% for left, limit, key in ((quota.day_left, quota.day, "app.quota"), (quota.month_left, quota.month, "app.quota.month")) %}
+<p class="amount">{{ t(key, remaining=number(left), limit=number(limit)) }}<span class="track" aria-hidden="true"><i style="width:{{ (100 * left / limit) | round(1) }}%"></i></span></p>
+{% endfor %}
+{% if can_pay %}
+<p><button type="button" class="button" id="billing">{{ t("account.billing" if user.plan == "pro" else "pricing.choose_pro") }}</button></p><p class="wrong" role="alert"></p>
+{% endif %}
+</section>
+{% if not user.is_demo %}
+<section>
+<h2>{{ t("account.password") }}</h2>
+<form id="password" method="post" action="/api/password" data-done="{{ t("account.password.done") }}" novalidate>
+<input type="email" name="email" autocomplete="username" value="{{ user.email }}" hidden>
+<label for="now">{{ t("account.password.current") }}</label><input id="now" name="now" type="password" autocomplete="current-password" maxlength="200" required dir="ltr">
+<label for="fresh">{{ t("account.password.new") }}</label><input id="fresh" name="fresh" type="password" autocomplete="new-password" maxlength="200" required dir="ltr" aria-describedby="rule">
+<p class="soft small" id="rule">{{ t("auth.password.rule", min=product.limits.password_min_length) }}</p>
+<p class="wrong" role="alert"></p><p class="good" role="status"></p>
+<button class="button">{{ t("account.password") }}</button>
+</form>
+</section>
+{% endif %}
+<section>
+<h2>{{ t("account.activity") }}</h2>
+<p class="soft">{{ t("account.activity.help", days=keep.audit_event_days) }}</p>
+<ul class="log">{% for e in events %}<li><span>{{ t("event." ~ e.action) }}{% if e.action in ("case_submit", "report_open", "letter_export") %} <bdi class="soft">#{{ e.target }}</bdi>{% endif %}</span><time datetime="{{ e.iso }}">{{ e.day }}</time></li>{% endfor %}</ul>
+</section>
+<section>
+<h2>{{ t("account.export") }}</h2>
+<p>{{ t("account.export.help") }}</p>
+<p><a class="button" id="export" href="/api/export" download="authhound-export.json" data-busy="{{ t("account.export.loading") }}" data-done="{{ t("account.export.success") }}">{{ t("account.export") }}</a></p><p class="wrong" role="alert"></p><p class="good" role="status"></p>
+</section>
+<section>
+<h2>{{ t("account.delete") }}</h2>
+<p>{{ t("account.delete.body", days=keep.backup_days) }}</p>
+<p><button type="button" class="button" id="leave" aria-expanded="false" aria-controls="delete">{{ t("account.delete") }}</button></p>
+<form id="delete" method="post" action="/api/delete-me" novalidate hidden>
+{% if not user.is_demo %}
+<label for="sure">{{ t("account.delete.confirm") }}</label><input id="sure" name="sure" type="password" autocomplete="current-password" maxlength="200" required dir="ltr">
+{% endif %}
+<p class="wrong" role="alert"></p>
+<div class="actions"><button class="button danger">{{ t("account.delete.submit") }}</button><button type="button" class="button" id="stay">{{ t("account.delete.cancel") }}</button></div>
+</form>
+</section>
+</div>
+{% endblock %}
+{% block script %}
+{% include "account.js" %}
+{% endblock %}

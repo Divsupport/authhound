@@ -2,6 +2,7 @@
 import base64
 import hashlib
 import re
+import secrets
 from urllib.parse import urlsplit
 
 from starlette.datastructures import Headers, MutableHeaders
@@ -39,10 +40,13 @@ class Guard:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
+        number = secrets.token_hex(6)                          # one number for this visit, to find it in the logs
+        scope.setdefault("state", {})["request_id"] = number
 
         async def careful_send(message):
             if message["type"] == "http.response.start":
                 headers = MutableHeaders(scope=message)
+                headers["X-Request-Id"] = number
                 for name, value in self.rules.items():
                     headers.setdefault(name, value)
             await send(message)

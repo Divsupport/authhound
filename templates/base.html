@@ -1,7 +1,7 @@
 {% from "icons.html" import emblem, icon %}
 {% macro links() %}
 {% if user %}
-<a href="{{ workspace }}">{{ t("app.nav.new") }}</a><a href="{{ workspace }}/runs">{{ t("app.nav.runs") }}</a><a href="/app/account">{{ t("app.nav.account") }}</a>
+<a href="{{ workspace }}">{{ t("app.nav.new") }}</a><a href="{{ workspace }}/runs">{{ t("app.nav.runs") }}</a><a href="{{ workspace }}/account">{{ t("app.nav.account") }}</a>
 {% else %}
 <a href="{{ url("home") }}#samples">{{ t("nav.product") }}</a><a href="{{ url("home") }}#how">{{ t("nav.how") }}</a><a href="{{ url("home") }}#pricing">{{ t("nav.pricing") }}</a>
 {% if "security" in pages %}<a href="{{ url("security") }}">{{ t("nav.security") }}</a>{% endif %}{% if "about" in pages %}<a href="{{ url("about") }}">{{ t("nav.about") }}</a>{% endif %}{% if "contact" in pages %}<a href="{{ url("contact") }}">{{ t("nav.contact") }}</a>{% endif %}

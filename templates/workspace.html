@@ -6,7 +6,7 @@
 {% block content %}
 <div class="wrap intake" id="intake" data-errors="{{ errors | tojson | forceescape }}" data-samples="{{ samples | tojson | forceescape }}" data-asked="{{ today }}" data-imported="{{ t("intake.lines.success", count="{count}") }}" data-replace="{{ t("intake.sample.replace") }}" data-remove="{{ t("intake.note.remove", number="{number}") }}" data-most="{{ product.limits.notes_per_case }}">
 <h1>{{ t("intake.title") }}</h1>
-<p class="soft">{{ t("app.quota", remaining=left, limit=limit) }}</p>
+<p class="soft">{{ t("app.quota", remaining=number(quota.day_left), limit=number(quota.day)) }} &middot; {{ t("app.quota.month", remaining=number(quota.month_left), limit=number(quota.month)) }}</p>
 <div class="pick"><h2 id="pick">{{ t("intake.sample") }}</h2><div role="group" aria-labelledby="pick">{% for s in samples %}<button type="button" class="button" data-sample="{{ s.key }}">{{ t("home.samples." ~ s.key) }}</button>{% endfor %}</div></div>
 <form id="case" novalidate>
 <div class="facts">

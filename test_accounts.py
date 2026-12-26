@@ -39,7 +39,7 @@ def test_password_rules(password, code):
 
 
 @pytest.mark.parametrize("wanted,goes", [
-    ("/app", "/app"), ("/fr/app/runs/7", "/fr/app/runs/7"), ("/fr/app/runs", "/fr/app/runs"), ("/app/runs/../x", "/app"),
+    ("/app", "/app"), ("/fr/app/runs/7", "/fr/app/runs/7"), ("/fr/app/runs", "/fr/app/runs"), ("/de/app/account", "/de/app/account"), ("/app/runs/../x", "/app"),
     ("https://bad.example", "/app"), ("//bad.example", "/app"),
     ("/app\n", "/app"), ("/api/logout", "/app"), ("javascript:alert(1)", "/app"), (None, "/app")])
 def test_after_sign_in_you_stay_on_our_site(wanted, goes):

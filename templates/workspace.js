@@ -2,7 +2,10 @@
   const $ = id => document.getElementById(id), page = $("intake"), form = $("case"), list = $("notes");
   const errors = JSON.parse(page.dataset.errors), samples = JSON.parse(page.dataset.samples), most = Number(page.dataset.most);
   const fill = (text, numbers = {}) => text.replace(/{(\w+)}/g, (_, name) => numbers[name]);
-  const words = (code, numbers) => fill(errors[code] || errors.broken, numbers);
+  const words = (code, numbers = {}) => {
+    if (numbers.date) numbers = {...numbers, date: new Date(numbers.date).toLocaleDateString(document.documentElement.lang, {dateStyle: "long", timeZone: "UTC"})};
+    return fill(errors[code] || errors.broken, numbers);
+  };
   let key = crypto.randomUUID?.() || String(Math.random()).slice(2), changed = false, unique = 0;
 
   // ---------- the list of notes

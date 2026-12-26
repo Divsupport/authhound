@@ -19,6 +19,7 @@
 <p>{{ t("legal.privacy.data") }} {{ t("legal.privacy.basis") }}</p>
 <p>{{ t("legal.privacy.accounts", hours=demo_hours) }}</p>
 <p>{{ t("legal.privacy.retention", case_days=keep.case_days, backup_days=keep.backup_days, session_days=keep.session_days, rate_days=keep.rate_limit_log_days) }}</p>
+<p>{{ t("legal.privacy.activity", days=keep.audit_event_days) }}</p>
 <p>{{ t("legal.privacy.cookies") }}</p>
 <p>{{ t("legal.privacy.rights") }}{% if "contact" in pages %} <a href="{{ url("contact") }}">{{ t("nav.contact") }}</a>{% endif %}</p>
 {% set cnil %}<a href="https://www.cnil.fr" dir="ltr">cnil.fr</a>{% endset %}

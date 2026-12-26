@@ -74,4 +74,4 @@ def real_email(email):
 
 def next_page(wanted):
     """Where to go after signing in. Only our own app pages, never another website."""
-    return wanted if re.fullmatch(r"(/[a-z]{2})?/app(/runs(/[0-9]{1,18})?)?", wanted or "") else "/app"
+    return wanted if re.fullmatch(r"(/[a-z]{2})?/app(/account|/runs(/[0-9]{1,18})?)?", wanted or "") else "/app"

@@ -61,6 +61,16 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS terms_version text;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS terms_accepted_at timestamptz;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS is_demo boolean NOT NULL DEFAULT false;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS expires_at timestamptz;
+CREATE TABLE IF NOT EXISTS events (
+    id bigserial PRIMARY KEY,
+    at timestamptz NOT NULL DEFAULT now(),
+    actor text NOT NULL,
+    action text NOT NULL,
+    target text NOT NULL DEFAULT '',
+    request_id text NOT NULL DEFAULT '');
+CREATE INDEX IF NOT EXISTS events_actor ON events (actor, id);
+CREATE INDEX IF NOT EXISTS events_at ON events (at);
+
 ALTER TABLE jobs ADD COLUMN IF NOT EXISTS key text;
 CREATE UNIQUE INDEX IF NOT EXISTS jobs_key ON jobs (user_id, key);
 ALTER TABLE sessions ADD COLUMN IF NOT EXISTS seen timestamptz NOT NULL DEFAULT now();
