@@ -180,7 +180,7 @@ let app, user;
 // ---------- start ----------
 async function start() {
   ({ app, user } = await call("/api/me"));
-  if (!user) return location.replace("/app");       // the front desk sends strangers to the sign-in page
+  if (!user) return location.replace("/app");      // the front desk sends strangers to the sign-in page
   document.title = app.name;
   document.documentElement.style.setProperty("--c", app.color);
   document.getElementById("title").replaceChildren(make("a", app.name, { href: "/",
@@ -193,46 +193,14 @@ async function start() {
 // ---------- the app ----------
 function showApp() {
   if (new URLSearchParams(location.search).get("paid")) {
-    history.replaceState(null, "", "/app");
+    history.replaceState(null, "", "/app/account");
     const thanks = card(); thanks.append(make("p",
       "Thank you! Your Pro plan starts in a few seconds.", { className: "good" }));
     setTimeout(start, 4000);
   }
-  for (const [action, info] of Object.entries(app.actions)) showForm(action, info);
+  const c = card(); c.append(make("a", "New case", { className: "btn line", href: "/app" }));
   showOldJobs();
   showAccount();
-}
-
-function showForm(action, info) {
-  const c = card(info.title), form = make("form"), errors = make("div");
-  c.append(make("p", app.warning, { className: "warn" }));
-  for (const f of info.fields) {
-    const id = action + "-" + f.name;
-    let box;
-    if (f.type === "long") box = make("textarea", f.start || "");
-    else if (f.type === "choice") {
-      box = make("select");
-      for (const o of f.options) box.append(make("option", o, { value: o }));
-    } else box = make("input", null, { type: f.type === "text" ? "text" : f.type });
-    if (f.type === "file") box.accept = f.accept;
-    if (f.type === "checkbox") box.value = "yes";
-    if (f.start && f.type !== "long") box.value = f.start;
-    box.name = f.name; box.id = id;
-    if (f.type === "checkbox") {
-      const l = make("label"); l.append(box, f.label); form.append(l);
-    } else form.append(make("label", f.label, { htmlFor: id }), box);
-  }
-  const button = make("button", info.button);
-  form.append(button);
-  c.append(form, errors);
-  form.onsubmit = event => {
-    event.preventDefault();
-    attempt(button, errors, async () => {
-      const data = new FormData(form); data.append("action", action);
-      const { id } = await call("/api/jobs", { method: "POST", body: data });
-      location.href = "/app/runs/" + id;            // the report page waits for the answer
-    });
-  };
 }
 
 let oldJobs;
@@ -243,11 +211,10 @@ async function fillOldJobs() {
   const c = oldJobs;
   const jobs = await call("/api/jobs");
   c.replaceChildren(make("h2", "Your last jobs"));
-  if (!jobs.length) return c.append(make("p", "Nothing yet. Try something above!"));
+  if (!jobs.length) return c.append(make("p", "No cases yet."));
   for (const j of jobs) {
     const b = make("a", "Open", { className: "btn line", href: "/app/runs/" + j.id }), p = make("p");
-    p.append(`${new Date(j.created).toLocaleString()}: ${app.actions[j.action]?.title || j.action}`
-             + ` (${j.status}) `, b);
+    p.append(`${new Date(j.created).toLocaleString()} (${j.status}) `, b);
     c.append(p);
   }
 }

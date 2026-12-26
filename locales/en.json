@@ -276,5 +276,10 @@
   "auth.error.exists": "This email already has an account. Sign in instead.",
   "auth.error.broken": "Something went wrong. Try again.",
   "auth.demo.label": "Demo workspace",
-  "legal.privacy.accounts": "When you create an account, we record the date and the version of the terms you accepted. A demo workspace is deleted after {hours} hours."
+  "legal.privacy.accounts": "When you create an account, we record the date and the version of the terms you accepted. A demo workspace is deleted after {hours} hours.",
+  "common.optional": "optional",
+  "intake.error.note": "Note {number} needs a valid date and some text.",
+  "intake.error.length": "This case is too long. The limit is {count} characters.",
+  "intake.error.reference": "Use up to 40 letters, numbers, spaces or dashes, without personal details.",
+  "intake.sample.replace": "Replace the notes you have entered?"
 }

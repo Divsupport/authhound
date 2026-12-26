@@ -276,5 +276,10 @@
   "auth.error.exists": "Este correo ya tiene una cuenta. Inicie sesión.",
   "auth.error.broken": "Algo ha fallado. Vuelva a intentarlo.",
   "auth.demo.label": "Espacio de demostración",
-  "legal.privacy.accounts": "Al crear una cuenta, registramos la fecha y la versión de los términos aceptados. Un espacio de demostración se elimina a las {hours} horas."
+  "legal.privacy.accounts": "Al crear una cuenta, registramos la fecha y la versión de los términos aceptados. Un espacio de demostración se elimina a las {hours} horas.",
+  "common.optional": "opcional",
+  "intake.error.note": "La nota {number} necesita una fecha válida y un texto.",
+  "intake.error.length": "Este caso es demasiado largo. El límite es de {count} caracteres.",
+  "intake.error.reference": "Use hasta 40 letras, números, espacios o guiones, sin datos personales.",
+  "intake.sample.replace": "¿Sustituir las notas que ha escrito?"
 }

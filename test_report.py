@@ -90,3 +90,10 @@ def test_bad_records_are_refused(record, code):
     with pytest.raises(job.UserMistake) as mistake:
         job.read_record(record)
     assert mistake.value.code == code
+
+
+def test_new_cases_show_their_reference_and_notes():
+    inputs = {"reference": "CASE-014", "date": "2026-12-01", "notes": [
+        {"date": n["date"], "text": n["text"]} for n in job.read_record(job.EXAMPLE)]}
+    ready, html = show("fr", row(inputs=inputs))
+    assert "CASE-014" in html and len(ready["notes"]) == 5 and ready["rules"][0]["source"]

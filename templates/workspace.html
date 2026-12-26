@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block about %}
+<title>{{ t("intake.title") }} | AuthHound</title>
+<meta name="robots" content="noindex">
+{% endblock %}
+{% block content %}
+<div class="wrap intake" id="intake" data-errors="{{ errors | tojson | forceescape }}" data-samples="{{ samples | tojson | forceescape }}" data-asked="{{ today }}" data-imported="{{ t("intake.lines.success", count="{count}") }}" data-replace="{{ t("intake.sample.replace") }}" data-remove="{{ t("intake.note.remove", number="{number}") }}" data-most="{{ product.limits.notes_per_case }}">
+<h1>{{ t("intake.title") }}</h1>
+<p class="soft">{{ t("app.quota", remaining=left, limit=limit) }}</p>
+<div class="pick"><h2 id="pick">{{ t("intake.sample") }}</h2><div role="group" aria-labelledby="pick">{% for s in samples %}<button type="button" class="button" data-sample="{{ s.key }}">{{ t("home.samples." ~ s.key) }}</button>{% endfor %}</div></div>
+<form id="case" novalidate>
+<div class="facts">
+<div><span class="label">{{ t("intake.policy") }}</span><p class="fixed">{{ t("home.preview.title") }}</p></div>
+<div><label for="date">{{ t("intake.date") }}</label><input id="date" name="date" type="date" min="1900-01-01" max="2099-12-31" required><p class="wrong" id="date-wrong"></p></div>
+<div><label for="reference">{{ t("intake.reference") }} <span class="soft">({{ t("common.optional") }})</span></label><input id="reference" name="reference" maxlength="40" autocomplete="off" dir="auto" aria-describedby="reference-help"><p class="soft small" id="reference-help">{{ t("intake.reference.help") }}</p><p class="wrong" id="reference-wrong"></p></div>
+</div>
+<h2>{{ t("home.samples.notes") }}</h2>
+<div class="tabs" role="tablist" aria-label="{{ t("home.samples.notes") }}">
+<button type="button" role="tab" id="tab-form" aria-controls="by-form" aria-selected="true">{{ t("intake.mode.form") }}</button>
+<button type="button" role="tab" id="tab-lines" aria-controls="by-lines" aria-selected="false" tabindex="-1">{{ t("intake.mode.lines") }}</button>
+</div>
+<div id="by-form" role="tabpanel" aria-labelledby="tab-form">
+<p class="soft" id="said" role="status"></p>
+<ol id="notes"></ol>
+<button type="button" class="button" id="add">{{ t("intake.note.add") }}</button>
+</div>
+<div id="by-lines" role="tabpanel" aria-labelledby="tab-lines" hidden>
+<label for="lines">{{ t("intake.lines.help") }}</label>
+<p class="mono soft" dir="ltr">2026-09-10 | Low back pain since 2026-09-01</p>
+<textarea id="lines" rows="9" dir="auto"></textarea><p class="wrong" id="lines-wrong" role="alert"></p>
+<button type="button" class="button" id="import">{{ t("intake.lines.review") }}</button>
+</div>
+<label class="agree"><input type="checkbox" name="synthetic" id="synthetic" required><span>{{ t("intake.synthetic") }}</span></label>
+<p class="wrong" id="wrong" role="alert"></p>
+<button class="button main" id="go" data-busy="{{ t("intake.submitting") }}">{{ t("intake.submit") }}</button>
+</form>
+<template id="row"><li><div><label>{{ t("intake.note.date") }}</label><input type="date" min="1900-01-01" max="2099-12-31"></div><div><label>{{ t("intake.note.text") }}</label><textarea rows="2" dir="auto"></textarea></div><button type="button" class="remove"></button><p class="wrong"></p></li></template>
+</div>
+{% endblock %}
+{% block script %}
+{% include "workspace.js" %}
+{% endblock %}

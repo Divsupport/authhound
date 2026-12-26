@@ -61,13 +61,13 @@ def why_failed(error, t):
 def prepare(row, t, day):
     """Everything the report page needs, in one language."""
     try:
-        record = job.read_record(row["inputs"].get("record", ""))
+        record = job.notes_of(row["inputs"])
     except job.UserMistake:
         record = []
     notes = [{"id": n["id"], "iso": n["date"], "date": day(n["date"]), "text": n["text"], "rules": []}
              for n in record]
     asked = row["inputs"].get("date", "")
-    page = {"id": row["id"], "state": STATES.get(row["status"]), "before": row["before"], "notes": notes,
+    page = {"id": row["id"], "reference": row["inputs"].get("reference", ""), "state": STATES.get(row["status"]), "before": row["before"], "notes": notes,
             "asked": day(asked) if job.real_date(asked) else "", "rules": [], "met": 0, "letter": "",
             "expires": day((row["created"] + timedelta(days=settings.KEEP["case_days"])).date().isoformat()),
             "error": why_failed(row["error"], t) if row["status"] == "failed" else ""}

@@ -40,15 +40,15 @@ def customer_of(user):
 def pay_page(user):
     """The page where a member types their bank card. It is Stripe's page, not ours."""
     return stripe("POST", "checkout/sessions", mode="subscription",
-                  customer=customer_of(user), success_url=SITE + "/app?paid=yes",
-                  cancel_url=SITE + "/app",
+                  customer=customer_of(user), success_url=SITE + "/app/account?paid=yes",
+                  cancel_url=SITE + "/app/account",
                   **{"line_items[0][price]": PRICE, "line_items[0][quantity]": 1})["url"]
 
 
 def manage_page(user):
     """The page where a member can change the card, get invoices or cancel."""
     return stripe("POST", "billing_portal/sessions", customer=customer_of(user),
-                  return_url=SITE + "/app")["url"]
+                  return_url=SITE + "/app/account")["url"]
 
 
 def really_from_stripe(body, header):

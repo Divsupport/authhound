@@ -12,7 +12,6 @@ import job
 
 PEOPLE = int(sys.argv[1]) if len(sys.argv) > 1 else 100
 SITE = sys.argv[2] if len(sys.argv) > 2 else "http://localhost:8000"
-SAMPLE = {"file": None, "checkbox": "yes", "number": "3"}
 page_times, signup_times, job_times, errors = [], [], [], []
 gate = threading.Barrier(PEOPLE)
 
@@ -31,17 +30,11 @@ def one_person():
     try:
         call(person, "POST", "/api/signup", json={
             "email": f"{uuid.uuid4().hex}@example.com", "password": "crowd-test-1", "terms": True}, times=signup_times)
-        action, info = next(iter(job.ACTIONS.items()))
-        data, files = {"action": action}, {}
-        for f in info["fields"]:
-            if f["type"] == "file":
-                files[f["name"]] = ("test.bin", b"x" * 50_000)
-            else:
-                data[f["name"]] = (f.get("start") or SAMPLE.get(f["type"])
-                                   or (f.get("options") or ["hello world"])[0])
+        notes = [{"date": n["date"], "text": n["text"]} for n in job.read_record(job.EXAMPLE)]
         gate.wait(timeout=120)                       # everybody presses the button together
         start = time.time()
-        number = call(person, "POST", "/api/jobs", data=data, files=files or {"x": ("", b"")})["id"]
+        number = call(person, "POST", "/api/cases", json={
+            "date": "2026-12-01", "notes": notes, "synthetic": True, "key": uuid.uuid4().hex})["id"]
         while True:
             row = call(person, "GET", f"/api/jobs/{number}")
             if row["status"] in ("done", "failed"):

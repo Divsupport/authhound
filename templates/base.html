@@ -1,7 +1,11 @@
 {% from "icons.html" import emblem, icon %}
-{% macro links(kind) %}
+{% macro links() %}
+{% if user %}
+<a href="{{ workspace }}">{{ t("app.nav.new") }}</a><a href="/app/account">{{ t("app.nav.account") }}</a>
+{% else %}
 <a href="{{ url("home") }}#samples">{{ t("nav.product") }}</a><a href="{{ url("home") }}#how">{{ t("nav.how") }}</a><a href="{{ url("home") }}#pricing">{{ t("nav.pricing") }}</a>
 {% if "security" in pages %}<a href="{{ url("security") }}">{{ t("nav.security") }}</a>{% endif %}{% if "about" in pages %}<a href="{{ url("about") }}">{{ t("nav.about") }}</a>{% endif %}{% if "contact" in pages %}<a href="{{ url("contact") }}">{{ t("nav.contact") }}</a>{% endif %}
+{% endif %}
 {% endmacro %}
 <!doctype html>
 <html lang="{{ tag(language) }}" dir="{{ direction }}">
@@ -30,12 +34,12 @@
 <div>{% for code in languages %}<a href="{{ place(code) }}" lang="{{ tag(code) }}" hreflang="{{ tag(code) }}"{% if code == language %} aria-current="page"{% endif %}><bdi>{{ names[code] }}</bdi></a>{% endfor %}</div></details>
 {% if user %}
 <bdi class="plain">{{ t("auth.demo.label") if user.is_demo else user.email }}</bdi>
-<a class="button main" href="/app">{{ t("app.nav.new") }}</a>
+<a class="button main" href="{{ workspace }}">{{ t("app.nav.new") }}</a>
 {% else %}
-<a class="plain" href="/app">{{ t("nav.sign_in") }}</a>
-<a class="button main" href="/app?new">{{ t("nav.cta") }}</a>
+<a class="plain" href="{{ workspace }}">{{ t("nav.sign_in") }}</a>
+<a class="button main" href="{{ workspace }}?new">{{ t("nav.cta") }}</a>
 {% endif %}
-<details class="drop burger"><summary aria-label="{{ t("nav.menu") }}">{{ icon("menu") }}</summary><div>{{ links() }}<a href="/app">{{ t("app.nav.new" if user else "nav.sign_in") }}</a></div></details>
+<details class="drop burger"><summary aria-label="{{ t("nav.menu") }}">{{ icon("menu") }}</summary><div>{{ links() }}{% if not user %}<a href="{{ workspace }}">{{ t("nav.sign_in") }}</a>{% endif %}</div></details>
 </div></div></header>
 
 <main id="content">
@@ -46,7 +50,7 @@
 <div><h2>{{ t("footer.product") }}</h2><a href="{{ url("home") }}#samples">{{ t("nav.product") }}</a><a href="{{ url("home") }}#how">{{ t("nav.how") }}</a><a href="{{ url("home") }}#pricing">{{ t("nav.pricing") }}</a></div>
 <div><h2>{{ t("footer.legal") }}</h2><a href="{{ url("legal") }}">{{ t("legal.notice.title") }}</a><a href="{{ url("legal") }}#privacy">{{ t("legal.privacy.title") }}</a><a href="{{ url("legal") }}#terms">{{ t("legal.terms.title") }}</a>{% if "security" in pages %}<a href="{{ url("security") }}">{{ t("nav.security") }}</a>{% endif %}</div>
 {% if "about" in pages %}<div><h2>{{ t("footer.company") }}</h2><a href="{{ url("about") }}">{{ t("nav.about") }}</a>{% if "contact" in pages %}<a href="{{ url("contact") }}">{{ t("nav.contact") }}</a>{% endif %}</div>{% endif %}
-<div><h2>{{ t("footer.support") }}</h2><a href="/app?new">{{ t("nav.cta") }}</a>{% if "contact" in pages %}<a href="{{ url("contact") }}">{{ t("contact.support") }}</a>{% endif %}</div></div>
+<div><h2>{{ t("footer.support") }}</h2><a href="{{ workspace }}?new">{{ t("nav.cta") }}</a>{% if "contact" in pages %}<a href="{{ url("contact") }}">{{ t("contact.support") }}</a>{% endif %}</div></div>
 <div class="end"><span class="brand" dir="ltr">{{ emblem() }}AuthHound</span><p>{{ t("footer.notice") }}</p></div></div></footer>
 <script>
 {% include "site.js" %}

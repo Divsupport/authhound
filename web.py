@@ -1,6 +1,7 @@
 """web.py - the front desk. It greets people and writes down jobs. It never does slow work."""
 import hashlib
 import hmac
+import json
 import os
 import secrets
 from pathlib import Path
@@ -16,6 +17,7 @@ from starlette.routing import Route
 
 import accounts
 import db
+import intake
 import job
 import pages
 import pay
@@ -29,10 +31,10 @@ PRO = settings.PLANS["professional"]["checks_per_day"]
 EXTRA = settings.extra_checks()                       # only on your own computer
 SESSION_DAYS = settings.KEEP["session_days"]
 EVERYBODY = int(os.getenv("ALL_PER_DAY") or 500)      # all members together: guards your bill
-MAX_MB = int(os.getenv("MAX_MB") or 20)
+MAX_LETTERS = 400_000                                 # the longest message we read
 SAFE_COOKIE = pay.SITE.startswith("https")
 HERE = Path(__file__).parent
-WORKSPACE = (HERE / "page.html").read_text(encoding="utf-8")
+ACCOUNT = (HERE / "page.html").read_text(encoding="utf-8")
 SCRAMBLERS = CapacityLimiter(2)                       # each one needs 128 MB: two at a time
 PRIVATE = {"Cache-Control": "no-store", "X-Robots-Tag": "noindex"}   # pages about one member
 
@@ -92,10 +94,16 @@ def refuse(code, status=400, **numbers):
 def takes_json(work, lanes=None):
     """Read the message first, then do the work in a side thread so nobody waits."""
     async def handler(request):
+        body = b""
+        async for piece in request.stream():
+            body += piece
+            if len(body) > MAX_LETTERS:
+                return problem("This message is too big.", 413)
         try:
-            data = await request.json()
-            assert isinstance(data, dict)
-        except (ValueError, AssertionError):
+            data = json.loads(body)
+        except (ValueError, RecursionError):
+            data = None
+        if not isinstance(data, dict):
             return problem("I could not read that message.")
         return await to_thread.run_sync(work, request, data, limiter=lanes)
     return handler
@@ -180,66 +188,49 @@ def used_today(line, user_id=None):
 
 def me(request):
     user = who(request)
-    about = {"name": job.NAME, "color": job.COLOR, "tagline": job.TAGLINE,
-             "warning": job.WARNING, "price": job.PRICE, "actions": job.ACTIONS,
-             "free": FREE, "pro": PRO, "can_pay": pay.READY, "max_mb": MAX_MB,
-             "cards": hasattr(job, "CARDS")}
+    about = {"name": job.NAME, "color": job.COLOR, "price": job.PRICE,
+             "free": FREE, "pro": PRO, "can_pay": pay.READY}
     if not user:
         return answer({"app": about, "user": None})
     with db.pool.connection() as line:
         used = used_today(line, user["id"])
-    limit = (PRO if user["plan"] == "pro" else FREE) + EXTRA
+    limit = limit_of(user)
     return answer({"app": about, "user": {"email": user["email"], "plan": user["plan"], "demo": user["is_demo"],
                                           "left": max(0, limit - used)}})
 
 
-async def new_job(request):
-    if int(request.headers.get("content-length") or 0) > (MAX_MB + 1) * 1024 * 1024:
-        return problem(f"This is too big. The limit is {MAX_MB} MB.", 413)
-    user = await run_in_threadpool(who, request)
+def limit_of(user):
+    return (PRO if user["plan"] == "pro" else FREE) + EXTRA
+
+
+def new_case(request, data):
+    user = who(request)
     if not user:
-        return problem("Please log in first.", 401)
-    inputs, files = {}, []
-    async with request.form(max_files=5, max_fields=20, max_part_size=400_000) as form:
-        action = str(form.get("action", ""))
-        if action not in job.ACTIONS:
-            return problem("I do not know this action.")
-        for field in job.ACTIONS[action]["fields"]:
-            name, value = field["name"], form.get(field["name"])
-            if field["type"] == "file":
-                data = await value.read() if hasattr(value, "read") else b""
-                if data:
-                    files.append((name, os.path.basename(value.filename or "file")[-100:], data))
-                elif field.get("must"):
-                    return problem(f'Please add: {field["label"]}')
-            else:
-                value = str(value or "").strip()
-                if field.get("must") and not value:
-                    return problem(f'Please fill in: {field["label"]}')
-                if field["type"] == "choice" and value not in field["options"]:
-                    return problem(f'Please choose: {field["label"]}')
-                inputs[name] = value[:field.get("max", 20000)]
-    return await run_in_threadpool(save_job, user, action, inputs, files)
-
-
-def save_job(user, action, inputs, files):
-    pro = user["plan"] == "pro"
-    limit = (PRO if pro else FREE) + EXTRA
+        return refuse_case("session", 401)
+    try:
+        inputs = intake.clean_case(data)
+    except job.UserMistake as mistake:                # nothing is saved, not even the text
+        return refuse_case(mistake.code, **mistake.numbers)
+    key = str(data.get("key") or secrets.token_hex(16))[:64]
     with db.pool.connection() as line:
         # lock this member's row: two clicks at the same time cannot cheat the limit
         line.execute("SELECT 1 FROM users WHERE id = %s FOR UPDATE", (user["id"],))
-        if used_today(line, user["id"]) >= limit:
-            return problem(f"You used your {limit} jobs for today. Come back tomorrow"
-                           + ("." if pro else ", or go Pro."), 429)
+        same = line.execute("SELECT id FROM jobs WHERE user_id = %s AND key = %s", (user["id"], key)).fetchone()
+        if same:                                      # the same click arrived twice: one case, one check
+            return answer({"id": same["id"]})
+        if used_today(line, user["id"]) >= limit_of(user):
+            return refuse_case("quota", 429, limit=limit_of(user), time="00:00 UTC")
         if used_today(line) >= EVERYBODY:
-            return problem("The app is very busy today. Please come back tomorrow.", 503)
-        new = line.execute("INSERT INTO jobs (user_id, action, inputs, urgent) "
-                           "VALUES (%s, %s, %s, %s) RETURNING id",
-                           (user["id"], action, Jsonb(inputs), pro)).fetchone()["id"]
-        for field, name, data in files:
-            line.execute("INSERT INTO files (job_id, side, field, name, data) "
-                         "VALUES (%s, 'in', %s, %s, %s)", (new, field, name, data))
+            return refuse_case("capacity", 503)
+        new = line.execute("INSERT INTO jobs (user_id, action, inputs, urgent, key) "
+                           "VALUES (%s, 'check', %s, %s, %s) RETURNING id",
+                           (user["id"], Jsonb(inputs), user["plan"] == "pro", key)).fetchone()["id"]
     return answer({"id": new})
+
+
+def refuse_case(code, status=400, **numbers):
+    text = pages.WORDS["en"][pages.PROBLEMS[code]].format(**numbers)
+    return JSONResponse({"error": text, "code": code, "numbers": numbers}, status)
 
 
 def see_job(request):
@@ -313,9 +304,27 @@ def delete_me(request, data):
 # ---------- pages ----------
 
 def workspace(request):
-    if not who(request):
-        return to_the_door(request, tab="register" if "new" in request.query_params else "sign-in")
-    return pages.reply(WORKSPACE, headers=PRIVATE)
+    """/app has no language: pick one and go there."""
+    language = pages.best_language(request.headers.get("accept-language"))
+    more = "?new" if "new" in request.query_params else ""
+    return RedirectResponse(f"/{language}/app{more}", 302, headers=PRIVATE)
+
+
+def case_page(language):
+    def view(request):
+        user = who(request)
+        if not user:
+            new = "new" in request.query_params
+            return to_the_door(request, language, tab="register" if new else "sign-in", next=f"/{language}/app")
+        with db.pool.connection() as line:
+            used = used_today(line, user["id"])
+        limit = limit_of(user)
+        return pages.reply(pages.new_case(language, user, max(0, limit - used), limit), headers=PRIVATE)
+    return view
+
+
+def account_page(request):
+    return pages.reply(ACCOUNT, headers=PRIVATE) if who(request) else to_the_door(request)
 
 
 def to_the_door(request, language=None, **more):
@@ -326,6 +335,7 @@ def to_the_door(request, language=None, **more):
 def sign_in_page(language):
     def view(request):
         wanted = accounts.next_page(request.query_params.get("next"))
+        wanted = f"/{language}/app" if wanted == "/app" else wanted
         if who(request):
             return RedirectResponse(wanted, 302, headers=PRIVATE)
         tab = "register" if request.query_params.get("tab") == "register" else "sign-in"
@@ -381,7 +391,8 @@ async def crashed(request, error):
 
 
 routes = [
-    Route("/app", workspace), Route("/health", health), *pages.routes,
+    Route("/app", workspace), Route("/app/account", account_page), Route("/health", health), *pages.routes,
+    *[Route(f"/{code}/app", case_page(code)) for code in pages.LANGUAGES],
     Route("/auth", to_the_door), *[Route(f"/{code}/auth", sign_in_page(code)) for code in pages.LANGUAGES],
     Route("/app/runs/{id:int}", report_language),
     *[Route(f"/{code}/app/runs/{{id:int}}", report_page(code)) for code in pages.LANGUAGES],
@@ -392,7 +403,7 @@ routes = [
     Route("/api/demo", takes_json(demo), methods=["POST"]),
     Route("/api/password", takes_json(new_password, SCRAMBLERS), methods=["POST"]),
     Route("/api/logout", logout, methods=["POST"]),
-    Route("/api/jobs", new_job, methods=["POST"]),
+    Route("/api/cases", takes_json(new_case), methods=["POST"]),
     Route("/api/jobs/{id:int}", see_job), Route("/api/files/{id:int}", download),
     Route("/api/pay", go_pay, methods=["POST"]),
     Route("/api/stripe", stripe_says, methods=["POST"]),

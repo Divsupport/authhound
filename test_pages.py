@@ -43,14 +43,14 @@ def test_legal_page_shows_the_shared_numbers(code):
 
 @pytest.mark.parametrize("page,code", EVERY_PAGE)
 def test_every_link_goes_somewhere(page, code):
-    known = {pages.address(p, c) for p in pages.PAGES for c in pages.LANGUAGES} | {"/app", ""}
+    known = {pages.address(p, c) for p in pages.PAGES for c in pages.LANGUAGES} | {f"/{c}/app" for c in pages.LANGUAGES} | {""}
     for link in re.findall(r'<a [^>]*href="([^"]*)"', pages.build(page, code)):
         path, _, place = link.replace("/app?new", "/app").partition("#")
         if path.startswith(("https://", "mailto:")):
             continue
         assert path in known, link
         _, language, name = (path + "//").split("/")[:3]
-        target = pages.build(page, code) if path in ("", "/app") else pages.build(name or "home", language)
+        target = pages.build(page, code) if path == "" or name == "app" else pages.build(name or "home", language)
         assert not place or f'id="{place}"' in target, link
 
 

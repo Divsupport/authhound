@@ -61,6 +61,8 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS terms_version text;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS terms_accepted_at timestamptz;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS is_demo boolean NOT NULL DEFAULT false;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS expires_at timestamptz;
+ALTER TABLE jobs ADD COLUMN IF NOT EXISTS key text;
+CREATE UNIQUE INDEX IF NOT EXISTS jobs_key ON jobs (user_id, key);
 ALTER TABLE sessions ADD COLUMN IF NOT EXISTS seen timestamptz NOT NULL DEFAULT now();
 """
 

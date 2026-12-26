@@ -276,5 +276,10 @@
   "auth.error.exists": "该邮箱已有账户。请直接登录。",
   "auth.error.broken": "出现问题。请重试。",
   "auth.demo.label": "演示工作区",
-  "legal.privacy.accounts": "创建账户时，我们会记录日期以及您接受的条款版本。演示工作区将在 {hours} 小时后删除。"
+  "legal.privacy.accounts": "创建账户时，我们会记录日期以及您接受的条款版本。演示工作区将在 {hours} 小时后删除。",
+  "common.optional": "选填",
+  "intake.error.note": "第 {number} 条记录需要有效日期和文字。",
+  "intake.error.length": "此病例过长。上限为 {count} 个字符。",
+  "intake.error.reference": "最多 40 个字母、数字、空格或连字符，且不得包含个人信息。",
+  "intake.sample.replace": "要替换您已输入的记录吗？"
 }

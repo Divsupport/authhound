@@ -6,8 +6,6 @@ from datetime import date
 import settings
 
 NAME, COLOR = "AuthHound", "#14507a"
-TAGLINE = "Finds the proof an insurer asks for, and shows what is missing."
-WARNING = "DEMO. Pretend patients only. Never write about a real person."
 PRICE = settings.price_text("professional")
 
 with open("checklist.json") as file:
@@ -18,13 +16,6 @@ EXAMPLE = """2026-09-10 | Low back pain since 2026-09-01, going down the left le
 2026-11-29 | Physiotherapy report: sessions from 2026-10-10 to 2026-11-28.
 2026-11-27 | MRI safety questionnaire given to patient to take home."""
 
-ACTIONS = {
-    "check": {"title": "Check a pretend record", "button": "Check the rules", "fields": [
-        {"name": "date", "label": "Request date", "type": "date", "start": "2026-12-01",
-         "must": True},
-        {"name": "record", "label": "The record: one line per note, like  2026-09-10 | text",
-         "type": "long", "start": EXAMPLE, "must": True, "max": 20000}]},
-}
 MOST_NOTES = settings.PRODUCT["limits"]["notes_per_case"]
 
 
@@ -49,9 +40,16 @@ def read_record(text):
     return record
 
 
+def notes_of(inputs):
+    """The numbered notes of a case. Older cases were saved as one long text."""
+    if "notes" not in inputs:
+        return read_record(inputs.get("record", ""))
+    return [{"id": f"L{number:02d}", **note} for number, note in enumerate(inputs["notes"], 1)]
+
+
 def real_date(text):
     try:
-        return bool(date.fromisoformat(text))
+        return bool(re.fullmatch(r"\d{4}-\d\d-\d\d", text) and date.fromisoformat(text))
     except ValueError:
         return False
 
@@ -61,6 +59,6 @@ def run(action, inputs, files, user_id):
     from check import check_patient
     if not real_date(inputs["date"]):
         raise UserMistake("date")
-    record = read_record(inputs["record"])
+    record = notes_of(inputs)
     answers = check_patient({"record": record, "request_date": inputs["date"]})
     return {"findings": [{"rule": rule, **answer} for rule, answer in answers.items()]}

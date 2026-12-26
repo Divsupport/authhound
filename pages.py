@@ -4,6 +4,7 @@ The words are in locales/, the shapes are in templates/ and the numbers are in c
 """
 import json
 import os
+import re
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -74,7 +75,7 @@ def draw(page, language, place=None, user=None, **more):
         direction="rtl" if language in RIGHT_TO_LEFT else "ltr",
         url=lambda name, code=language: address(name, code), pages=PAGES,
         plans=settings.PLANS, evidence=settings.PRODUCT["evidence"],
-        product=settings.PRODUCT, keep=settings.KEEP, email=EMAIL,
+        product=settings.PRODUCT, keep=settings.KEEP, email=EMAIL, workspace=f"/{language}/app",
         idle_hours=accounts.IDLE_HOURS, demo_hours=accounts.DEMO_HOURS)
 
 
@@ -97,7 +98,23 @@ def sign_in(language, tab="sign-in", wanted="/app"):
     errors = {code: words["auth.error." + code] for code in
               ("credentials", "email", "password", "common", "terms", "rate", "exists", "broken")}
     return draw("auth", language, tab=tab, next=wanted, errors={**errors, "offline": words["common.offline"]},
-                place=lambda code: f"/{code}/auth?" + urlencode({"tab": tab, "next": wanted}))
+                place=lambda code: f"/{code}/auth?" + urlencode(
+                    {"tab": tab, "next": re.sub("^/[a-z]{2}/", f"/{code}/", wanted)}))
+
+
+# the code of a problem -> the words for it
+PROBLEMS = {**{code: "intake.error." + code for code in (
+    "reference", "date", "note", "future", "identifier", "limit", "length", "synthetic", "line")},
+    "empty": "intake.empty", "quota": "app.quota.reached.body", "capacity": "common.capacity",
+    "session": "common.session_expired", "offline": "common.offline", "broken": "auth.error.broken"}
+
+
+def new_case(language, user, left, limit):
+    """The page where a member writes a new case."""
+    cases = [{"key": case["key"], "notes": case["notes"]} for case in samples.CASES]
+    return draw("workspace", language, user=user, left=left, limit=limit, samples=cases, today=samples.ASKED,
+                errors={code: WORDS[language][key] for code, key in PROBLEMS.items()},
+                place=lambda code: f"/{code}/app")
 
 
 def best_language(wanted):

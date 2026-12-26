@@ -6,7 +6,7 @@
 <div><p class="eyebrow">{{ t("home.hero.eyebrow") }}</p>
 <h1>{{ t("home.hero.title") }}</h1>
 <p class="lead">{{ t("home.hero.body") }}</p>
-<div class="actions"><a class="button main" href="/app?new">{{ t("home.hero.primary") }}</a><a class="button" href="#samples">{{ t("home.hero.secondary") }}</a></div></div>
+<div class="actions"><a class="button main" href="{{ workspace }}?new">{{ t("home.hero.primary") }}</a><a class="button" href="#samples">{{ t("home.hero.secondary") }}</a></div></div>
 <article class="report"><header><h3>{{ t("home.preview.title") }}</h3><span class="state">{{ icon("missing") }}{{ t("home.preview.not_ready") }}</span></header>
 <p class="count">{{ t("report.summary", met=hero.met, total=hero.rules|length) }}</p><div class="meter" aria-hidden="true">{% for r in hero.rules %}<i class="{{ r.status }}"></i>{% endfor %}</div>
 <ul class="rules">{% for r in hero.rules if r.id in ("R2", "R3", "R5") %}
@@ -32,7 +32,7 @@
 <section class="band" id="pricing"><div class="wrap"><h2>{{ t("pricing.title") }}</h2><p class="lead">{{ t("pricing.unavailable") }}</p><div class="plans">{% for key in ("sandbox", "professional") %}{% set plan = plans[key] %}<article class="plan"><h3>{{ t("pricing." ~ key) }}</h3>
 <p class="price">{% if plan.price_cents %}{{ t("pricing.price", price=money(plan.price_cents)) }}{% else %}{{ t("pricing.free") }}{% endif %}</p>{% if plan.price_cents %}<p class="soft small">{{ t("pricing.tax_exclusive") }}</p>{% endif %}
 <ul>{% for line in (t("pricing.daily", count=number(plan.checks_per_day)), t("pricing.monthly", count=number(plan.checks_per_month)), t("pricing.retention", days=keep.case_days), t("pricing.letter")) %}<li>{{ icon("tick") }}{{ line }}</li>{% endfor %}{% if key == "professional" %}<li>{{ icon("tick") }}{{ t("pricing.priority") }}</li>{% endif %}</ul>
-<a class="button{% if key == "sandbox" %} main{% endif %}" href="/app?new">{{ t("pricing.choose_sandbox" if key == "sandbox" else "pricing.choose_pro") }}</a></article>{% endfor %}</div></div></section>
+<a class="button{% if key == "sandbox" %} main{% endif %}" href="{{ workspace }}?new">{{ t("pricing.choose_sandbox" if key == "sandbox" else "pricing.choose_pro") }}</a></article>{% endfor %}</div></div></section>
 
 <section class="band"><div class="wrap faq"><h2>{{ t("home.faq.title") }}</h2><dl>{% for q in ("approve", "real", "payers", "uncertain") %}<dt>{{ t("home.faq." ~ q ~ ".q") }}</dt><dd>{{ t("home.faq." ~ q ~ ".a") }}</dd>{% endfor %}</dl></div></section>
 {% endblock %}

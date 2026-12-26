@@ -5,6 +5,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 CASES = json.loads((HERE / "config" / "samples.json").read_text(encoding="utf-8"))
+ASKED = "2026-12-01"                       # the request date of every sample
 RULES = json.loads((HERE / "checklist.json").read_text(encoding="utf-8"))
 
 

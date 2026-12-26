@@ -8,13 +8,13 @@
 {% set look = {"met": "", "missing": "need", "unclear": "look"} %}
 <div class="wrap case" id="report" data-id="{{ report.id }}" data-state="{{ report.state }}">
 <h1>{{ t("report.title") }}</h1>
-<p class="facts"><span>{{ t("home.preview.title") }}</span>{% if report.asked %}<span>{{ t("intake.date") }} <strong>{{ report.asked }}</strong></span>{% endif %}</p>
+<p class="facts"><span>{{ t("home.preview.title") }}</span>{% if report.reference %}<span>{{ t("intake.reference") }} <strong><bdi>{{ report.reference }}</bdi></strong></span>{% endif %}{% if report.asked %}<span>{{ t("intake.date") }} <strong>{{ report.asked }}</strong></span>{% endif %}</p>
 {% if report.state in ("queued", "running") %}
 <p class="wait" role="status">{{ t("report.queued", count=report.before) if report.state == "queued" else t("report.loading") }}</p>
 {% elif report.state == "failed" %}
 <p class="state">{{ icon("missing") }}{{ t("status.failed") }}</p>
 <p>{{ report.error }}</p>
-<p class="actions"><a class="button main" href="/app">{{ t("app.nav.new") }}</a></p>
+<p class="actions"><a class="button main" href="{{ workspace }}">{{ t("app.nav.new") }}</a></p>
 {% else %}
 <p class="state">{{ icon({"ready": "met", "incomplete": "missing", "review": "unclear"}[report.state]) }}{{ t("status." ~ report.state) }}</p>
 <p>{{ t("report.summary", met=report.met, total=report.rules|length) }}</p>

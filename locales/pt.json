@@ -276,5 +276,10 @@
   "auth.error.exists": "Este e-mail já tem uma conta. Entre com ela.",
   "auth.error.broken": "Algo deu errado. Tente novamente.",
   "auth.demo.label": "Área de demonstração",
-  "legal.privacy.accounts": "Quando você cria uma conta, registramos a data e a versão dos termos aceitos. Uma área de demonstração é excluída após {hours} horas."
+  "legal.privacy.accounts": "Quando você cria uma conta, registramos a data e a versão dos termos aceitos. Uma área de demonstração é excluída após {hours} horas.",
+  "common.optional": "opcional",
+  "intake.error.note": "A nota {number} precisa de uma data válida e de um texto.",
+  "intake.error.length": "Este caso é longo demais. O limite é de {count} caracteres.",
+  "intake.error.reference": "Use até 40 letras, números, espaços ou traços, sem dados pessoais.",
+  "intake.sample.replace": "Substituir as notas que você digitou?"
 }
