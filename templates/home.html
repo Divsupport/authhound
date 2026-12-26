@@ -7,7 +7,7 @@
 <h1>{{ t("home.hero.title") }}</h1>
 <p class="lead">{{ t("home.hero.body") }}</p>
 <div class="actions"><a class="button main" href="{{ workspace }}?new">{{ t("home.hero.primary") }}</a><a class="button" href="#samples">{{ t("home.hero.secondary") }}</a></div></div>
-<article class="report"><header><h3>{{ t("home.preview.title") }}</h3><span class="state">{{ icon("missing") }}{{ t("home.preview.not_ready") }}</span></header>
+<article class="report"><header><h2>{{ t("home.preview.title") }}</h2><span class="state">{{ icon("missing") }}{{ t("home.preview.not_ready") }}</span></header>
 <p class="count">{{ t("report.summary", met=hero.met, total=hero.rules|length) }}</p><div class="meter" aria-hidden="true">{% for r in hero.rules %}<i class="{{ r.status }}"></i>{% endfor %}</div>
 <ul class="rules">{% for r in hero.rules if r.id in ("R2", "R3", "R5") %}
 <li{% if r.status == "missing" %} class="need"{% endif %}>{{ icon(r.status) }}<strong>{{ r.name }}</strong>

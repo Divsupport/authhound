@@ -1,37 +1,47 @@
-# AuthHound 🐕
-Checks insurance rules against a pretend patient record and shows the proof.
+# AuthHound
+Checks a prior authorization request for a lower back MRI against a practice policy, and shows the proof for every answer.
 
-Live: https://authhound.YOUR-DOMAIN.com
+> Portfolio project with made-up patients only. Not for medical use. A person must check every answer.
 
-![demo](docs/demo.gif)
-
-> Demo with pretend patients only. Not for medical use.
+## What it does
+- Reads dated case notes and checks five rules.
+- Quotes the exact sentence behind each answer. Code, not the AI, confirms that the quote is real and counts the days.
+- Sends unclear answers to a person instead of guessing.
+- Writes a draft letter, keeps a searchable history and works in eight languages.
+- Lets members export their data, delete their account and see their activity log.
 
 ## Results
-| Version | Right | Dangerous mistakes | Seconds per answer |
+| Test | Right | Dangerous mistakes | Sent to a person |
 |---|---|---|---|
-| Simple robot, no AI (60 patients) | 60.7% | 39.3% | almost 0 |
-| gemma4:12b (60 patients) | 99.7% | 0.3% | 1.7 |
-| qwen3.5:4b, smaller AI (20 patients) | 93.0% | 7.0% | 1.3 |
+| Keyword search, no AI (60 new patients) | 62.3% | 37.7% | 0% |
+| gemma4:12b, 60 new patients (300 answers) | 98.7% | 0.0% | 0.3% |
+| gemma4:12b, 20 tricky cases (100 answers) | 85.0% | 1.0% | 14.0% |
 
 A dangerous mistake means the app said "met" when the proof was missing.
 
-## How it is built
-Web page -> front desk (Starlette) -> database (PostgreSQL) <- workers -> AI.
-Slow work waits in a line in the database, so many people can use the app together.
-More people? Start more workers. Payments use Stripe.
+The tricky cases were written by hand to break the app: notes about a relative, the wrong body part, plans that never happened, and orders hidden in the notes. Before the last fix, 15 of the 100 answers were dangerous. The fix was written with these cases in view, so expect a lower score on tricky cases it has never seen.
 
-Crowd test: 100 people pressed the button together, 0 errors.
+## How it is built
+Web page -> front desk (Starlette) -> database (PostgreSQL) <- worker -> AI (Ollama).
+
+Slow work waits in a line in the database, so many people can use the app together. More people? Start more workers. Payments use Stripe in test mode and are switched off by default.
+
+Crowd test: 100 people at the same time, 0 errors. The AI was replaced by a one-second pause in this test.
 
 ## Run it
 1. Install Docker Desktop and Ollama. Run `ollama pull gemma4:12b`
-2. `cp .env.example .env`
-3. `docker compose up --build` and open http://localhost:8002
+2. `cp .env.example .env` and fill in `DB_PASSWORD`
+3. `docker compose up -d --build` and open http://localhost:8002
+
+Run the tests with `uv run pytest`. Run the exam with `PATIENTS=patients_new.json uv run evaluate.py ai`.
 
 ## What does not work yet
-- The pretend patients are easy, because one program wrote them all. Real records are messier.
-- The AI can quote a real sentence that proves the wrong thing. It happened once in 300 questions.
-- It knows only one practice policy. A human must check every answer.
+- One program wrote the 60 test patients, so they are easier than real records.
+- A sentence such as "earlier leg weakness fully recovered" can still count as proof of weakness.
+- The checks for relatives, body parts and hidden orders look for English words. They can miss unusual wording, and they send some good notes to a person.
+- It knows one made-up practice policy.
+- Native speakers have not checked the translations.
+- There is no "forgot password" email.
 
 ## Data and licences
 All patients and the policy are made up. No real medical data is used.
