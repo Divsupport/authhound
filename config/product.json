@@ -75,8 +75,7 @@
     "version": "1.0"
   },
   "ai_provider": {
-    "mode": "local",
-    "name": null,
-    "location": null
+    "name": "CoreWeave (OpenRouter)",
+    "location": "USA"
   }
 }

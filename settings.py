@@ -6,6 +6,9 @@ from pathlib import Path
 PRODUCT = json.loads((Path(__file__).parent / "config" / "product.json").read_text())
 PLANS = PRODUCT["plans"]
 KEEP = PRODUCT["retention"]
+# the privacy page must tell the truth: the address of the AI decides what it says
+AI_AT_HOME = "11434" in (os.getenv("AI_ADDRESS") or "11434")
+PRODUCT["ai_provider"]["mode"] = "local" if AI_AT_HOME else "external"
 
 
 def price_text(plan):

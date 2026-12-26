@@ -15,13 +15,26 @@ MODEL = os.getenv("AI_MODEL") or "gemma4:12b"
 # max_retries: is the AI busy? Wait a little and try again by itself, 4 times
 client = OpenAI(base_url=ADDRESS, api_key=KEY, timeout=180, max_retries=4)
 ON_MY_MAC = "11434" in ADDRESS
+COMPANY = os.getenv("AI_PROVIDER") or ""  # online only: the one company that may read the notes
+
+
+def extras():
+    """Settings that go with every question."""
+    if ON_MY_MAC:
+        return {"reasoning_effort": "none"}  # answer straight away, no long thinking
+    if "openrouter" not in ADDRESS:
+        return {}
+    # OpenRouter: only this company, and only if it promises to keep nothing
+    rules = {"zdr": True, "data_collection": "deny", "require_parameters": True}
+    if COMPANY:
+        rules["only"] = [COMPANY]
+    return {"extra_body": {"reasoning": {"enabled": False}, "provider": rules}}
 
 
 def ask(question, model=None, **extra):
     """Send a question. Get back text."""
     model = model or MODEL
-    if ON_MY_MAC:
-        extra["reasoning_effort"] = "none"  # answer straight away, no long thinking
+    extra = {**extras(), **extra}
     start = time.time()
     reply = client.chat.completions.create(
         model=model,
@@ -45,7 +58,7 @@ def ask_form(question, Form, model=None, tries=3):
     """Send a question. Get back a filled-in form (a Pydantic class)."""
     prompt = add_form_rules(question, Form)
     extra = {}
-    if ON_MY_MAC:
+    if ON_MY_MAC or "openrouter" in ADDRESS:
         extra["response_format"] = {
             "type": "json_schema",
             "json_schema": {"name": "form", "schema": Form.model_json_schema()},
