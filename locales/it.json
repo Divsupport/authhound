@@ -272,5 +272,12 @@
   "legal.terms.use": "Non inserire dati di pazienti reali o contenuti illeciti e non interferire con il servizio.",
   "legal.terms.sale": "I piani mostrano un possibile listino. Qui non si vende nulla, quindi non si applicano contratti di acquisto o termini di recesso.",
   "legal.dpa.title": "Accordo sul trattamento dei dati",
-  "legal.dpa.body": "Questo progetto non tratta dati personali per conto di clienti e quindi non offre questo accordo. Una versione commerciale ne avrebbe bisogno."
+  "legal.dpa.body": "Questo progetto non tratta dati personali per conto di clienti e quindi non offre questo accordo. Una versione commerciale ne avrebbe bisogno.",
+  "policy.r1": "Lombalgia da almeno {weeks} settimane",
+  "policy.r2": "Almeno {weeks} settimane di fisioterapia",
+  "policy.r3": "Segno neurologico all'esame obiettivo",
+  "policy.r4": "Radiografia lombare eseguita",
+  "policy.r5": "Questionario di sicurezza RM compilato",
+  "home.samples.notes": "Note del caso",
+  "home.evidence.keyword": "Ricerca per parole chiave"
 }

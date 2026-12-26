@@ -272,5 +272,12 @@
   "legal.terms.use": "No introduzca datos de pacientes reales ni contenido ilícito, y no interfiera en el servicio.",
   "legal.terms.sale": "Los planes muestran una posible tarifa. Aquí no se vende nada, por lo que no hay contrato de compra ni plazo de desistimiento.",
   "legal.dpa.title": "Acuerdo de tratamiento de datos",
-  "legal.dpa.body": "Este proyecto no trata datos personales por cuenta de clientes, por lo que no ofrece este acuerdo. Una versión comercial lo necesitaría."
+  "legal.dpa.body": "Este proyecto no trata datos personales por cuenta de clientes, por lo que no ofrece este acuerdo. Una versión comercial lo necesitaría.",
+  "policy.r1": "Dolor lumbar durante al menos {weeks} semanas",
+  "policy.r2": "Al menos {weeks} semanas de fisioterapia",
+  "policy.r3": "Signo neurológico en la exploración",
+  "policy.r4": "Radiografía lumbar realizada",
+  "policy.r5": "Cuestionario de seguridad de RM completado",
+  "home.samples.notes": "Notas del caso",
+  "home.evidence.keyword": "Búsqueda por palabras clave"
 }

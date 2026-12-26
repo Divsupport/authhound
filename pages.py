@@ -4,12 +4,17 @@ The words are in locales/, the shapes are in templates/ and the numbers are in c
 """
 import json
 import os
+from datetime import date
+from functools import lru_cache
 from pathlib import Path
 
+from babel.dates import format_date
+from babel.numbers import format_currency, format_decimal
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from starlette.responses import HTMLResponse, RedirectResponse
 from starlette.routing import Route
 
+import samples
 import settings
 
 HERE = Path(__file__).parent
@@ -22,15 +27,33 @@ NAMES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch",
 TAGS = {"pt": "pt-BR", "zh": "zh-Hans"}              # the exact names that browsers use
 WORDS = {code: json.loads((HERE / "locales" / f"{code}.json").read_text(encoding="utf-8"))
          for code in LANGUAGES}
-PAGES = ["legal"]                                      # every page here exists in every language
+PAGES = ["home", "legal"]                                   # every page here exists in every language
 
 # autoescape: text can never turn into code. StrictUndefined: a missing word is an error, not a gap.
 shapes = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=True,
                      undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
 
 
+def address(page, language):
+    """/fr is the French home page and /fr/legal is the French legal page."""
+    return f"/{language}" if page == "home" else f"/{language}/{page}"
+
+
+@lru_cache(maxsize=None)                               # make each page once, then remember it
 def build(page, language):
     """Make one page in one language."""
+    region = TAGS.get(language, language).replace("-", "_")      # how Babel writes pt-BR
+
+    def day(iso):
+        return format_date(date.fromisoformat(iso), "medium", locale=region)
+
+    def number(value):
+        return format_decimal(value, locale=region)
+
+    def money(cents):
+        text = format_currency(cents / 100, settings.PRODUCT["billing"]["currency"], locale=region)
+        return text if cents % 100 else text.replace(".00", "").replace(",00", "")
+
     def t(key, **values):
         return WORDS[language][key].format(**values)
 
@@ -38,6 +61,9 @@ def build(page, language):
         t=t, page=page, language=language, languages=LANGUAGES, names=NAMES, default=DEFAULT,
         tag=lambda code: TAGS.get(code, code), site=SITE,
         direction="rtl" if language in RIGHT_TO_LEFT else "ltr",
+        url=lambda name, code=language: address(name, code), pages=PAGES,
+        day=day, number=number, money=money, plans=settings.PLANS, evidence=settings.PRODUCT["evidence"],
+        samples=samples.prepare(t, day) if page == "home" else [],
         product=settings.PRODUCT, keep=settings.KEEP)
 
 
@@ -63,12 +89,12 @@ def show(page, language):
 
 
 def send_to_language(page):
-    """/legal has no language, so send the visitor to /fr/legal, /en/legal..."""
+    """/ and /legal have no language, so send the visitor to /fr, /fr/legal..."""
     def view(request):
         language = best_language(request.headers.get("accept-language"))
-        return RedirectResponse(f"/{language}/{page}", 302, headers={"Vary": "Accept-Language"})
+        return RedirectResponse(address(page, language), 302, headers={"Vary": "Accept-Language"})
     return view
 
 
-routes = [Route(f"/{code}/{page}", show(page, code)) for page in PAGES for code in LANGUAGES]
-routes += [Route(f"/{page}", send_to_language(page)) for page in PAGES]
+routes = [Route(address(page, code), show(page, code)) for page in PAGES for code in LANGUAGES]
+routes += [Route("/" if page == "home" else f"/{page}", send_to_language(page)) for page in PAGES]

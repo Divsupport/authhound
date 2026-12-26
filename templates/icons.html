@@ -1,0 +1,12 @@
+{% macro emblem() %}<svg class="emblem" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<path class="shield" d="M24 2.5 42.5 9v14.5c0 10.6-7.2 18-18.500 22C12.700 41.500 5.500 34.100 5.500 23.500V9Z"/>
+<path class="ear" d="m17.500 12.500-6 2.300-.700 12.700 3.200 4.500 4.300-7.500Z"/><path class="ear" d="m30.500 12.500 6 2.300.700 12.700-3.200 4.500-4.300-7.500Z"/>
+<path class="face" d="M18.500 12h11l1.800 12-2.800 10.500L24 38l-4.500-3.500L16.700 24Z"/>
+<path class="ink" d="m20.7 21.6 1.5 1.5-1.5 1.5-1.5-1.5ZM27.3 21.6l1.5 1.5-1.5 1.5-1.5-1.5ZM21 30.5h6l-1.500 3L24 34.500l-1.500-1Z"/></svg>{% endmacro %}
+{% macro icon(name) %}<svg class="icon {{ name }}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+{% if name == "met" %}<circle cx="10" cy="10" r="8"/><path d="m6.500 10.300 2.400 2.400 4.700-5.200"/>
+{% elif name == "missing" %}<circle cx="10" cy="10" r="8"/><path d="M6.500 10h7"/>
+{% elif name == "tick" %}<path d="m4 10.500 4 4 8-9"/>
+{% elif name == "menu" %}<path d="M3 6h14M3 10h14M3 14h14"/>
+{% elif name == "globe" %}<circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/>
+{% elif name == "down" %}<path d="m5 8 5 5 5-5"/>{% endif %}</svg>{% endmacro %}

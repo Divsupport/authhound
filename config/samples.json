@@ -1,0 +1,194 @@
+[
+ {
+  "key": "complete",
+  "notes": [
+   {
+    "date": "2026-07-09",
+    "text": "Low back pain since 2026-07-04, going down the left leg."
+   },
+   {
+    "date": "2026-08-01",
+    "text": "Flu vaccine given."
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen."
+   },
+   {
+    "date": "2026-11-09",
+    "text": "Blood pressure 124/78."
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot."
+   },
+   {
+    "date": "2026-11-26",
+    "text": "X-ray of left wrist in childhood, healed."
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed."
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28."
+   }
+  ],
+  "proof": {
+   "R1": {
+    "quote": "Low back pain since 2026-07-04, going down the left leg.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "quote": "Physiotherapy report: sessions from 2026-10-03 to 2026-11-28.",
+    "first_date": "2026-10-03",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "key": "missing",
+  "notes": [
+   {
+    "date": "2026-07-09",
+    "text": "Low back pain since 2026-07-04, going down the left leg."
+   },
+   {
+    "date": "2026-09-22",
+    "text": "Blood pressure 124/78."
+   },
+   {
+    "date": "2026-09-24",
+    "text": "Flu vaccine given."
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen."
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: mild weakness lifting the right foot."
+   },
+   {
+    "date": "2026-11-20",
+    "text": "X-ray of left wrist in childhood, healed."
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire given to take home."
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28."
+   }
+  ],
+  "proof": {
+   "R1": {
+    "quote": "Low back pain since 2026-07-04, going down the left leg.",
+    "first_date": "2026-07-04",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "quote": "Physiotherapy report: sessions from 2026-10-17 to 2026-11-28.",
+    "first_date": "2026-10-17",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "quote": "Exam: mild weakness lifting the right foot.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "quote": "",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ },
+ {
+  "key": "duration",
+  "notes": [
+   {
+    "date": "2026-07-04",
+    "text": "Prefers appointments in the morning."
+   },
+   {
+    "date": "2026-08-03",
+    "text": "X-ray of left wrist in childhood, healed."
+   },
+   {
+    "date": "2026-08-06",
+    "text": "Flu vaccine given."
+   },
+   {
+    "date": "2026-08-08",
+    "text": "Low back pain since 2026-08-03, going down the left leg."
+   },
+   {
+    "date": "2026-11-06",
+    "text": "X-ray lumbar spine done. No fracture seen."
+   },
+   {
+    "date": "2026-11-16",
+    "text": "Exam: reduced left ankle reflex."
+   },
+   {
+    "date": "2026-11-27",
+    "text": "MRI safety questionnaire completed and signed."
+   },
+   {
+    "date": "2026-11-29",
+    "text": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28."
+   }
+  ],
+  "proof": {
+   "R1": {
+    "quote": "Low back pain since 2026-08-03, going down the left leg.",
+    "first_date": "2026-08-03",
+    "last_date": "2026-12-01"
+   },
+   "R2": {
+    "quote": "Physiotherapy report: sessions from 2026-10-31 to 2026-11-28.",
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-28"
+   },
+   "R3": {
+    "quote": "Exam: reduced left ankle reflex.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R4": {
+    "quote": "X-ray lumbar spine done. No fracture seen.",
+    "first_date": "",
+    "last_date": ""
+   },
+   "R5": {
+    "quote": "MRI safety questionnaire completed and signed.",
+    "first_date": "",
+    "last_date": ""
+   }
+  }
+ }
+]

@@ -266,8 +266,8 @@ def delete_me(request, data):
 
 # ---------- pages ----------
 
-def home(request):
-    return FileResponse(HERE / "page.html")
+def workspace(request):
+    return FileResponse(HERE / "page.html", headers={"X-Robots-Tag": "noindex"})
 
 
 def health(request):
@@ -281,7 +281,7 @@ async def crashed(request, error):
 
 
 routes = [
-    Route("/", home), Route("/health", health), *pages.routes,
+    Route("/app", workspace), Route("/health", health), *pages.routes,
     Route("/api/me", me), Route("/api/jobs", my_jobs),
     Route("/api/signup", takes_json(signup), methods=["POST"]),
     Route("/api/login", takes_json(login), methods=["POST"]),

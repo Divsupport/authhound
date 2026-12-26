@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
+<div class="wrap paper">
 <h1>{{ t("legal.title") }}</h1>
-<p class="quiet">{{ t("legal.version", version=product.legal_documents.version) }}</p>
+<p class="soft small">{{ t("legal.version", version=product.legal_documents.version) }}</p>
 
 <section>
 <h2>{{ t("legal.notice.title") }}</h2>
@@ -13,7 +14,7 @@
 {% endif %}
 </section>
 
-<section>
+<section id="privacy">
 <h2>{{ t("legal.privacy.title") }}</h2>
 <p>{{ t("legal.privacy.data") }} {{ t("legal.privacy.basis") }}</p>
 <p>{{ t("legal.privacy.retention", case_days=keep.case_days, backup_days=keep.backup_days, session_days=keep.session_days, rate_days=keep.rate_limit_log_days) }}</p>
@@ -32,7 +33,7 @@
 {% endif %}
 </section>
 
-<section>
+<section id="terms">
 <h2>{{ t("legal.terms.title") }}</h2>
 <p>{{ t("legal.terms.service") }}</p>
 <p>{{ t("legal.terms.use") }}</p>
@@ -43,4 +44,5 @@
 <h2>{{ t("legal.dpa.title") }}</h2>
 <p>{{ t("legal.dpa.body") }}</p>
 </section>
+</div>
 {% endblock %}

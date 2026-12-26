@@ -9,6 +9,7 @@ dependencies = [
     "numpy",
     "starlette",
     "jinja2",
+    "babel",
     "uvicorn[standard]",
     "python-multipart",
     "psycopg[binary]",

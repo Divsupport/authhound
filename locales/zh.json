@@ -272,5 +272,12 @@
   "legal.terms.use": "请勿输入真实患者数据或非法内容，也不要干扰服务。",
   "legal.terms.sale": "这些方案仅用于展示可能的定价方式。此处不出售任何内容，因此不适用购买合同或撤销期。",
   "legal.dpa.title": "数据处理协议",
-  "legal.dpa.body": "本项目不代客户处理个人数据，因此不提供数据处理协议。商业版本则需要该协议。"
+  "legal.dpa.body": "本项目不代客户处理个人数据，因此不提供数据处理协议。商业版本则需要该协议。",
+  "policy.r1": "腰痛至少 {weeks} 周",
+  "policy.r2": "至少 {weeks} 周物理治疗",
+  "policy.r3": "体格检查发现神经体征",
+  "policy.r4": "已完成腰椎 X 光检查",
+  "policy.r5": "已完成 MRI 安全问卷",
+  "home.samples.notes": "病例记录",
+  "home.evidence.keyword": "关键词搜索"
 }

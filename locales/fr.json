@@ -272,5 +272,12 @@
   "legal.terms.use": "Ne saisissez aucune donnée de patient réel ni aucun contenu illicite, et ne perturbez pas le service.",
   "legal.terms.sale": "Les offres illustrent une tarification possible. Rien n'est vendu ici : aucun contrat d'achat ni délai de rétractation ne s'applique.",
   "legal.dpa.title": "Accord de sous-traitance des données",
-  "legal.dpa.body": "Ce projet ne traite aucune donnée personnelle pour des clients et ne propose donc pas d'accord de sous-traitance. Une version commerciale en aurait besoin."
+  "legal.dpa.body": "Ce projet ne traite aucune donnée personnelle pour des clients et ne propose donc pas d'accord de sous-traitance. Une version commerciale en aurait besoin.",
+  "policy.r1": "Lombalgie depuis au moins {weeks} semaines",
+  "policy.r2": "Au moins {weeks} semaines de kinésithérapie",
+  "policy.r3": "Signe neurologique constaté à l'examen",
+  "policy.r4": "Radiographie lombaire réalisée",
+  "policy.r5": "Questionnaire de sécurité IRM rempli",
+  "home.samples.notes": "Notes du dossier",
+  "home.evidence.keyword": "Recherche par mots-clés"
 }

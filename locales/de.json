@@ -272,5 +272,12 @@
   "legal.terms.use": "Geben Sie keine echten Patientendaten oder rechtswidrigen Inhalte ein und stören Sie den Dienst nicht.",
   "legal.terms.sale": "Die Tarife zeigen ein mögliches Preismodell. Hier wird nichts verkauft, daher gelten weder Kaufvertrag noch Widerrufsfrist.",
   "legal.dpa.title": "Auftragsverarbeitungsvertrag",
-  "legal.dpa.body": "Dieses Projekt verarbeitet keine personenbezogenen Daten für Kunden und bietet daher keinen solchen Vertrag an. Eine kommerzielle Version würde ihn benötigen."
+  "legal.dpa.body": "Dieses Projekt verarbeitet keine personenbezogenen Daten für Kunden und bietet daher keinen solchen Vertrag an. Eine kommerzielle Version würde ihn benötigen.",
+  "policy.r1": "Rückenschmerzen seit mindestens {weeks} Wochen",
+  "policy.r2": "Mindestens {weeks} Wochen Physiotherapie",
+  "policy.r3": "Neurologischer Befund bei der Untersuchung",
+  "policy.r4": "Röntgen der Lendenwirbelsäule durchgeführt",
+  "policy.r5": "MRT-Sicherheitsfragebogen ausgefüllt",
+  "home.samples.notes": "Fallnotizen",
+  "home.evidence.keyword": "Stichwortsuche"
 }

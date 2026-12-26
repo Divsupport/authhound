@@ -4,6 +4,7 @@ import re
 import pytest
 
 import pages
+import samples
 import settings
 
 EVERY_PAGE = [(page, code) for page in pages.PAGES for code in pages.LANGUAGES]
@@ -25,7 +26,7 @@ def test_no_word_is_missing(code):
 @pytest.mark.parametrize("page,code", EVERY_PAGE)
 def test_page_is_complete(page, code):
     html = pages.build(page, code)
-    assert "{" not in html.split("</style>")[1]
+    assert "{" not in html.split("</style>")[1].split("<script>")[0]
     assert f'dir="{"rtl" if code == "ar" else "ltr"}"' in html.split("<head>")[0]
     assert html.count('aria-current="page"') == 1
     assert not re.search("[\U0001F000-\U0001FAFF\u2600-\u27BF]", html)      # no emojis
@@ -38,6 +39,32 @@ def test_legal_page_shows_the_shared_numbers(code):
         case_days=settings.KEEP["case_days"], backup_days=settings.KEEP["backup_days"],
         session_days=settings.KEEP["session_days"], rate_days=settings.KEEP["rate_limit_log_days"])
     assert line in html
+
+
+@pytest.mark.parametrize("page,code", EVERY_PAGE)
+def test_every_link_goes_somewhere(page, code):
+    known = {pages.address(p, c) for p in pages.PAGES for c in pages.LANGUAGES} | {"/app", ""}
+    for link in re.findall(r'<a [^>]*href="([^"]*)"', pages.build(page, code)):
+        path, _, place = link.partition("#")
+        if path.startswith("https://"):
+            continue
+        assert path in known, link
+        target = pages.build(page, code) if path in ("", "/app") else pages.build(
+            "legal" if path.endswith("/legal") else "home", path.split("/")[1])
+        assert not place or f'id="{place}"' in target, link
+
+
+def test_sample_cases_say_what_their_names_promise():
+    cases = {case["key"]: case for case in samples.prepare(lambda key, **values: key, str)}
+    missing = {key: [rule["id"] for rule in case["rules"] if rule["status"] == "missing"]
+               for key, case in cases.items()}
+    assert missing == {"complete": [], "missing": ["R5"], "duration": ["R2"]}
+
+
+@pytest.mark.parametrize("code", pages.LANGUAGES)
+def test_home_page_shows_the_shared_price(code):
+    price = settings.PLANS["professional"]["price_cents"] // 100
+    assert re.search(rf'class="price">[^<]*{price}', pages.build("home", code))
 
 
 @pytest.mark.parametrize("wanted,expected", [
