@@ -36,3 +36,9 @@ def test_privacy_page_says_where_the_ai_is(code):
     assert local in look(ask)
     online = look(ask, **ONLINE)
     assert local not in online and "CoreWeave" in online and "USA" in online
+
+
+def test_hosting_company_only_online():
+    ask = "import json, pages; print(json.dumps(pages.build('legal', 'en')))"
+    assert "Hosting provider" not in look(ask, SITE_URL="http://localhost:8002")
+    assert "Hosting provider: Hostinger" in look(ask, SITE_URL="https://authhound.syskko.com")

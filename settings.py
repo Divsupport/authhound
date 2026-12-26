@@ -9,6 +9,8 @@ KEEP = PRODUCT["retention"]
 # the privacy page must tell the truth: the address of the AI decides what it says
 AI_AT_HOME = "11434" in (os.getenv("AI_ADDRESS") or "11434")
 PRODUCT["ai_provider"]["mode"] = "local" if AI_AT_HOME else "external"
+if (os.getenv("SITE_URL") or "http://localhost").startswith("http://localhost"):
+    PRODUCT["hosting"]["name"] = None                 # your own computer has no hosting company
 
 
 def price_text(plan):

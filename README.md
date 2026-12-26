@@ -3,6 +3,8 @@ Checks a prior authorization request for a lower back MRI against a practice pol
 
 > Portfolio project with made-up patients only. Not for medical use. A person must check every answer.
 
+Live: https://authhound.syskko.com
+
 ## What it does
 - Reads dated case notes and checks five rules.
 - Quotes the exact sentence behind each answer. Code, not the AI, confirms that the quote is real and counts the days.
@@ -14,6 +16,8 @@ Checks a prior authorization request for a lower back MRI against a practice pol
 | Test | Right | Dangerous mistakes | Sent to a person |
 |---|---|---|---|
 | Keyword search, no AI (60 new patients) | 62.3% | 37.7% | 0% |
+| gemma-4-31b-it, 60 new patients (300 answers), used online | 99.3% | 0.0% | 0.3% |
+| gemma-4-31b-it, 20 tricky cases (100 answers), used online | 90.0% | 1.0% | 9.0% |
 | gemma4:12b, 60 new patients (300 answers) | 98.7% | 0.0% | 0.3% |
 | gemma4:12b, 20 tricky cases (100 answers) | 85.0% | 1.0% | 14.0% |
 
@@ -22,7 +26,9 @@ A dangerous mistake means the app said "met" when the proof was missing.
 The tricky cases were written by hand to break the app: notes about a relative, the wrong body part, plans that never happened, and orders hidden in the notes. Before the last fix, 15 of the 100 answers were dangerous. The fix was written with these cases in view, so expect a lower score on tricky cases it has never seen.
 
 ## How it is built
-Web page -> front desk (Starlette) -> database (PostgreSQL) <- worker -> AI (Ollama).
+Web page -> front desk (Starlette) -> database (PostgreSQL) <- worker -> AI.
+
+On your own computer the AI is Ollama. The live site uses CoreWeave through OpenRouter, with zero data retention.
 
 Slow work waits in a line in the database, so many people can use the app together. More people? Start more workers. Payments use Stripe in test mode and are switched off by default.
 

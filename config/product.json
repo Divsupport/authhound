@@ -54,11 +54,11 @@
   "evidence": {
     "questions": 300,
     "cases": 60,
-    "correct_percent": 98.7,
+    "correct_percent": 99.3,
     "unsupported_met_percent": 0.0,
     "keyword_baseline_percent": 62.3,
-    "average_seconds_per_criterion": 1.7,
-    "model": "gemma4:12b",
+    "average_seconds_per_criterion": 0.8,
+    "model": "gemma-4-31b-it",
     "data": "synthetic"
   },
   "support": {
@@ -67,7 +67,7 @@
     "contact_email": "you@example.com"
   },
   "hosting": {
-    "name": null,
+    "name": "Hostinger",
     "location": null,
     "hds_certified": false
   },
