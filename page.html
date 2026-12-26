@@ -98,6 +98,23 @@
     .glass { position: static; width: 100%; animation: none; }
     .deco { display: none; }
   }
+
+  /* how it works, and prices */
+  #how { max-width: 1280px; margin: 0 auto; padding: 8px clamp(18px, 4vw, 56px) 56px; }
+  #how h2, #prices h2 { font-size: clamp(28px, 3vw, 36px); margin-bottom: 20px; }
+  .steps { list-style: none; counter-reset: n; margin: 0; padding: 0; display: grid; gap: 28px;
+           grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .steps li { counter-increment: n; border-top: 2px solid var(--gold); padding-top: 16px; }
+  .steps li::before { content: counter(n); display: block; color: var(--gold); font-size: 30px; font-weight: 800; line-height: 1.2; }
+  .steps b { font-size: 20px; }
+  .steps p { color: var(--soft); margin: 6px 0 0; max-width: 38ch; }
+  #prices { margin: 48px 0 0; }
+  .plans { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .plans .card { margin: 0; }
+  .plans h3 { margin: 0; font-size: 20px; }
+  .plans .cost { font-size: 32px; font-weight: 800; margin: 6px 0 10px; line-height: 1.2; }
+  .plans p { margin: 0 0 6px; }
+  .plans .pro { border-color: var(--gold); }
 </style>
 </head>
 <body>
@@ -115,7 +132,7 @@
       <p class="sub">AI-Powered Healthcare Prior Authorization &amp; Insurance Verification</p>
       <p class="tag">Instant Proof for Insurance Claims</p>
       <p class="lead">AuthHound reads the record, checks every insurer rule, and shows the exact sentence that proves it. If something is missing, it tells you.</p>
-      <div class="row"><a class="btn go" href="#door">Try the demo</a></div>
+      <div class="row"><a class="btn go" href="#door">Try the demo</a><a class="btn line" href="#how">See how it works</a></div>
       <p class="demo">Demo with pretend patients only. A human checks and signs every letter.</p>
     </div>
     <div class="stage">
@@ -196,6 +213,14 @@
       <div class="glass c5"><strong>Right answers in tests</strong><small>Word search 60.7%</small><div class="bar"><i style="width:60.7%"></i></div><small>AuthHound 99.7%</small><div class="bar" style="margin-bottom:0"><i class="g" style="width:99.7%"></i></div></div>
     </div>
   </div>
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Paste the record</b><p>Add a pretend patient's notes, one line for each note.</p></li>
+      <li><b>AuthHound finds the proof</b><p>It checks 5 rules and copies the exact sentence that proves each one.</p></li>
+      <li><b>A human decides</b><p>You see what is missing, or get a draft letter to read and sign.</p></li>
+    </ol>
+  </section>
 </template>
 
 <footer class="small" style="text-align:center;padding:20px">
@@ -271,8 +296,17 @@ function showDoor() {
   enter.onclick = () => attempt(enter, errors, async () => {
     await send("/api/login", both()); await start();
   });
-  const p = card("Prices");
-  p.append(make("p", `Free: ${app.free} jobs a day. Pro: ${app.pro} jobs a day for ${app.price}.`));
+  const prices = make("section", null, { id: "prices" }), plans = make("div", null, { className: "plans" });
+  const plan = (name, cost, checks, note, look) => {
+    const box = make("div", null, { className: "card " + look });
+    box.append(make("h3", name), make("p", cost, { className: "cost" }),
+               make("p", `${checks} checks a day`), make("p", note, { className: "small" }));
+    plans.append(box);
+  };
+  plan("Free", "0 €", app.free, "Good for trying AuthHound.", "");
+  plan("Pro", app.price, app.pro, app.can_pay ? "Cancel when you want." : "Not on sale yet. This is a demo.", "pro");
+  prices.append(make("h2", "Prices"), plans);
+  main.append(prices);
 }
 
 // ---------- the app ----------
