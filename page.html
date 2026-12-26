@@ -115,6 +115,24 @@
   .plans .cost { font-size: 32px; font-weight: 800; margin: 6px 0 10px; line-height: 1.2; }
   .plans p { margin: 0 0 6px; }
   .plans .pro { border-color: var(--gold); }
+
+  /* the result: a score, coloured labels, and cards on a phone */
+  .score { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 28px 0 8px; }
+  .score b { font-size: 34px; line-height: 1.1; }
+  .meter { height: 10px; border-radius: 9px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .meter i { display: block; height: 100%; border-radius: 9px; background: var(--mint); }
+  .chip { display: inline-block; white-space: nowrap; border-radius: 99px; padding: 3px 12px; font-size: 14px; font-weight: 700; }
+  .chip.met { background: rgba(75,227,164,.18); color: #a9f5d3; }
+  .chip.missing { background: rgba(255,110,100,.20); color: #ffc9c3; }
+  .chip.look { background: rgba(255,198,92,.20); color: #ffe0a3; }
+  td:first-child { font-weight: 600; }
+  @media (max-width: 620px) {
+    table.stack tr:first-child { display: none; }
+    table.stack tr { display: block; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.18); }
+    table.stack td { display: block; border: 0; padding: 3px 0; }
+    table.stack td:empty { display: none; }
+    table.stack td[data-name]::before { content: attr(data-name) ": "; color: var(--soft); font-size: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -350,6 +368,9 @@ function showForm(action, info) {
       const data = new FormData(form); data.append("action", action);
       const { id } = await call("/api/jobs", { method: "POST", body: data });
       await watch(id, out);
+      await fillOldJobs();                         // show the new job in the list too
+      const now = await call("/api/me");
+      if (now.user) document.getElementById("left").textContent = now.user.left;
     });
   };
 }
@@ -369,15 +390,36 @@ async function watch(id, place) {
 function showResult(j, place) {
   place.replaceChildren();
   if (j.status === "failed") return place.append(make("p", j.error, { className: "bad" }));
-  for (const b of j.result.blocks) {
-    if (b.type === "table") {
+  const rules = j.result.blocks.find(b => b.type === "table" && b.head[1] === "Result");
+  if (rules) {                                     // how many rules have proof?
+    const all = rules.rows.length, met = rules.rows.filter(row => row[1].startsWith("✅")).length;
+    const score = make("div", null, { className: "score" }), meter = make("div", null, { className: "meter" });
+    score.append(make("b", `${met} of ${all}`), make("span", "rules have proof"));
+    meter.append(make("i", null, { style: `width:${met / all * 100}%` }));
+    place.append(score, meter);
+  }
+  // the answer first, then the table that explains it
+  const blocks = rules ? [...j.result.blocks.filter(b => b !== rules), rules] : j.result.blocks;
+  for (const b of blocks) {
+    if (b === rules) place.append(ruleTable(b));
+    else if (b.type === "table") {
       const wide = make("div"), t = make("table"), top = make("tr"); wide.className = "wide";
       b.head.forEach(x => top.append(make("th", x))); t.append(top);
       for (const row of b.rows) {
         const r = make("tr"); row.forEach(x => r.append(make("td", String(x)))); t.append(r);
       }
       wide.append(t); place.append(wide);
-    } else place.append(make("p", b.text, { className: "text " + (b.look || "") }));
+    } else {
+      place.append(make("p", b.text, { className: "text " + (b.look || "") }));
+      if (b.text.startsWith("DRAFT LETTER")) {
+        const copy = make("button", "Copy the letter", { className: "light" });
+        copy.onclick = async () => {
+          try { await navigator.clipboard.writeText(b.text); copy.textContent = "Copied ✓"; }
+          catch { copy.textContent = "Select the text and press Cmd + C"; }
+        };
+        place.append(copy);
+      }
+    }
   }
   for (const f of j.files) {
     const p = make("p");
@@ -386,9 +428,30 @@ function showResult(j, place) {
   if (app.cards) refreshCards();
 }
 
+// the rules table: a coloured label for each answer, and quote marks around the proof
+function ruleTable(b) {
+  const wide = make("div", null, { className: "wide" }), t = make("table", null, { className: "stack" });
+  const top = make("tr"); b.head.forEach(x => top.append(make("th", x))); t.append(top);
+  for (const [rule, answer, why, proof] of b.rows) {
+    const look = answer.startsWith("✅") ? "met" : answer.startsWith("❌") ? "missing" : "look";
+    const r = make("tr"), result = make("td"), because = make("td", why);
+    result.append(make("span", answer, { className: "chip " + look }));
+    because.dataset.name = "Why";
+    const quote = make("td", proof ? `“${proof}”` : "");
+    if (proof) quote.dataset.name = "Proof";
+    r.append(make("td", rule), result, because, quote); t.append(r);
+  }
+  wide.append(t); return wide;
+}
+
+let oldJobs;
 async function showOldJobs() {
-  const c = card("Your last jobs"), out = make("div");
+  oldJobs = card("Your last jobs"); await fillOldJobs();
+}
+async function fillOldJobs() {
+  const c = oldJobs, out = make("div");
   const jobs = await call("/api/jobs");
+  c.replaceChildren(make("h2", "Your last jobs"));
   if (!jobs.length) return c.append(make("p", "Nothing yet. Try something above!"));
   for (const j of jobs) {
     const b = make("button", "Open", { className: "light" }), p = make("p");
@@ -403,7 +466,8 @@ async function showOldJobs() {
 // ---------- plan, log out, delete ----------
 function showAccount() {
   const c = card("Your account"), errors = make("div");
-  c.append(make("p", `Plan: ${user.plan === "pro" ? "Pro" : "Free"}. Jobs left today: ${user.left}.`));
+  const p = make("p", `Plan: ${user.plan === "pro" ? "Pro" : "Free"}. Jobs left today: `);
+  p.append(make("span", String(user.left), { id: "left" }), "."); c.append(p);
   if (app.can_pay) {
     const b = make("button", user.plan === "pro" ? "Card, invoices or cancel"
       : `Go Pro: ${app.price}, order with payment`);
