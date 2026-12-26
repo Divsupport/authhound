@@ -81,3 +81,10 @@ q { quotes: none; } q::before, q::after { content: none; } .quote { display: blo
 /* Spanish menu words are longer: less space between them, and the small menu starts earlier */
 [lang=es] .top .wrap { gap: 14px; } [lang=es] .links { gap: 14px; margin-inline-start: 0; } [lang=es] .right { gap: 12px; }
 @media (max-width: 1300px) { [lang=es] .links, [lang=es] .right > .plain { display: none; } [lang=es] .burger { display: block; } }
+/* the report page */
+.icon.unclear, .icon.review { color: #8fd0ff; } .meter i.unclear { background: #8fd0ff; } .rules .look { background: #12314a; } .rules .look p { color: #b9e0ff; } .ref.ask { background: #8fd0ff; color: #06243a; }
+.case { padding-block: clamp(32px, 5vw, 60px); } .case h1 { font-size: clamp(32px, 4vw, 46px); } .case .state { font-size: 17px; } .case > * + * { margin-top: 20px; } .case > * + h2 { margin-top: 48px; }
+.case .facts { display: flex; flex-wrap: wrap; gap: 6px 28px; color: var(--soft); } .case .meter { padding: 0; border: 0; max-width: 480px; } .case h2 { font-size: 26px; }
+.todo { margin: 0; padding-inline-start: 22px; } .todo li + li { margin-top: 6px; } .letter { white-space: pre-wrap; overflow-wrap: anywhere; font: 16px/1.65 var(--sans); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 3vw, 32px); margin: 0; }
+.case .actions { margin-top: 20px; align-items: center; } .wait { display: flex; align-items: center; gap: 14px; font-size: 19px; } .wait::before { content: ""; width: 22px; height: 22px; border: 3px solid var(--line); border-top-color: var(--go); border-radius: 50%; animation: turn 1s linear infinite; } @keyframes turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .wait::before { animation: none; } }

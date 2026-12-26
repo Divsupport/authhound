@@ -1,10 +1,11 @@
 """job.py - what THIS app does. The front desk and the kitchen both read this file."""
 import json
 import re
+from datetime import date
 
 import settings
 
-NAME, EMOJI, COLOR = "AuthHound", "🐕", "#14507a"
+NAME, COLOR = "AuthHound", "#14507a"
 TAGLINE = "Finds the proof an insurer asks for, and shows what is missing."
 WARNING = "DEMO. Pretend patients only. Never write about a real person."
 PRICE = settings.price_text("professional")
@@ -24,35 +25,42 @@ ACTIONS = {
         {"name": "record", "label": "The record: one line per note, like  2026-09-10 | text",
          "type": "long", "start": EXAMPLE, "must": True, "max": 20000}]},
 }
-ICON = {"met": "✅ met", "missing": "❌ missing", "unclear": "⚠️ human must look"}
+MOST_NOTES = settings.PRODUCT["limits"]["notes_per_case"]
 
 
 class UserMistake(Exception):
-    """Something the member can fix, like a wrong file."""
+    """Something the member can fix. It has a code, like "line", and numbers for the message."""
+    def __init__(self, code, **numbers):
+        super().__init__(code)
+        self.code, self.numbers = code, numbers
+
+
+def read_record(text):
+    """Turn the pasted lines into numbered notes."""
+    record = []
+    for number, row in enumerate(text.splitlines(), 1):
+        if row.strip():
+            found = re.fullmatch(r"\s*(\d{4}-\d\d-\d\d)\s*\|\s*(.+?)\s*", row)
+            if not found or not real_date(found[1]):
+                raise UserMistake("line", number=number)
+            record.append({"id": f"L{len(record) + 1:02d}", "date": found[1], "text": found[2]})
+    if not record or len(record) > MOST_NOTES:
+        raise UserMistake("limit", count=MOST_NOTES)
+    return record
+
+
+def real_date(text):
+    try:
+        return bool(date.fromisoformat(text))
+    except ValueError:
+        return False
 
 
 def run(action, inputs, files, user_id):
+    """Check one case. The answer holds codes and numbers only: the pages add the words."""
     from check import check_patient
-    record = []
-    for row in inputs["record"].splitlines():
-        if row.strip():
-            found = re.fullmatch(r"\s*(\d{4}-\d\d-\d\d)\s*\|\s*(.+?)\s*", row)
-            if not found:
-                raise UserMistake(f"I cannot read this line: {row[:80]}")
-            record.append({"id": f"L{len(record) + 1:02d}", "date": found[1], "text": found[2]})
-    if not record or len(record) > 100:
-        raise UserMistake("Please write between 1 and 100 lines.")
+    if not real_date(inputs["date"]):
+        raise UserMistake("date")
+    record = read_record(inputs["record"])
     answers = check_patient({"record": record, "request_date": inputs["date"]})
-    names = {r["id"]: r["rule"] for r in RULES}
-    rows = [[names[r], ICON[a["status"]], a["why"], a["quote"]] for r, a in answers.items()]
-    todo = [names[r] for r, a in answers.items() if a["status"] != "met"]
-    if todo:
-        end = {"type": "text", "look": "warn", "text": "NOT READY. Still needed:\n- "
-               + "\n- ".join(todo)}
-    else:
-        proof = "\n".join(f'- {names[r]}: "{a["quote"]}" ({a["line_id"]})'
-                          for r, a in answers.items())
-        end = {"type": "text", "look": "good", "text": "DRAFT LETTER. A human must read and "
-               "sign it.\n\nRequest: MRI of the lower back.\nProof for each rule:\n" + proof}
-    return {"blocks": [{"type": "table", "head": ["Rule", "Result", "Why", "Proof"],
-                        "rows": rows}, end]}
+    return {"findings": [{"rule": rule, **answer} for rule, answer in answers.items()]}

@@ -6,6 +6,7 @@
 {% macro icon(name) %}<svg class="icon {{ name }}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
 {% if name == "met" %}<circle cx="10" cy="10" r="8"/><path d="m6.500 10.300 2.400 2.400 4.700-5.200"/>
 {% elif name == "missing" %}<circle cx="10" cy="10" r="8"/><path d="M6.500 10h7"/>
+{% elif name == "unclear" %}<circle cx="10" cy="10" r="8"/><path d="M10 5.700v5.200M10 14v.100"/>
 {% elif name == "tick" %}<path d="m4 10.500 4 4 8-9"/>
 {% elif name == "menu" %}<path d="M3 6h14M3 10h14M3 14h14"/>
 {% elif name == "globe" %}<circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/>

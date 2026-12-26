@@ -168,6 +168,7 @@
   "report.reason.duration_short": "仅记录 {days} 天，最低要求为 {minimum} 天。",
   "report.reason.citation_confirmed": "引用语句与原始记录一致。",
   "report.reason.citation_unconfirmed": "引用语句与原始记录不一致。",
+  "report.reason.citation_off_topic": "引用语句涉及的是其他内容。",
   "report.reason.dates_unreadable": "无法确认日期。",
   "report.queued": "前面还有 {count} 个病例。",
   "report.loading": "正在核对每项标准",

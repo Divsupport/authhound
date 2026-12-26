@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block about %}
+<title>{{ t("report.title") }} | AuthHound</title>
+<meta name="robots" content="noindex">
+{% endblock %}
+{% block content %}
+{% set look = {"met": "", "missing": "need", "unclear": "look"} %}
+<div class="wrap case" id="report" data-id="{{ report.id }}" data-state="{{ report.state }}">
+<h1>{{ t("report.title") }}</h1>
+<p class="facts"><span>{{ t("home.preview.title") }}</span>{% if report.asked %}<span>{{ t("intake.date") }} <strong>{{ report.asked }}</strong></span>{% endif %}</p>
+{% if report.state in ("queued", "running") %}
+<p class="wait" role="status">{{ t("report.queued", count=report.before) if report.state == "queued" else t("report.loading") }}</p>
+{% elif report.state == "failed" %}
+<p class="state">{{ icon("missing") }}{{ t("status.failed") }}</p>
+<p>{{ report.error }}</p>
+<p class="actions"><a class="button main" href="/app">{{ t("app.nav.new") }}</a></p>
+{% else %}
+<p class="state">{{ icon({"ready": "met", "incomplete": "missing", "review": "unclear"}[report.state]) }}{{ t("status." ~ report.state) }}</p>
+<p>{{ t("report.summary", met=report.met, total=report.rules|length) }}</p>
+<div class="meter" aria-hidden="true">{% for r in report.rules %}<i class="{{ r.status }}"></i>{% endfor %}</div>
+{% if report.state != "ready" %}
+<h2>{{ t("report.missing.title") }}</h2>
+<ul class="todo">{% for r in report.rules if r.status != "met" %}<li>{{ r.name }}</li>{% endfor %}</ul>
+{% endif %}
+<h2>{{ t("report.citation") }}</h2>
+<p class="soft">{{ t("report.review.notice") }}</p>
+<div class="sample">
+<div class="notes"><header><h3>{{ t("home.samples.notes") }}</h3></header><ol>{% for n in report.notes %}<li{% if n.rules %} class="cited"{% endif %}><time class="mono" datetime="{{ n.iso }}">{{ n.date }}</time><span dir="auto">{{ n.text }}</span>{% if n.rules %}<span>{% for x in n.rules %}<span class="ref">{{ x }}</span> {% endfor %}</span>{% endif %}</li>{% endfor %}</ol></div>
+<div class="half"><header><h3>{{ t("report.criterion") }}</h3></header><ul class="rules">{% for r in report.rules %}<li class="{{ look[r.status] }}">{{ icon(r.status) }}<strong>{{ r.name }}</strong><span class="ref{{ {"met": "", "missing": " none", "unclear": " ask"}[r.status] }}">{{ loop.index }}</span>
+<p>{{ t("report." ~ r.status) }} &middot; {{ r.reason }}</p>{% if r.quote %}<q class="quote" dir="auto">{{ r.quote }}</q>{% endif %}{% if r.source %}<p>{{ r.source }}</p>{% endif %}</li>{% endfor %}</ul></div></div>
+<h2>{{ t("letter.title") }}</h2>
+{% if report.letter %}
+<p class="soft">{{ t("letter.notice") }}</p>
+<pre class="letter" id="letter" dir="auto">{{ report.letter }}</pre>
+<p class="actions"><button type="button" class="button main" id="copy">{{ t("letter.copy") }}</button><a class="button" href="{{ place(language) }}/letter">{{ t("letter.download") }}</a><span id="copied" role="status" data-yes="{{ t("letter.copied") }}" data-no="{{ t("letter.copy_error") }}"></span></p>
+{% else %}
+<p class="soft">{{ t("letter.unavailable") }}</p>
+{% endif %}
+{% endif %}
+<p class="soft small">{{ t("report.expires", date=report.expires) }}</p>
+</div>
+{% endblock %}
+{% block script %}
+{% include "report.js" %}
+{% endblock %}

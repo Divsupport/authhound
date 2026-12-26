@@ -168,6 +168,7 @@
   "report.reason.duration_short": "Solo {days} días documentados. El mínimo es {minimum}.",
   "report.reason.citation_confirmed": "La frase citada aparece en la nota original.",
   "report.reason.citation_unconfirmed": "La cita no coincide con la nota original.",
+  "report.reason.citation_off_topic": "La frase citada trata de otro asunto.",
   "report.reason.dates_unreadable": "No se pudieron confirmar las fechas.",
   "report.queued": "Casos por delante: {count}.",
   "report.loading": "Comprobando cada criterio",

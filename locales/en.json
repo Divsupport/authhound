@@ -168,6 +168,7 @@
   "report.reason.duration_short": "Only {days} days documented. The minimum is {minimum}.",
   "report.reason.citation_confirmed": "The cited sentence appears in the source note.",
   "report.reason.citation_unconfirmed": "The citation does not match the source note.",
+  "report.reason.citation_off_topic": "The cited sentence is about something else.",
   "report.reason.dates_unreadable": "The dates could not be confirmed.",
   "report.queued": "{count} cases ahead of yours.",
   "report.loading": "Checking each criterion",

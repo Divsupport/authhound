@@ -9,13 +9,15 @@ from urllib.parse import quote
 from psycopg.types.json import Jsonb
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import FileResponse, JSONResponse, Response
+from starlette.responses import (FileResponse, HTMLResponse, JSONResponse, PlainTextResponse,
+                                 RedirectResponse, Response)
 from starlette.routing import Route
 
 import db
 import job
 import pages
 import pay
+import report
 import settings
 
 # prices and limits come from config/product.json
@@ -27,6 +29,7 @@ EVERYBODY = int(os.getenv("ALL_PER_DAY") or 500)      # all members together: gu
 MAX_MB = int(os.getenv("MAX_MB") or 20)
 SAFE_COOKIE = pay.SITE.startswith("https")
 HERE = Path(__file__).parent
+PRIVATE = {"Cache-Control": "no-store", "X-Robots-Tag": "noindex"}   # pages about one member
 
 
 def answer(data, status=200):
@@ -136,7 +139,7 @@ def used_today(line, user_id=None):
 
 def me(request):
     user = who(request)
-    about = {"name": job.NAME, "emoji": job.EMOJI, "color": job.COLOR, "tagline": job.TAGLINE,
+    about = {"name": job.NAME, "color": job.COLOR, "tagline": job.TAGLINE,
              "warning": job.WARNING, "price": job.PRICE, "actions": job.ACTIONS,
              "free": FREE, "pro": PRO, "can_pay": pay.READY, "max_mb": MAX_MB,
              "cards": hasattr(job, "CARDS")}
@@ -200,7 +203,7 @@ def save_job(user, action, inputs, files):
 
 def see_job(request):
     user = who(request)
-    row = user and db.one("""SELECT id, action, status, result, error,
+    row = user and db.one("""SELECT id, action, status, error,
         (SELECT count(*) FROM jobs b WHERE b.status = 'waiting' AND b.id < a.id) AS before
         FROM jobs a WHERE id = %s AND user_id = %s""", request.path_params["id"], user["id"])
     if not row:
@@ -270,6 +273,43 @@ def workspace(request):
     return FileResponse(HERE / "page.html", headers={"X-Robots-Tag": "noindex"})
 
 
+def find_report(request, language):
+    """Only the owner can open a report. Everybody else gets "not found"."""
+    user = who(request)
+    row = user and db.one("""SELECT id, status, inputs, result, error, created,
+        (SELECT count(*) FROM jobs b WHERE b.status = 'waiting' AND b.id < a.id) AS before
+        FROM jobs a WHERE id = %s AND user_id = %s""", request.path_params["id"], user["id"])
+    tools = pages.tools(language)
+    return user, row and report.prepare(row, tools["t"], tools["day"])
+
+
+def report_page(language):
+    def view(request):
+        user, found = find_report(request, language)
+        if not user:
+            return RedirectResponse("/app", 302, headers=PRIVATE)
+        number = request.path_params["id"]
+        html = pages.draw("report" if found else "not_found", language, user=user, report=found,
+                          place=lambda code: f"/{code}/app/runs/{number}")
+        return HTMLResponse(html, 200 if found else 404, headers=PRIVATE)
+    return view
+
+
+def report_letter(language):
+    def view(request):
+        user, found = find_report(request, language)
+        if not found or not found["letter"]:
+            return problem("Not found.", 404)
+        return PlainTextResponse(found["letter"], headers={**PRIVATE,
+            "Content-Disposition": f'attachment; filename="authhound-{found["id"]}.txt"'})
+    return view
+
+
+def report_language(request):
+    language = pages.best_language(request.headers.get("accept-language"))
+    return RedirectResponse(f"/{language}/app/runs/{request.path_params['id']}", 302, headers=PRIVATE)
+
+
 def health(request):
     db.one("SELECT 1 AS ok")
     return answer({"ok": True})
@@ -282,6 +322,9 @@ async def crashed(request, error):
 
 routes = [
     Route("/app", workspace), Route("/health", health), *pages.routes,
+    Route("/app/runs/{id:int}", report_language),
+    *[Route(f"/{code}/app/runs/{{id:int}}", report_page(code)) for code in pages.LANGUAGES],
+    *[Route(f"/{code}/app/runs/{{id:int}}/letter", report_letter(code)) for code in pages.LANGUAGES],
     Route("/api/me", me), Route("/api/jobs", my_jobs),
     Route("/api/signup", takes_json(signup), methods=["POST"]),
     Route("/api/login", takes_json(login), methods=["POST"]),

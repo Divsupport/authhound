@@ -7,6 +7,7 @@
 <html lang="{{ tag(language) }}" dir="{{ direction }}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{% block about %}
 <title>{{ t("meta." ~ page ~ ".title") }}</title>
 <meta name="description" content="{{ t("meta." ~ page ~ ".description") }}">
 <link rel="canonical" href="{{ site }}{{ url(page) }}">
@@ -14,6 +15,7 @@
 <link rel="alternate" hreflang="{{ tag(code) }}" href="{{ site }}{{ url(page, code) }}">
 {% endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ site }}{{ "/" if page == "home" else "/" ~ page }}">
+{% endblock %}
 <style>
 {% include "site.css" %}
 </style>
@@ -25,10 +27,15 @@
 <nav class="links" aria-label="{{ t("nav.menu") }}">{{ links() }}</nav>
 <div class="right">
 <details class="drop"><summary aria-label="{{ t("nav.language") }}: {{ names[language] }}">{{ icon("globe") }}<span class="lang-name">{{ names[language] }}</span>{{ icon("down") }}</summary>
-<div>{% for code in languages %}<a href="{{ url(page, code) }}" lang="{{ tag(code) }}" hreflang="{{ tag(code) }}"{% if code == language %} aria-current="page"{% endif %}><bdi>{{ names[code] }}</bdi></a>{% endfor %}</div></details>
+<div>{% for code in languages %}<a href="{{ place(code) }}" lang="{{ tag(code) }}" hreflang="{{ tag(code) }}"{% if code == language %} aria-current="page"{% endif %}><bdi>{{ names[code] }}</bdi></a>{% endfor %}</div></details>
+{% if user %}
+<bdi class="plain">{{ user.email }}</bdi>
+<a class="button main" href="/app">{{ t("app.nav.new") }}</a>
+{% else %}
 <a class="plain" href="/app">{{ t("nav.sign_in") }}</a>
 <a class="button main" href="/app">{{ t("nav.cta") }}</a>
-<details class="drop burger"><summary aria-label="{{ t("nav.menu") }}">{{ icon("menu") }}</summary><div>{{ links() }}<a href="/app">{{ t("nav.sign_in") }}</a></div></details>
+{% endif %}
+<details class="drop burger"><summary aria-label="{{ t("nav.menu") }}">{{ icon("menu") }}</summary><div>{{ links() }}<a href="/app">{{ t("app.nav.new" if user else "nav.sign_in") }}</a></div></details>
 </div></div></header>
 
 <main id="content">
@@ -43,6 +50,7 @@
 <div class="end"><span class="brand" dir="ltr">{{ emblem() }}AuthHound</span><p>{{ t("footer.notice") }}</p></div></div></footer>
 <script>
 {% include "site.js" %}
+{% block script %}{% endblock %}
 </script>
 </body>
 </html>

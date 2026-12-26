@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block about %}
+<title>{{ t("common.not_found.title") }} | AuthHound</title>
+<meta name="robots" content="noindex">
+{% endblock %}
+{% block content %}
+<div class="wrap paper">
+<h1>{{ t("common.not_found.title") }}</h1>
+<p class="lead">{{ t("report.not_found") }}</p>
+<p class="actions"><a class="button main" href="/app">{{ t("app.nav.new") }}</a></p>
+</div>
+{% endblock %}

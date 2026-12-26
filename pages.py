@@ -41,10 +41,13 @@ def address(page, language):
     return f"/{language}" if page == "home" else f"/{language}/{page}"
 
 
-@lru_cache(maxsize=None)                               # make each page once, then remember it
-def build(page, language):
-    """Make one page in one language."""
+@lru_cache(maxsize=None)
+def tools(language):
+    """The helpers that write words, dates, numbers and prices in one language."""
     region = TAGS.get(language, language).replace("-", "_")      # how Babel writes pt-BR
+
+    def t(key, **values):
+        return WORDS[language][key].format(**values)
 
     def day(iso):
         return format_date(date.fromisoformat(iso), "medium", locale=region)
@@ -56,17 +59,27 @@ def build(page, language):
         text = format_currency(cents / 100, settings.PRODUCT["billing"]["currency"], locale=region)
         return text if cents % 100 else text.replace(".00", "").replace(",00", "")
 
-    def t(key, **values):
-        return WORDS[language][key].format(**values)
+    return {"t": t, "day": day, "number": number, "money": money}
 
+
+def draw(page, language, place=None, user=None, **more):
+    """Make one page in one language. place(code) is the address of this page in another language."""
     return shapes.get_template(f"{page}.html").render(
-        t=t, page=page, language=language, languages=LANGUAGES, names=NAMES, default=DEFAULT,
+        **tools(language), **more, user=user, place=place or (lambda code: address(page, code)),
+        page=page, language=language, languages=LANGUAGES, names=NAMES, default=DEFAULT,
         tag=lambda code: TAGS.get(code, code), site=SITE,
         direction="rtl" if language in RIGHT_TO_LEFT else "ltr",
         url=lambda name, code=language: address(name, code), pages=PAGES,
-        day=day, number=number, money=money, plans=settings.PLANS, evidence=settings.PRODUCT["evidence"],
-        samples=samples.prepare(t, day) if page == "home" else [],
+        plans=settings.PLANS, evidence=settings.PRODUCT["evidence"],
         product=settings.PRODUCT, keep=settings.KEEP, email=EMAIL)
+
+
+@lru_cache(maxsize=None)                               # make each public page once, then remember it
+def build(page, language):
+    if page == "home":
+        words = tools(language)
+        return draw(page, language, samples=samples.prepare(words["t"], words["day"]))
+    return draw(page, language)
 
 
 def best_language(wanted):

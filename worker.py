@@ -1,4 +1,5 @@
 """worker.py - the kitchen. It takes the next job, does the slow work, and saves the answer."""
+import json
 import os
 import signal
 import threading
@@ -35,7 +36,7 @@ def do_job(row):
     try:
         if PRETEND:
             time.sleep(PRETEND)
-            result = {"blocks": [{"type": "text", "text": "Pretend answer"}]}
+            result = {"findings": []}
         else:
             files = {f["field"]: (f["name"], bytes(f["data"])) for f in db.many(
                 "SELECT * FROM files WHERE job_id = %s AND side = 'in'", row["id"])}
@@ -49,14 +50,14 @@ def do_job(row):
                          "WHERE id = %s", (Jsonb(result), row["id"]))
             line.execute("DELETE FROM files WHERE job_id = %s AND side = 'in'", (row["id"],))
     except job.UserMistake as mistake:            # the member can fix this one
-        finish_badly(row, str(mistake))
+        finish_badly(row, json.dumps({"code": mistake.code, "numbers": mistake.numbers}))
     except Exception:
         print("JOB", row["id"], "BROKE\n" + traceback.format_exc(), flush=True)
         if row["tries"] < 3:                      # bad luck? try again
             time.sleep(2 * row["tries"])
             db.do("UPDATE jobs SET status = 'waiting' WHERE id = %s", row["id"])
         else:
-            finish_badly(row, "Sorry, this did not work. It does not count for today.")
+            finish_badly(row, json.dumps({"code": "broken", "numbers": {}}))
     finally:
         done.set()
 

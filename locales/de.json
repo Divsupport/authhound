@@ -168,6 +168,7 @@
   "report.reason.duration_short": "Nur {days} Tage dokumentiert. Das Minimum beträgt {minimum}.",
   "report.reason.citation_confirmed": "Der zitierte Satz steht in der Quellnotiz.",
   "report.reason.citation_unconfirmed": "Das Zitat stimmt nicht mit der Quellnotiz überein.",
+  "report.reason.citation_off_topic": "Der zitierte Satz betrifft ein anderes Thema.",
   "report.reason.dates_unreadable": "Die Daten konnten nicht bestätigt werden.",
   "report.queued": "Fälle vor Ihrem: {count}.",
   "report.loading": "Kriterien werden geprüft",
