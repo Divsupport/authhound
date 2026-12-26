@@ -17,6 +17,7 @@ from starlette.routing import Route
 
 import accounts
 import db
+import history
 import intake
 import job
 import pages
@@ -100,7 +101,7 @@ def takes_json(work, lanes=None):
             if len(body) > MAX_LETTERS:
                 return problem("This message is too big.", 413)
         try:
-            data = json.loads(body)
+            data = None if b"\\u0000" in body else json.loads(body)      # the database cannot keep this one
         except (ValueError, RecursionError):
             data = None
         if not isinstance(data, dict):
@@ -245,15 +246,6 @@ def see_job(request):
     return answer(row)
 
 
-def my_jobs(request):
-    user = who(request)
-    if not user:
-        return problem("Please log in first.", 401)
-    rows = db.many("SELECT id, action, status, created FROM jobs WHERE user_id = %s "
-                   "ORDER BY id DESC LIMIT 20", user["id"])
-    return answer([{**r, "created": r["created"].isoformat()} for r in rows])
-
-
 def download(request):
     user = who(request)
     row = user and db.one("""SELECT f.name, f.data FROM files f JOIN jobs j ON j.id = f.job_id
@@ -353,6 +345,35 @@ def find_report(request, language):
     return user, row and report.prepare(row, tools["t"], tools["day"])
 
 
+def history_page(language):
+    """Every case of this member. The filters live in the address, so Refresh and Back keep them."""
+    def view(request):
+        user = who(request)
+        if not user:
+            return to_the_door(request, language, next=request.url.path)
+        wish = history.wishes(request.query_params)
+        rows = db.many(history.FIND, *history.question(user["id"], wish))
+        if not rows and wish["page"] > 1:                     # past the last page: go to the first
+            return RedirectResponse(address_of(language, {**wish, "page": 1}), 302, headers=PRIVATE)
+        tools = pages.tools(language)
+        html = pages.draw("runs", language, user=user, rows=history.prepare(rows, tools["day"]), wish=wish,
+                          states=history.STATES, last=history.page_count(rows[0]["total"] if rows else 0),
+                          turn=lambda number: address_of(language, {**wish, "page": number}),
+                          place=lambda code: address_of(code, wish))
+        return pages.reply(html, headers=PRIVATE)
+    return view
+
+
+def address_of(language, wish):
+    kept = {name: value for name, value in wish.items() if value and (name, value) != ("page", 1)}
+    return f"/{language}/app/runs" + ("?" + urlencode(kept) if kept else "")
+
+
+def history_language(request):
+    language = pages.best_language(request.headers.get("accept-language"))
+    return RedirectResponse(f"/{language}/app/runs", 302, headers=PRIVATE)
+
+
 def report_page(language):
     def view(request):
         user, found = find_report(request, language)
@@ -394,10 +415,11 @@ routes = [
     Route("/app", workspace), Route("/app/account", account_page), Route("/health", health), *pages.routes,
     *[Route(f"/{code}/app", case_page(code)) for code in pages.LANGUAGES],
     Route("/auth", to_the_door), *[Route(f"/{code}/auth", sign_in_page(code)) for code in pages.LANGUAGES],
-    Route("/app/runs/{id:int}", report_language),
+    Route("/app/runs", history_language), Route("/app/runs/{id:int}", report_language),
+    *[Route(f"/{code}/app/runs", history_page(code)) for code in pages.LANGUAGES],
     *[Route(f"/{code}/app/runs/{{id:int}}", report_page(code)) for code in pages.LANGUAGES],
     *[Route(f"/{code}/app/runs/{{id:int}}/letter", report_letter(code)) for code in pages.LANGUAGES],
-    Route("/api/me", me), Route("/api/jobs", my_jobs),
+    Route("/api/me", me),
     Route("/api/signup", takes_json(signup, SCRAMBLERS), methods=["POST"]),
     Route("/api/login", takes_json(login, SCRAMBLERS), methods=["POST"]),
     Route("/api/demo", takes_json(demo), methods=["POST"]),

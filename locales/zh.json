@@ -281,5 +281,10 @@
   "intake.error.note": "第 {number} 条记录需要有效日期和文字。",
   "intake.error.length": "此病例过长。上限为 {count} 个字符。",
   "intake.error.reference": "最多 40 个字母、数字、空格或连字符，且不得包含个人信息。",
-  "intake.sample.replace": "要替换您已输入的记录吗？"
+  "intake.sample.replace": "要替换您已输入的记录吗？",
+  "runs.apply": "搜索",
+  "runs.clear": "清除筛选",
+  "runs.previous": "上一页",
+  "runs.next": "下一页",
+  "runs.page": "第 {page} 页，共 {pages} 页"
 }

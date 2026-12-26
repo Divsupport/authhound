@@ -198,25 +198,9 @@ function showApp() {
       "Thank you! Your Pro plan starts in a few seconds.", { className: "good" }));
     setTimeout(start, 4000);
   }
-  const c = card(); c.append(make("a", "New case", { className: "btn line", href: "/app" }));
-  showOldJobs();
+  const c = card(); c.append(make("a", "New case", { className: "btn line", href: "/app" }), " ",
+    make("a", "Run history", { className: "btn line", href: "/app/runs" }));
   showAccount();
-}
-
-let oldJobs;
-async function showOldJobs() {
-  oldJobs = card("Your last jobs"); await fillOldJobs();
-}
-async function fillOldJobs() {
-  const c = oldJobs;
-  const jobs = await call("/api/jobs");
-  c.replaceChildren(make("h2", "Your last jobs"));
-  if (!jobs.length) return c.append(make("p", "No cases yet."));
-  for (const j of jobs) {
-    const b = make("a", "Open", { className: "btn line", href: "/app/runs/" + j.id }), p = make("p");
-    p.append(`${new Date(j.created).toLocaleString()} (${j.status}) `, b);
-    c.append(p);
-  }
 }
 
 // ---------- plan, log out, delete ----------

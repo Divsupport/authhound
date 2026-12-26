@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block about %}
+<title>{{ t("runs.title") }} | AuthHound</title>
+<meta name="robots" content="noindex">
+{% endblock %}
+{% macro moment(time) %}
+{% if time %}<time datetime="{{ time.iso }}">{{ time.day }}</time>{% endif %}
+{% endmacro %}
+{% block content %}
+{% set look = {"ready": "met", "incomplete": "missing", "review": "unclear", "failed": "missing", "queued": "queued", "running": "running"} %}
+<div class="wrap runs">
+<h1>{{ t("runs.title") }}</h1>
+{% if rows or wish.q or wish.status %}
+<form class="filters" method="get" action="{{ workspace }}/runs" role="search">
+<div><label for="q">{{ t("runs.search") }}</label><input id="q" name="q" type="search" maxlength="40" value="{{ wish.q }}" autocomplete="off" dir="auto"></div>
+<div><label for="status">{{ t("runs.filter") }}</label><select id="status" name="status"><option value="">{{ t("runs.filter.all") }}</option>{% for state in states %}<option value="{{ state }}"{% if state == wish.status %} selected{% endif %}>{{ t("status." ~ state) }}</option>{% endfor %}</select></div>
+<button class="button">{{ t("runs.apply") }}</button>
+</form>
+{% endif %}
+<div id="list">
+{% if rows %}
+<table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">{{ t("runs.column.reference") }}</th><th role="columnheader" scope="col">{{ t("runs.column.status") }}</th><th role="columnheader" scope="col">{{ t("runs.column.submitted") }}</th><th role="columnheader" scope="col">{{ t("runs.column.completed") }}</th></tr></thead>
+<tbody role="rowgroup">{% for row in rows %}
+<tr role="row"{% if row.state in ("queued", "running") %} data-busy{% endif %}><td role="cell"><a href="{{ workspace }}/runs/{{ row.id }}"><bdi>{{ row.name }}</bdi></a></td>
+<td role="cell"><span class="state">{{ icon(look[row.state]) }}{{ t("status." ~ row.state) }}</span>{% if row.total %}<span class="soft small">{{ t("report.summary", met=row.met, total=row.total) }}</span>{% endif %}</td>
+<td role="cell"><span class="tag">{{ t("runs.column.submitted") }}</span>{{ moment(row.times.created) }}</td>
+<td role="cell">{% if row.times.finished %}<span class="tag">{{ t("runs.column.completed") }}</span>{{ moment(row.times.finished) }}{% endif %}</td></tr>
+{% endfor %}</tbody></table>
+{% if last > 1 %}
+<nav class="turn" aria-label="{{ t("runs.page", page=wish.page, pages=last) }}">{% if wish.page > 1 %}<a class="button" href="{{ turn(wish.page - 1) }}" rel="prev">{{ t("runs.previous") }}</a>{% endif %}<span>{{ t("runs.page", page=wish.page, pages=last) }}</span>{% if wish.page < last %}<a class="button" href="{{ turn(wish.page + 1) }}" rel="next">{{ t("runs.next") }}</a>{% endif %}</nav>
+{% endif %}
+{% elif wish.q or wish.status %}
+<p class="none">{{ t("runs.no_match") }}</p>
+<p><a class="button" href="{{ workspace }}/runs">{{ t("runs.clear") }}</a></p>
+{% else %}
+<h2>{{ t("runs.empty.title") }}</h2>
+<p class="none">{{ t("runs.empty.body") }}</p>
+<p><a class="button main" href="{{ workspace }}">{{ t("app.nav.new") }}</a></p>
+{% endif %}
+</div>
+</div>
+{% endblock %}
+{% block script %}
+{% include "runs.js" %}
+{% endblock %}

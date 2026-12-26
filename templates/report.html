@@ -7,6 +7,7 @@
 {% block content %}
 {% set look = {"met": "", "missing": "need", "unclear": "look"} %}
 <div class="wrap case" id="report" data-id="{{ report.id }}" data-state="{{ report.state }}">
+<p class="up"><a href="{{ workspace }}/runs">{{ t("app.nav.runs") }}</a></p>
 <h1>{{ t("report.title") }}</h1>
 <p class="facts"><span>{{ t("home.preview.title") }}</span>{% if report.reference %}<span>{{ t("intake.reference") }} <strong><bdi>{{ report.reference }}</bdi></strong></span>{% endif %}{% if report.asked %}<span>{{ t("intake.date") }} <strong>{{ report.asked }}</strong></span>{% endif %}</p>
 {% if report.state in ("queued", "running") %}

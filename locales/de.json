@@ -281,5 +281,10 @@
   "intake.error.note": "Notiz {number} braucht ein gültiges Datum und einen Text.",
   "intake.error.length": "Dieser Fall ist zu lang. Die Grenze liegt bei {count} Zeichen.",
   "intake.error.reference": "Verwenden Sie höchstens 40 Buchstaben, Ziffern, Leerzeichen oder Striche, ohne persönliche Angaben.",
-  "intake.sample.replace": "Die eingegebenen Notizen ersetzen?"
+  "intake.sample.replace": "Die eingegebenen Notizen ersetzen?",
+  "runs.apply": "Suchen",
+  "runs.clear": "Filter löschen",
+  "runs.previous": "Zurück",
+  "runs.next": "Weiter",
+  "runs.page": "Seite {page} von {pages}"
 }

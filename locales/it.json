@@ -281,5 +281,10 @@
   "intake.error.note": "La nota {number} richiede una data valida e un testo.",
   "intake.error.length": "Questo caso è troppo lungo. Il limite è di {count} caratteri.",
   "intake.error.reference": "Usa al massimo 40 lettere, numeri, spazi o trattini, senza dati personali.",
-  "intake.sample.replace": "Sostituire le note inserite?"
+  "intake.sample.replace": "Sostituire le note inserite?",
+  "runs.apply": "Cerca",
+  "runs.clear": "Rimuovi filtri",
+  "runs.previous": "Precedente",
+  "runs.next": "Successiva",
+  "runs.page": "Pagina {page} di {pages}"
 }

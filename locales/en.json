@@ -281,5 +281,10 @@
   "intake.error.note": "Note {number} needs a valid date and some text.",
   "intake.error.length": "This case is too long. The limit is {count} characters.",
   "intake.error.reference": "Use up to 40 letters, numbers, spaces or dashes, without personal details.",
-  "intake.sample.replace": "Replace the notes you have entered?"
+  "intake.sample.replace": "Replace the notes you have entered?",
+  "runs.apply": "Search",
+  "runs.clear": "Clear filters",
+  "runs.previous": "Previous",
+  "runs.next": "Next",
+  "runs.page": "Page {page} of {pages}"
 }

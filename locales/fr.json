@@ -281,5 +281,10 @@
   "intake.error.note": "La note {number} doit avoir une date valide et un texte.",
   "intake.error.length": "Ce dossier est trop long. La limite est de {count} caractères.",
   "intake.error.reference": "Utilisez au maximum 40 lettres, chiffres, espaces ou tirets, sans information personnelle.",
-  "intake.sample.replace": "Remplacer les notes que vous avez saisies ?"
+  "intake.sample.replace": "Remplacer les notes que vous avez saisies ?",
+  "runs.apply": "Rechercher",
+  "runs.clear": "Effacer les filtres",
+  "runs.previous": "Précédent",
+  "runs.next": "Suivant",
+  "runs.page": "Page {page} sur {pages}"
 }
