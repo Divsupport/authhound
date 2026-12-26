@@ -305,5 +305,8 @@
   "event.letter_export": "Courrier téléchargé",
   "event.data_export": "Données exportées",
   "event.plan_change": "Offre modifiée",
-  "legal.privacy.activity": "Nous conservons un journal d'activité pendant {days} jours. Il enregistre les connexions, les dossiers, les rapports, les exports et les modifications du compte. Il ne contient jamais de notes de dossier ni de mots de passe. Lorsque vous supprimez votre compte, ses entrées ne sont plus associées à vous."
+  "legal.privacy.activity": "Nous conservons un journal d'activité pendant {days} jours. Il enregistre les connexions, les dossiers, les rapports, les exports et les modifications du compte. Il ne contient jamais de notes de dossier ni de mots de passe. Lorsque vous supprimez votre compte, ses entrées ne sont plus associées à vous.",
+  "account.billing.demo": "Un espace de démonstration ne permet pas d'acheter une offre. Créez d'abord un compte.",
+  "account.billing.off": "Les paiements sont désactivés sur cette version.",
+  "pricing.current": "Vous avez cette offre"
 }

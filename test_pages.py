@@ -45,7 +45,7 @@ def test_legal_page_shows_the_shared_numbers(code):
 def test_every_link_goes_somewhere(page, code):
     known = {pages.address(p, c) for p in pages.PAGES for c in pages.LANGUAGES} | {f"/{c}/app" for c in pages.LANGUAGES} | {""}
     for link in re.findall(r'<a [^>]*href="([^"]*)"', pages.build(page, code)):
-        path, _, place = link.replace("/app?new", "/app").partition("#")
+        path, _, place = link.replace("/app?new", "/app").replace("/app/account?upgrade", "/app").partition("#")
         if path.startswith(("https://", "mailto:")):
             continue
         assert path in known, link

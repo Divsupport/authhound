@@ -305,5 +305,8 @@
   "event.letter_export": "Lettera scaricata",
   "event.data_export": "Dati esportati",
   "event.plan_change": "Piano modificato",
-  "legal.privacy.activity": "Conserviamo un registro delle attività per {days} giorni. Include accessi, casi, rapporti, esportazioni e modifiche dell'account. Non contiene mai note dei casi o password. Quando elimini l'account, le voci non sono più collegate a te."
+  "legal.privacy.activity": "Conserviamo un registro delle attività per {days} giorni. Include accessi, casi, rapporti, esportazioni e modifiche dell'account. Non contiene mai note dei casi o password. Quando elimini l'account, le voci non sono più collegate a te.",
+  "account.billing.demo": "Da un'area dimostrativa non è possibile acquistare un piano. Crea prima un account.",
+  "account.billing.off": "I pagamenti sono disattivati in questa copia.",
+  "pricing.current": "Questo è il tuo piano attuale"
 }

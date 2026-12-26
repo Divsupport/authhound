@@ -57,6 +57,26 @@ def test_a_demo_has_no_password_to_change_or_confirm():
     assert 'id="password"' not in html and 'id="sure"' not in html and "Demo workspace" in html
 
 
+@pytest.mark.parametrize("code", pages.LANGUAGES)
+def test_the_paid_plan_leads_to_the_account_page(code):
+    home = pages.build("home", code)
+    assert f'href="/{code}/app/account?upgrade"' in home and f'href="/{code}/app?new"' in home
+    assert f'href="/{code}/auth?tab=register&amp;next=/{code}/app/account"' in show(code, demo=True)
+    t = pages.tools(code)["t"]
+    assert t("account.billing.off") in show(code) and t("account.billing.off") not in show(code, can_pay=True)
+
+
+@pytest.mark.parametrize("code", pages.LANGUAGES)
+def test_the_price_cards_know_your_plan(code):
+    t = pages.tools(code)["t"]
+    looks = {name: pages.public("home", code, {"email": "a@example.com", "plan": plan, "is_demo": demo}).replace("&#39;", "'")
+             for name, plan, demo in (("free", "free", False), ("pro", "pro", False), ("demo", "free", True))}
+    looks["stranger"] = pages.build("home", code).replace("&#39;", "'")
+    assert {name for name, html in looks.items() if t("pricing.current") in html} == {"free", "pro"}
+    assert {name for name, html in looks.items() if t("pricing.choose_sandbox") in html} == {"demo", "stranger"}
+    assert "account?upgrade" not in looks["pro"] and "account?upgrade" in looks["free"]
+
+
 def test_payment_button_and_message():
     html = show("en", plan="pro", can_pay=True, paid=True)
     assert "Manage billing" in html and "Payment received" in html

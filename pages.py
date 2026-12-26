@@ -84,12 +84,21 @@ def reply(html, status=200, headers=None):
     return HTMLResponse(html, status, headers={**(headers or {}), "Content-Security-Policy": page_rules(html)})
 
 
-@lru_cache(maxsize=None)                               # make each public page once, then remember it
-def build(page, language):
+def public(page, language, user=None):
+    more = {}
     if page == "home":
         words = tools(language)
-        return draw(page, language, samples=samples.prepare(words["t"], words["day"]))
-    return draw(page, language)
+        more = {"samples": samples.prepare(words["t"], words["day"])}
+    return draw(page, language, user=user, **more)
+
+
+@lru_cache(maxsize=None)                               # make each page for strangers once, then remember it
+def build(page, language):
+    return public(page, language)
+
+
+def member(request):
+    """Who is looking? web.py puts the real answer here. None = a stranger."""
 
 
 def sign_in(language, tab="sign-in", wanted="/app"):
@@ -145,7 +154,11 @@ def best_language(wanted):
 
 def show(page, language):
     def view(request):
-        return reply(build(page, language), headers={"Content-Language": TAGS.get(language, language)})
+        headers = {"Content-Language": TAGS.get(language, language), "Vary": "Cookie"}
+        user = member(request)
+        if user:                                       # a member sees their own plan: never store that page
+            return reply(public(page, language, user), headers={**headers, "Cache-Control": "no-store"})
+        return reply(build(page, language), headers=headers)
     return view
 
 

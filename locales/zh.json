@@ -305,5 +305,8 @@
   "event.letter_export": "下载信函",
   "event.data_export": "导出数据",
   "event.plan_change": "更改方案",
-  "legal.privacy.activity": "我们会将活动日志保留 {days} 天。日志记录登录、病例、报告、导出和账户更改，绝不包含病例记录或密码。删除账户后，相关记录将不再与您关联。"
+  "legal.privacy.activity": "我们会将活动日志保留 {days} 天。日志记录登录、病例、报告、导出和账户更改，绝不包含病例记录或密码。删除账户后，相关记录将不再与您关联。",
+  "account.billing.demo": "演示工作区无法购买方案。请先创建账户。",
+  "account.billing.off": "此版本已关闭付款功能。",
+  "pricing.current": "您当前使用此方案"
 }

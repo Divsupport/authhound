@@ -305,5 +305,8 @@
   "event.letter_export": "Carta baixada",
   "event.data_export": "Dados exportados",
   "event.plan_change": "Plano alterado",
-  "legal.privacy.activity": "Mantemos um registro de atividades por {days} dias. Ele inclui acessos, casos, relatórios, exportações e alterações na conta. Nunca contém notas de casos nem senhas. Quando você exclui a conta, as entradas deixam de estar vinculadas a você."
+  "legal.privacy.activity": "Mantemos um registro de atividades por {days} dias. Ele inclui acessos, casos, relatórios, exportações e alterações na conta. Nunca contém notas de casos nem senhas. Quando você exclui a conta, as entradas deixam de estar vinculadas a você.",
+  "account.billing.demo": "Uma área de demonstração não permite contratar um plano. Crie uma conta primeiro.",
+  "account.billing.off": "Os pagamentos estão desativados nesta cópia.",
+  "pricing.current": "Este é o seu plano atual"
 }

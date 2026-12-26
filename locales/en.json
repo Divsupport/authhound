@@ -305,5 +305,8 @@
   "event.letter_export": "Letter downloaded",
   "event.data_export": "Data exported",
   "event.plan_change": "Plan changed",
-  "legal.privacy.activity": "We keep an activity log for {days} days. It records sign-ins, cases, reports, exports and account changes. It never contains case notes or passwords. When you delete your account, its entries are no longer linked to you."
+  "legal.privacy.activity": "We keep an activity log for {days} days. It records sign-ins, cases, reports, exports and account changes. It never contains case notes or passwords. When you delete your account, its entries are no longer linked to you.",
+  "account.billing.demo": "A demo workspace cannot buy a plan. Create an account first.",
+  "account.billing.off": "Payments are switched off on this copy.",
+  "pricing.current": "You are on this plan"
 }

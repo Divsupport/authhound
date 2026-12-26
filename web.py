@@ -64,6 +64,9 @@ def who(request):
     return user
 
 
+pages.member = who                                     # the public pages want to know it too
+
+
 def let_in(user_id, hours=SESSION_DAYS * 24):
     token = secrets.token_urlsafe(32)
     db.do("INSERT INTO sessions (token, user_id, ends) VALUES (%s, %s, now() + make_interval(hours => %s))",
@@ -350,7 +353,8 @@ def account_page(language):
     def view(request):
         user = who(request)
         if not user:
-            return to_the_door(request, language, next=request.url.path)
+            tab = "register" if "upgrade" in request.query_params else "sign-in"      # new here? make an account first
+            return to_the_door(request, language, tab=tab, next=request.url.path)
         with db.pool.connection() as line:
             quota = quota_of(line, user)
         day = pages.tools(language)["day"]
@@ -377,9 +381,10 @@ def sign_in_page(language):
     def view(request):
         wanted = accounts.next_page(request.query_params.get("next"))
         wanted = f"/{language}/app" if wanted == "/app" else wanted
-        if who(request):
-            return RedirectResponse(wanted, 302, headers=PRIVATE)
         tab = "register" if request.query_params.get("tab") == "register" else "sign-in"
+        user = who(request)
+        if user and not (user["is_demo"] and tab == "register"):      # a demo may still make a real account
+            return RedirectResponse(wanted, 302, headers=PRIVATE)
         return pages.reply(pages.sign_in(language, tab, wanted), headers=PRIVATE)
     return view
 

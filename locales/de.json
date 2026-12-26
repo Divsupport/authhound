@@ -305,5 +305,8 @@
   "event.letter_export": "Schreiben heruntergeladen",
   "event.data_export": "Daten exportiert",
   "event.plan_change": "Tarif geändert",
-  "legal.privacy.activity": "Wir führen {days} Tage lang ein Aktivitätsprotokoll. Es erfasst Anmeldungen, Fälle, Berichte, Exporte und Kontoänderungen. Es enthält niemals Fallnotizen oder Passwörter. Wenn Sie Ihr Konto löschen, sind die Einträge nicht mehr mit Ihnen verknüpft."
+  "legal.privacy.activity": "Wir führen {days} Tage lang ein Aktivitätsprotokoll. Es erfasst Anmeldungen, Fälle, Berichte, Exporte und Kontoänderungen. Es enthält niemals Fallnotizen oder Passwörter. Wenn Sie Ihr Konto löschen, sind die Einträge nicht mehr mit Ihnen verknüpft.",
+  "account.billing.demo": "Im Demo-Arbeitsbereich kann kein Tarif gebucht werden. Erstellen Sie zuerst ein Konto.",
+  "account.billing.off": "Zahlungen sind in dieser Version deaktiviert.",
+  "pricing.current": "Das ist Ihr aktueller Tarif"
 }
