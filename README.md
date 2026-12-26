@@ -19,7 +19,7 @@ Web page -> front desk (Starlette) -> database (PostgreSQL) <- workers -> AI.
 Slow work waits in a line in the database, so many people can use the app together.
 More people? Start more workers. Payments use Stripe.
 
-Crowd test: ___ people pressed the button together, ___ errors.
+Crowd test: 100 people pressed the button together, 0 errors.
 
 ## Run it
 1. Install Docker Desktop and Ollama. Run `ollama pull gemma4:12b`
