@@ -64,7 +64,7 @@
   "support": {
     "reply_business_days": 2,
     "privacy_reply_days": 30,
-    "contact_email": "you@example.com"
+    "contact_email": "authhound@gmail.com"
   },
   "hosting": {
     "name": "Hostinger",
