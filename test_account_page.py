@@ -61,7 +61,7 @@ def test_a_demo_has_no_password_to_change_or_confirm():
 def test_the_paid_plan_leads_to_the_account_page(code):
     home = pages.build("home", code)
     assert f'href="/{code}/app/account?upgrade"' in home and f'href="/{code}/app?new"' in home
-    assert f'href="/{code}/auth?tab=register&amp;next=/{code}/app/account"' in show(code, demo=True)
+    assert f'href="/{code}/auth?tab=register&amp;next=/{code}/app/account%3Fupgrade"' in show(code, demo=True)
     t = pages.tools(code)["t"]
     assert t("account.billing.off") in show(code) and t("account.billing.off") not in show(code, can_pay=True)
 
@@ -79,4 +79,5 @@ def test_the_price_cards_know_your_plan(code):
 
 def test_payment_button_and_message():
     html = show("en", plan="pro", can_pay=True, paid=True)
+    assert "data-buy>" not in html and "data-buy>" in show("en", can_pay=True)      # only a free member is sent on to pay
     assert "Manage billing" in html and "Payment received" in html

@@ -353,8 +353,9 @@ def account_page(language):
     def view(request):
         user = who(request)
         if not user:
-            tab = "register" if "upgrade" in request.query_params else "sign-in"      # new here? make an account first
-            return to_the_door(request, language, tab=tab, next=request.url.path)
+            if "upgrade" in request.query_params:         # new here? make an account first, then pay
+                return to_the_door(request, language, tab="register", next=request.url.path + "?upgrade")
+            return to_the_door(request, language, next=request.url.path)
         with db.pool.connection() as line:
             quota = quota_of(line, user)
         day = pages.tools(language)["day"]

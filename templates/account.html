@@ -15,18 +15,18 @@
 {% endif %}
 <section>
 <h2>{{ t("account.plan") }}</h2>
-{% if user.plan != "pro" %}
-<p class="soft">{{ t("pricing.professional") }}: {{ t("pricing.price", price=money(product.plans.professional.price_cents)) }}. {{ t("pricing.daily", count=number(product.plans.professional.checks_per_day)) }}, {{ t("pricing.monthly", count=number(product.plans.professional.checks_per_month)) }}.</p>
-{% endif %}
 <p><strong>{{ t("pricing.professional" if user.plan == "pro" else "pricing.sandbox") }}</strong></p>
 {% for left, limit, key in ((quota.day_left, quota.day, "app.quota"), (quota.month_left, quota.month, "app.quota.month")) %}
 <p class="amount">{{ t(key, remaining=number(left), limit=number(limit)) }}<span class="track" aria-hidden="true"><i style="width:{{ (100 * left / limit) | round(1) }}%"></i></span></p>
 {% endfor %}
+{% if user.plan != "pro" %}
+<p class="soft">{{ t("pricing.professional") }}: {{ t("pricing.price", price=money(product.plans.professional.price_cents)) }}. {{ t("pricing.daily", count=number(product.plans.professional.checks_per_day)) }}, {{ t("pricing.monthly", count=number(product.plans.professional.checks_per_month)) }}.</p>
+{% endif %}
 {% if can_pay %}
-<p><button type="button" class="button" id="billing">{{ t("account.billing" if user.plan == "pro" else "pricing.choose_pro") }}</button></p><p class="wrong" role="alert"></p>
+<p><button type="button" class="button{% if user.plan != "pro" %} main{% endif %}" id="billing"{% if user.plan != "pro" %} data-buy{% endif %}>{{ t("account.billing" if user.plan == "pro" else "pricing.choose_pro") }}</button></p><p class="wrong" role="alert"></p>
 {% elif user.is_demo %}
 <p class="soft">{{ t("account.billing.demo") }}</p>
-<p><a class="button" href="{{ url("home") }}/auth?tab=register&amp;next={{ workspace }}/account">{{ t("pricing.choose_sandbox") }}</a></p>
+<p><a class="button" href="{{ url("home") }}/auth?tab=register&amp;next={{ workspace }}/account%3Fupgrade">{{ t("pricing.choose_sandbox") }}</a></p>
 {% elif user.plan != "pro" %}
 <p class="soft">{{ t("account.billing.off") }}</p>
 {% endif %}

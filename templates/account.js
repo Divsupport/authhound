@@ -26,6 +26,11 @@
     if (!reply.ok) return {ok: false, json: async () => ({code: "billing"})};
     location.assign((await reply.json()).url); return reply;
   });
+  // "Choose Professional" on the home page: go straight on to the payment page, once
+  if (new URLSearchParams(location.search).has("upgrade")) {
+    history.replaceState(null, "", location.pathname);       // so the Back button does not start it again
+    if ($("billing")?.hasAttribute("data-buy")) $("billing").click();
+  }
   const form = $("password");
   if (form) form.onsubmit = event => {
     event.preventDefault();
