@@ -5,6 +5,8 @@ Checks a prior authorization request for a lower back MRI against a practice pol
 
 Live: https://authhound.syskko.com
 
+![AuthHound checks a case and shows the proof](docs/demo.gif)
+
 ## What it does
 - Reads dated case notes and checks five rules.
 - Quotes the exact sentence behind each answer. Code, not the AI, confirms that the quote is real and counts the days.
@@ -30,7 +32,7 @@ Web page -> front desk (Starlette) -> database (PostgreSQL) <- worker -> AI.
 
 On your own computer the AI is Ollama. The live site uses CoreWeave through OpenRouter, with zero data retention.
 
-Slow work waits in a line in the database, so many people can use the app together. More people? Start more workers. Payments use Stripe in test mode and are switched off by default.
+Slow work waits in a line in the database, so many people can use the app together. More people? Start more workers. Payments use Stripe in test mode: the live site takes no real money.
 
 Crowd test: 100 people at the same time, 0 errors. The AI was replaced by a one-second pause in this test.
 
